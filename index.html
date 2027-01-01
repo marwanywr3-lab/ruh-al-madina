@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بلبل Location | لعبة مدن المملكة</title>
 <meta name="description" content="بلبل Location — لعبة أسئلة جماعية على خريطة مدن المملكة: فرق تتنافس وتدخل المدن بالإجابة الصحيحة، شاشة واحدة أو أونلاين.">
+<meta property="og:title" content="بلبل Location | لعبة مدن المملكة">
+<meta property="og:description" content="بلبل Location — لعبة أسئلة جماعية على خريطة مدن المملكة، شاشة واحدة أو أونلاين.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بلبل Location | لعبة مدن المملكة">
+<meta name="twitter:image" content="logo.png">
 <link rel="icon" type="image/png" href="bulbul-head.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +19,8 @@
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{font-family:Tajawal,Cairo,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#dcecff 0,#f5f9ff 340px,#f5f9ff 100%);color:var(--ink);min-height:100vh;line-height:1.7}
 header{display:flex;align-items:center;gap:12px;padding:10px max(16px,4vw);flex-wrap:wrap;background:#fff;box-shadow:0 2px 12px #0b25450d;position:sticky;top:0;z-index:40}
-.logo{height:clamp(64px,10vw,96px);width:auto}
+.logo{height:clamp(46px,7vw,68px);width:auto}
+.hero-logo{height:clamp(54px,8vw,84px);width:auto;background:#ffffffee;border-radius:18px;padding:8px 16px;box-shadow:0 10px 26px #0b254533;margin-bottom:14px}
 .tag{background:var(--sky);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:4px 16px;font-weight:800}
 .spacer{flex:1}
 button{font-family:inherit;cursor:pointer;font-weight:800;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);padding:10px 20px;font-size:17px;transition:transform .08s,box-shadow .08s,background .15s}
@@ -116,7 +124,7 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
 </header>
 <main>
   <!-- SETUP -->
-  <div class="hero"><div class="hero-in"><h1>بلبل Location 📍</h1><p>ادخلوا مدن المملكة بالإجابة الصحيحة، لوّنوا الخريطة بلون فريقكم، واجمعوا المناطق. شاشة واحدة أو أونلاين مع الشلة.</p></div></div>
+  <div class="hero"><div class="hero-in"><img class="hero-logo" src="logo.png" alt="بلبل Location"><h1>بلبل Location 📍</h1><p>ادخلوا مدن المملكة بالإجابة الصحيحة، لوّنوا الخريطة بلون فريقكم، واجمعوا المناطق. شاشة واحدة أو أونلاين مع الشلة.</p></div></div>
   
   <section id="setup">
     <div class="card">
