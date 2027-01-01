@@ -59,9 +59,6 @@ input,select{font-family:inherit;font-size:17px;padding:10px;border:3px solid va
 @media(max-width:560px){.opts{grid-template-columns:1fr}}
 .opt{font-size:clamp(17px,2.2vw,23px);padding:16px;text-align:right;background:#fff}
 .opt.correct{background:var(--green)} .opt.wrong{background:var(--pink);color:#fff} .opt.dim{opacity:.35}
-.teamBtns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
-.teamBtn{color:#fff;text-shadow:0 1px 2px #0008}
-.teamBtn.sel{outline:5px solid var(--ink)}
 #timerBar{height:16px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff;margin:10px 0}
 #timerFill{height:100%;background:var(--green);width:100%;transition:width 1s linear}
 .poll{margin:6px 0;font-weight:800}.pollbar{height:14px;background:var(--blue);border:2px solid var(--ink);border-radius:8px}
@@ -76,6 +73,14 @@ th{background:var(--yellow)}
 .small{font-size:14px;opacity:.8}
 .legend{display:flex;gap:8px;flex-wrap:wrap;font-weight:800}
 .legend span{border:2.5px solid var(--ink);border-radius:999px;padding:2px 12px;color:#fff;text-shadow:0 1px 2px #0008}
+.pickModal{position:fixed;inset:0;background:#14213dd9;display:flex;align-items:center;justify-content:center;padding:18px;z-index:70}
+.pickCard{background:var(--white);border:4px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:22px;max-width:560px;width:100%;text-align:center;animation:pickIn .18s ease-out}
+@keyframes pickIn{from{transform:scale(.92) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.pickCard h2{font-size:clamp(24px,4vw,34px)}
+.pickTeams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:520px){.pickTeams{grid-template-columns:1fr}}
+.pickTeam{color:#fff;text-shadow:0 1px 2px #0008;font-size:22px;padding:18px 12px;border-radius:16px}
+.pickExtra{margin-top:12px;width:100%}
 </style>
 </head>
 <body>
@@ -142,8 +147,7 @@ th{background:var(--yellow)}
         <div id="qText">اختر مدينة من الخريطة لبدء السؤال.</div>
         <div id="pollBox"></div>
         <div class="opts" id="opts"></div>
-        <h3 style="margin-top:18px">من يجاوب؟ <span class="small">(المقدم يضغط فريق صاحب الإجابة)</span></h3>
-        <div class="teamBtns" id="teamBtns"></div>
+        <p class="small" style="margin-top:16px;font-weight:800">🎤 المقدم: اضغط إجابة الفريق أولًا، وبعد ما تنكشف صح أو خطأ بتطلع لك قائمة تحدد منها الفريق اللي جاوب.</p>
         <p>
           <button id="fiftyBtn">✂️ حذف إجابتين</button>
           <button id="audienceBtn">👥 سؤال الجمهور</button>
@@ -167,6 +171,15 @@ th{background:var(--yellow)}
 
 <div id="modal" class="modal hidden"><div class="card"><div id="modalBody"></div>
 <p><button class="btn-yellow" id="modalClose">إغلاق</button></p></div></div>
+
+<div id="teamPick" class="pickModal hidden" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+  <div class="pickCard">
+    <h2 id="pickTitle">مين الفريق اللي جاوب؟</h2>
+    <p id="pickSub" style="font-weight:800"></p>
+    <div class="pickTeams" id="pickTeams"></div>
+    <div id="pickExtra"></div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -244,13 +257,13 @@ function startGame(){
   const n=+$("teamCount").value,teams=[];
   for(let i=0;i<n;i++)teams.push({name:($("tname"+i).value.trim()||TEAM_NAMES[i]),color:$("tcolor"+i).value,score:0,cities:0,fifty:1,audience:1});
   const totalCities=REGIONS.reduce((s,r)=>s+r.cities.length,0);
-  G={teams,mode,claimed:{},usedQ:{},chooser:0,current:null,answering:null,tried:[],phase:"choose",
+  G={teams,mode,claimed:{},usedQ:{},chooser:0,current:null,tried:[],phase:"choose",
      limit:Math.min(+$("qLimit").value,totalCities),played:0,timerSec:+$("timerSel").value,
      episode:$("episodeName").value.trim(),regionDone:{}};
   $("setup").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
   buildMap();renderScores();setStatus(`🎬 بدأت الحلقة! ${teams[0].name} يختار أول مدينة من الخريطة.`);
   $("qText").textContent="اختر مدينة من الخريطة لبدء السؤال.";$("opts").innerHTML="";$("pollBox").innerHTML="";
-  renderTeamBtns();updateLife();sFanfare();window.scrollTo({top:0,behavior:"smooth"});
+  updateLife();sFanfare();window.scrollTo({top:0,behavior:"smooth"});
 }
 function setStatus(t){$("status").textContent=t;}
 function renderScores(){
@@ -259,15 +272,23 @@ function renderScores(){
      <div style="font-weight:900;color:${t.color}">${t.name}</div><div class="pts">${t.score}</div>
      <div class="small">🏙️ ${t.cities} مدينة</div></div>`).join("");
 }
-function renderTeamBtns(){
-  $("teamBtns").innerHTML=G.teams.map((t,i)=>
-   `<button class="teamBtn ${G.answering===i?"sel":""}" data-team="${i}" style="background:${t.color}" ${G.tried.includes(i)?"disabled":""}>${t.name}${G.tried.includes(i)?" ✖":""}</button>`).join("");
-  $("teamBtns").querySelectorAll("button").forEach(b=>b.onclick=()=>{G.answering=+b.dataset.team;sClick();renderTeamBtns();updateLife();});
-}
 function updateLife(){
-  const t=G.teams[G.answering??G.chooser];
-  $("lifeInfo").textContent=`وسائل مساعدة ${t.name}: حذف إجابتين ×${t.fifty} · سؤال الجمهور ×${t.audience}`;
+  $("lifeInfo").textContent="وسائل المساعدة: "+G.teams.map(t=>`${t.name} (حذف ×${t.fifty} · جمهور ×${t.audience})`).join(" · ");
 }
+/* Team selection happens AFTER the answer is revealed: popup menu for the host. */
+let pickCallback=null;
+function showTeamPick(title,sub,extraLabel,onPick){
+  pickCallback=onPick;
+  $("pickTitle").textContent=title;$("pickSub").textContent=sub||"";
+  const avail=G.teams.map((t,i)=>i).filter(i=>!G.tried.includes(i));
+  $("pickTeams").innerHTML=avail.map(i=>
+    `<button class="pickTeam" data-team="${i}" style="background:${G.teams[i].color}">${G.teams[i].name}</button>`).join("");
+  $("pickTeams").querySelectorAll("button").forEach(b=>b.onclick=()=>{hideTeamPick();sClick();pickCallback(+b.dataset.team);});
+  $("pickExtra").innerHTML=extraLabel?`<button class="pickExtra" id="pickExtraBtn">${extraLabel}</button>`:"";
+  if(extraLabel)$("pickExtraBtn").onclick=()=>{hideTeamPick();sClick();pickCallback(null);};
+  $("teamPick").classList.remove("hidden");
+}
+function hideTeamPick(){$("teamPick").classList.add("hidden");}
 function pickQuestion(regionId){
   const bank=(QUESTIONS[regionId]||[]).concat(QUESTIONS.general||[],QUESTIONS.ramadan||[]);
   const fresh=bank.filter((q,i)=>!G.usedQ[regionId+":"+q.q]);
@@ -282,13 +303,13 @@ function chooseCity(cityId,regionId){
   const region=REGIONS.find(r=>r.id===regionId);
   const ci=+cityId.split("-")[1],city=region.cities[ci];
   G.current={cityId,regionId,cityName:city[0],value:city[3],regionName:region.name};
-  G.tried=[];G.answering=G.chooser;G.phase="question";
+  G.tried=[];G.phase="question";
   zoomTo(region.zoom);
   const q=pickQuestion(regionId);G.current.q=q;
   $("qTitle").textContent=`🏙️ ${city[0]} — ${region.name} · ${city[3]} نقطة`;
   $("qText").textContent=q.q;$("pollBox").innerHTML="";
-  renderOpts();renderTeamBtns();updateLife();renderScores();
-  setStatus(`❓ سؤال ${city[0]}: من يجاوب أول؟ المقدم يضغط الفريق ثم الإجابة.`);
+  renderOpts();updateLife();renderScores();
+  setStatus(`❓ سؤال ${city[0]}: المقدم يضغط إجابة الفريق، وبعدها يحدد الفريق من القائمة.`);
   startTimer();sClick();
 }
 function renderOpts(){
@@ -302,43 +323,62 @@ function startTimer(){
   timeLeft=G.timerSec;bar.style.width="100%";bar.style.background="#06D6A0";
   timerInt=setInterval(()=>{timeLeft--;bar.style.width=Math.max(0,timeLeft/G.timerSec*100)+"%";
     if(timeLeft<=5)bar.style.background="#EF476F";
-    if(timeLeft<=0){stopTimer();setStatus("⏰ انتهى الوقت! اختر فريقًا آخر يجاوب أو تخطَّ المدينة.");sBad();}},1000);
+    if(timeLeft<=0){stopTimer();setStatus("⏰ انتهى الوقت! اضغط إجابة فريق آخر أو تخطَّ المدينة.");sBad();}},1000);
 }
 function stopTimer(){if(timerInt)clearInterval(timerInt);timerInt=null;}
+function resumeTimer(){
+  if(!G.timerSec||timeLeft<=0)return;stopTimer();
+  timerInt=setInterval(()=>{timeLeft--;$("timerFill").style.width=Math.max(0,timeLeft/G.timerSec*100)+"%";
+    if(timeLeft<=5)$("timerFill").style.background="#EF476F";
+    if(timeLeft<=0){stopTimer();setStatus("⏰ انتهى الوقت! اضغط إجابة فريق آخر أو تخطَّ المدينة.");sBad();}},1000);
+}
 function answer(i,btn){
   if(G.phase!=="question")return;
-  if(G.answering==null){setStatus("✋ اختر الفريق المجيب أولًا.");return;}
-  const team=G.teams[G.answering],opt=G.current.q.opts[i];
+  const opt=G.current.q.opts[i];
+  stopTimer(); /* pause while host picks the team */
   if(opt.correct){
-    stopTimer();btn.classList.add("correct");sGood();
-    G.claimed[G.current.cityId]=G.answering;team.score+=G.current.value;team.cities++;G.played++;
-    const el=document.querySelector(`[data-city="${G.current.cityId}"]`);
-    el.classList.remove("free");el.classList.add("claimed","pulse");
-    buildMap();
-    let msg=`✅ إجابة صحيحة! ${team.name} دخل ${G.current.cityName} (+${G.current.value}) وتلوّنت بلونه.`;
-    const region=REGIONS.find(r=>r.id===G.current.regionId);
-    const owned=region.cities.filter((c,ci)=>G.claimed[G.current.regionId+"-"+ci]===G.answering).length;
-    if(owned===region.cities.length&&!G.regionDone[G.current.regionId]){
-      G.regionDone[G.current.regionId]=G.answering;team.score+=50;msg+=` 🎉 أكمل منطقة ${region.name} كلها! مكافأة +٥٠`;confetti();sFanfare();
-    }
-    G.chooser=G.answering;G.phase="choose";renderScores();
-    if(checkEnd())return;
-    setStatus(msg+` ${team.name} يختار المدينة الجاية.`);
-    $("qText").textContent="اختر مدينة جديدة من الخريطة.";$("opts").innerHTML="";$("pollBox").innerHTML="";
-    setTimeout(()=>zoomTo([0,0,960,780]),900);
+    btn.classList.add("correct");sGood();G.phase="pickTeam";
+    setStatus("✅ إجابة صحيحة! حدد الفريق اللي جاوب من القائمة.");
+    showTeamPick("🎉 مين الفريق اللي جاوب؟","إجابة صحيحة — اختر الفريق صاحب الإجابة عشان يدخل المدينة.",null,awardCity);
   }else{
-    btn.classList.add("wrong");btn.disabled=true;sBad();
-    G.tried.push(G.answering);
-    setStatus(`❌ خطأ يا ${team.name}! فرصة لفريق آخر.`);
-    G.answering=null;renderTeamBtns();
-    if(G.tried.length>=G.teams.length){
-      stopTimer();G.played++;G.phase="choose";
-      G.chooser=(G.chooser+1)%G.teams.length;
-      setStatus(`😅 ما أحد عرفها! ${G.current.cityName} تبقى حرة. ${G.teams[G.chooser].name} يختار المدينة الجاية.`);
-      revealCorrect();renderScores();
-      if(checkEnd())return;
-      setTimeout(()=>{zoomTo([0,0,960,780]);$("qText").textContent="اختر مدينة جديدة من الخريطة.";$("opts").innerHTML="";},1600);
-    }
+    btn.classList.add("wrong");btn.disabled=true;sBad();G.phase="pickTeam";
+    setStatus("❌ إجابة خاطئة! حدد الفريق اللي جاوب من القائمة.");
+    showTeamPick("❌ مين الفريق اللي جاوب غلط؟","اختر الفريق صاحب الإجابة الخاطئة، أو مرّرها إذا ما كان فريق معين.",
+      "ولا فريق — مرّرها لبقية الفرق",wrongTeam);
+  }
+}
+function awardCity(teamIdx){
+  const team=G.teams[teamIdx];
+  G.claimed[G.current.cityId]=teamIdx;team.score+=G.current.value;team.cities++;G.played++;
+  buildMap();
+  const el=document.querySelector(`[data-city="${G.current.cityId}"]`);
+  if(el)el.classList.add("pulse");
+  let msg=`✅ ${team.name} دخل ${G.current.cityName} (+${G.current.value}) وتلوّنت بلونه.`;
+  const region=REGIONS.find(r=>r.id===G.current.regionId);
+  const owned=region.cities.filter((c,ci)=>G.claimed[G.current.regionId+"-"+ci]===teamIdx).length;
+  if(owned===region.cities.length&&!G.regionDone[G.current.regionId]){
+    G.regionDone[G.current.regionId]=teamIdx;team.score+=50;msg+=` 🎉 أكمل منطقة ${region.name} كلها! مكافأة +٥٠`;confetti();sFanfare();
+  }
+  G.chooser=teamIdx;G.phase="choose";renderScores();updateLife();
+  if(checkEnd())return;
+  setStatus(msg+` ${team.name} يختار المدينة الجاية.`);
+  $("qText").textContent="اختر مدينة جديدة من الخريطة.";$("opts").innerHTML="";$("pollBox").innerHTML="";
+  setTimeout(()=>zoomTo([0,0,960,780]),900);
+}
+function wrongTeam(teamIdx){
+  if(teamIdx!==null&&!G.tried.includes(teamIdx))G.tried.push(teamIdx);
+  if(G.tried.length>=G.teams.length){
+    G.played++;G.phase="choose";
+    G.chooser=(G.chooser+1)%G.teams.length;
+    setStatus(`😅 ما أحد عرفها! ${G.current.cityName} تبقى حرة. ${G.teams[G.chooser].name} يختار المدينة الجاية.`);
+    revealCorrect();renderScores();
+    if(checkEnd())return;
+    setTimeout(()=>{zoomTo([0,0,960,780]);$("qText").textContent="اختر مدينة جديدة من الخريطة.";$("opts").innerHTML="";$("pollBox").innerHTML="";},1600);
+  }else{
+    G.phase="question";
+    setStatus(teamIdx===null?"⏭️ مرّت الإجابة الخاطئة. فرصة لبقية الفرق — المقدم يضغط إجابتهم."
+      :`❌ خطأ يا ${G.teams[teamIdx].name}! فرصة لبقية الفرق — المقدم يضغط إجابتهم.`);
+    resumeTimer();
   }
 }
 function revealCorrect(){
@@ -352,21 +392,33 @@ $("skipBtn").onclick=()=>{
   setTimeout(()=>{zoomTo([0,0,960,780]);$("qText").textContent="اختر مدينة جديدة من الخريطة.";$("opts").innerHTML="";$("pollBox").innerHTML="";},1400);
 };
 $("fiftyBtn").onclick=()=>{
-  if(!G||G.phase!=="question"||G.answering==null)return;
-  const t=G.teams[G.answering];if(t.fifty<=0){setStatus("✂️ ما عندكم حذف إجابتين باقي.");return;}
-  t.fifty--;const wrongs=shuffle(G.current.q.opts.map((o,i)=>i).filter(i=>!G.current.q.opts[i].correct)).slice(0,2);
-  $("opts").querySelectorAll(".opt").forEach((b,i)=>{if(wrongs.includes(i)){b.classList.add("dim");b.disabled=true;}});
-  updateLife();sClick();
+  if(!G||G.phase!=="question")return;
+  G.phase="pickTeam";stopTimer();
+  showTeamPick("✂️ مين الفريق اللي يستخدم حذف إجابتين؟","اختر الفريق صاحب وسيلة المساعدة.","إلغاء",teamIdx=>{
+    G.phase="question";resumeTimer();
+    if(teamIdx===null)return;
+    const t=G.teams[teamIdx];
+    if(t.fifty<=0){setStatus(`✂️ ${t.name} ما عنده حذف إجابتين باقي.`);return;}
+    t.fifty--;const wrongs=shuffle(G.current.q.opts.map((o,i)=>i).filter(i=>!G.current.q.opts[i].correct&&!$("opts").children[i].disabled)).slice(0,2);
+    $("opts").querySelectorAll(".opt").forEach((b,i)=>{if(wrongs.includes(i)){b.classList.add("dim");b.disabled=true;}});
+    updateLife();sClick();setStatus(`✂️ ${t.name} حذف إجابتين. المقدم يضغط إجابة الفريق.`);
+  });
 };
 $("audienceBtn").onclick=()=>{
-  if(!G||G.phase!=="question"||G.answering==null)return;
-  const t=G.teams[G.answering];if(t.audience<=0){setStatus("👥 ما عندكم سؤال جمهور باقي.");return;}
-  t.audience--;
-  let pct=G.current.q.opts.map(o=>o.correct?45+Math.floor(Math.random()*30):5+Math.floor(Math.random()*20));
-  const sum=pct.reduce((a,b)=>a+b,0);pct=pct.map(p=>Math.round(p/sum*100));
-  $("pollBox").innerHTML="<h3>👥 تصويت الجمهور</h3>"+G.current.q.opts.map((o,i)=>
-   `<div class="poll">${["أ","ب","ج","د"][i]}. ${o.text} — ${pct[i]}%<div class="pollbar" style="width:${pct[i]}%"></div></div>`).join("");
-  updateLife();sClick();
+  if(!G||G.phase!=="question")return;
+  G.phase="pickTeam";stopTimer();
+  showTeamPick("👥 مين الفريق اللي يستخدم سؤال الجمهور؟","اختر الفريق صاحب وسيلة المساعدة.","إلغاء",teamIdx=>{
+    G.phase="question";resumeTimer();
+    if(teamIdx===null)return;
+    const t=G.teams[teamIdx];
+    if(t.audience<=0){setStatus(`👥 ${t.name} ما عنده سؤال جمهور باقي.`);return;}
+    t.audience--;
+    let pct=G.current.q.opts.map(o=>o.correct?45+Math.floor(Math.random()*30):5+Math.floor(Math.random()*20));
+    const sum=pct.reduce((a,b)=>a+b,0);pct=pct.map(p=>Math.round(p/sum*100));
+    $("pollBox").innerHTML="<h3>👥 تصويت الجمهور</h3>"+G.current.q.opts.map((o,i)=>
+     `<div class="poll">${["أ","ب","ج","د"][i]}. ${o.text} — ${pct[i]}%<div class="pollbar" style="width:${pct[i]}%"></div></div>`).join("");
+    updateLife();sClick();setStatus(`👥 ${t.name} سأل الجمهور. المقدم يضغط إجابة الفريق.`);
+  });
 };
 function checkEnd(){
   const total=REGIONS.reduce((s,r)=>s+r.cities.length,0);
@@ -375,7 +427,7 @@ function checkEnd(){
 }
 $("endBtn").onclick=()=>{if(G)endEpisode();};
 function endEpisode(){
-  stopTimer();G.phase="done";
+  stopTimer();hideTeamPick();G.phase="done";
   const sorted=[...G.teams].sort((a,b)=>b.score-a.score);
   const top=sorted[0],tie=sorted.length>1&&sorted[1].score===top.score;
   let leagueMsg="";
@@ -431,9 +483,9 @@ const RULES_HTML=`<h2>📜 قوانين «روح المدينة»</h2>
 <h3>سير اللعب</h3><ol>
 <li>الفريق صاحب الدور يختار مدينة حرة من الخريطة، فتقرّب الكاميرا على منطقتها.</li>
 <li>يظهر سؤال من ثقافة منطقة المدينة (أو ثقافة سعودية/عربية عامة) بأربعة خيارات.</li>
-<li>المقدم يضغط زر الفريق الذي أجاب أولًا، ثم يضغط إجابته.</li>
+<li>المقدم يضغط إجابة الفريق على الشاشة أولًا، فتنكشف صحيحة أو خاطئة، ثم تظهر له قائمة يحدد منها الفريق الذي أجاب.</li>
 <li>إجابة صحيحة: يدخل الفريق المدينة، تتلوّن بلونه، ويأخذ قيمتها نقاطًا، وهو من يختار المدينة التالية.</li>
-<li>إجابة خاطئة: تخرج المحاولة من الفريق، وفرصة لبقية الفرق. إذا أخطأ الكل تبقى المدينة حرة وينتقل اختيار المدينة للفريق التالي.</li>
+<li>إجابة خاطئة: يحدد المقدم الفريق صاحبها من القائمة فتخرج محاولته، وفرصة لبقية الفرق (أو يمرّرها إذا لم تكن لفريق معين). إذا أخطأ الكل تبقى المدينة حرة وينتقل اختيار المدينة للفريق التالي.</li>
 <li>تنتهي الحلقة بعدد المدن المحدد في الإعدادات أو باكتمال الخريطة، أو بإنهاء المقدم.</li></ol>
 <h3>النقاط</h3><ul>
 <li>قيمة المدينة مكتوبة عليها: ١٠ أو ٢٠ أو ٣٠ أو ٤٠ أو ٥٠ حسب حجمها وأهميتها.</li>
