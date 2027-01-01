@@ -119,6 +119,7 @@ th{background:var(--sky);color:var(--ink)}
 body.on-display #onQText{font-size:clamp(30px,4.5vw,52px)}
 body.on-display #onStatus{font-size:clamp(24px,3.4vw,38px)}
 body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
+.ic{width:1.15em;height:1.15em;vertical-align:-.22em;margin-inline-end:.35em;flex:none}.ic-lg{width:1.4em;height:1.4em}button .ic,h1 .ic,h2 .ic,h3 .ic,.big .ic{color:inherit}.dot{display:inline-block;width:.65em;height:.65em;border-radius:50%;vertical-align:baseline;margin-inline-end:.35em}
 </style>
 </head>
 <body>
@@ -126,24 +127,24 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
   <img class="logo" src="logo.png" alt="بلبل Location">
   <div class="tag">لعبة مناطق المملكة من بلبل</div>
   <div class="spacer"></div>
-  <button id="rulesBtn">📜 القوانين</button>
-  <button id="standingsBtn">🏆 ترتيب الدوري</button>
-  <button id="soundBtn">🔊 الصوت</button>
+  <button id="rulesBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></svg>القوانين</button>
+  <button id="standingsBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>ترتيب الدوري</button>
+  <button id="soundBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>الصوت</button>
 </header>
 <main>
   <!-- SETUP -->
-  <div class="hero"><div class="hero-in"><img class="hero-logo" src="logo.png" alt="بلبل Location"><h1>بلبل Location 📍</h1><p>١٣ منطقة، كل منطقة تحتاج عدد أسئلة حسب حجمها، والفريق صاحب أغلبية الإجابات الصحيحة ياخذها كاملة ويلوّنها بلونه. شاشة واحدة أو أونلاين مع الشلة.</p></div></div>
+  <div class="hero"><div class="hero-in"><img class="hero-logo" src="logo.png" alt="بلبل Location"><h1>بلبل Location </h1><p>١٣ منطقة، كل منطقة تحتاج عدد أسئلة حسب حجمها، والفريق صاحب أغلبية الإجابات الصحيحة ياخذها كاملة ويلوّنها بلونه. شاشة واحدة أو أونلاين مع الشلة.</p></div></div>
   
   <section id="setup">
     <div class="card">
       <h1>كيف بتلعبون؟</h1>
       <div class="mode-grid">
         <div class="mode single sel" id="playSingle" role="button" tabindex="0">
-          <div class="big">📱 شاشة واحدة</div>
+          <div class="big"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>شاشة واحدة</div>
           <p>كل شي على جهاز واحد: الخريطة والسؤال والمقدم يحدد الفريق اللي جاوب من قائمة.</p>
         </div>
         <div class="mode online" id="playOnline" role="button" tabindex="0">
-          <div class="big">🌐 أونلاين</div>
+          <div class="big"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>أونلاين</div>
           <p>كل فريق من جوالاته: كابتن يختار المنطقة ويجاوب، والباقين يتفرجون من جوالاتهم. الهوست يتحكم بكل شي، وشاشة كبيرة اختيارية.</p>
         </div>
       </div>
@@ -153,12 +154,12 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
       <h1>اختر نوع المباراة</h1>
       <div class="mode-grid">
         <div class="mode league sel" id="modeLeague" role="button" tabindex="0">
-          <div class="big">🏆 دوري رمضان</div>
+          <div class="big"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>دوري رمضان</div>
           <p>حلقة كل ليلة، وترتيب عام يتراكم طول الشهر. بطل الموسم يُتوَّج آخر رمضان. النتائج تنحفظ على هذا الجهاز.</p>
         </div>
         <div class="mode friendly" id="modeFriendly" role="button" tabindex="0">
-          <div class="big">🤝 مباراة خارج الدوري</div>
-          <p>مباراة ودية مستقلة للمتعة والتجربة، <b>لا تؤثر</b> في ترتيب الدوري ولا تنحفظ في سجله.</p>
+          <div class="big"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>مباراة خارج الدوري</div>
+          <p>مباراة ودية مستقلة للمتعة والتجربة، <b>لا تؤثر</b>في ترتيب الدوري ولا تنحفظ في سجله.</p>
         </div>
       </div>
       <div class="grid2">
@@ -169,7 +170,7 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
         </div>
         <div>
           <label for="diffSel">مستوى الصعوبة</label>
-          <select id="diffSel"><option value="easy">🟢 سهل — أسئلة سهلة وعدد أقل لأخذ المناطق</option><option value="medium" selected>🟡 متوسط — أصعب وعدد أكثر</option><option value="hard">🔴 صعب — الأصعب وأكثر عدد</option></select>
+          <select id="diffSel"><option value="easy">سهل — أسئلة سهلة وعدد أقل لأخذ المناطق</option><option value="medium" selected>متوسط — أصعب وعدد أكثر</option><option value="hard">صعب — الأصعب وأكثر عدد</option></select>
           <label for="qLimit">حد أسئلة الحلقة</label>
           <select id="qLimit"><option value="30">٣٠ سؤالًا — حلقة سريعة</option><option value="60" selected>٦٠ سؤالًا — حلقة كاملة</option><option value="999">لين تنأخذ كل المناطق — ملحمة</option></select>
           <label for="timerSel">مؤقّت السؤال</label>
@@ -179,43 +180,43 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
         </div>
       </div>
       <div class="hostPlayBox hidden" id="hostPlayBox">
-        <label><input type="checkbox" id="hostPlays"> 🎤 المقدم يلعب كمقدم ولاعب في نفس الوقت</label>
+        <label><input type="checkbox" id="hostPlays">المقدم يلعب كمقدم ولاعب في نفس الوقت</label>
         <p class="small" style="margin:6px 0">المقدم يصير لاعبًا في فريق يختاره: يختار المناطق في دوره ويجاوب بنفسه، والإجابة الصحيحة تبقى مخفية عنه لين تنكشف مثل باقي اللاعبين، ويحتفظ بتحكم المقدم (كشف، قائمة الفرق، تراجع، تغيير سؤال، زيادة/تنقيص نقاط). متاح في مباراة خارج الدوري فقط.</p>
         <div id="hostTeamWrap" class="hidden">
           <label for="hostTeamSel">فريق المقدم</label>
           <select id="hostTeamSel"></select>
         </div>
       </div>
-      <p style="margin-top:18px"><button class="btn-yellow" id="startBtn" style="font-size:24px;padding:14px 34px">🎬 ابدأ الحلقة</button></p>
+      <p style="margin-top:18px"><button class="btn-yellow" id="startBtn" style="font-size:24px;padding:14px 34px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>ابدأ الحلقة</button></p>
       <p class="small">طريقة اللعب باختصار: صاحب الدور يختار منطقة، وكل إجابة صحيحة نقطة تقدّم فيها، وصاحب الأغلبية ياخذ المنطقة كاملة بلونه مع مكافأة حسب حجمها. التفاصيل في «القوانين».</p>
     </div>
     </div>
     <div id="onlineHome" class="hidden">
       <div class="card hidden" id="onResumeBox">
-        <h2>🔁 جلسة سابقة</h2><p id="onResumeText"></p>
+        <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>جلسة سابقة</h2><p id="onResumeText"></p>
         <button class="btn-yellow" id="onResumeBtn">كمّل الجلسة</button>
       </div>
       <div class="grid2">
         <div class="card">
-          <h2>🎤 أنا الهوست — أنشئ غرفة</h2>
+          <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>أنا الهوست — أنشئ غرفة</h2>
           <p class="small">جهازك يتحكم باللعبة كلها: تعيين الكباتن، تراجع، نقاط، طرد، تغيير سؤال…</p>
           <label for="onTeamCount">عدد الفرق (٢–٤)</label>
           <select id="onTeamCount"><option>2</option><option>3</option><option>4</option></select>
           <div id="onTeamInputs"></div>
           <label for="onMode">نوع المباراة</label>
-          <select id="onMode"><option value="league">🏆 دوري رمضان (ينحفظ على جهاز الهوست)</option><option value="friendly">🤝 مباراة خارج الدوري</option></select>
+          <select id="onMode"><option value="league">دوري رمضان (ينحفظ على جهاز الهوست)</option><option value="friendly">مباراة خارج الدوري</option></select>
           <label for="onDiff">مستوى الصعوبة</label>
-          <select id="onDiff"><option value="easy">🟢 سهل — أسئلة سهلة وعدد أقل</option><option value="medium" selected>🟡 متوسط — أصعب وعدد أكثر</option><option value="hard">🔴 صعب — الأصعب وأكثر عدد</option></select>
+          <select id="onDiff"><option value="easy">سهل — أسئلة سهلة وعدد أقل</option><option value="medium" selected>متوسط — أصعب وعدد أكثر</option><option value="hard">صعب — الأصعب وأكثر عدد</option></select>
           <label for="onLimit">حد أسئلة الحلقة</label>
           <select id="onLimit"><option value="30">٣٠ سؤالًا — حلقة سريعة</option><option value="60" selected>٦٠ سؤالًا — حلقة كاملة</option><option value="999">لين تنأخذ كل المناطق</option></select>
           <label for="onTimer">مؤقّت السؤال</label>
           <select id="onTimer"><option value="0">بدون مؤقّت</option><option value="30" selected>٣٠ ثانية</option><option value="60">٦٠ ثانية</option></select>
           <label for="onEpisode">اسم الحلقة (اختياري)</label>
           <input id="onEpisode" placeholder="مثال: حلقة أول رمضان">
-          <p style="margin-top:16px"><button class="btn-yellow" id="onCreateBtn" style="font-size:22px;padding:12px 30px">🌐 أنشئ الغرفة</button></p>
+          <p style="margin-top:16px"><button class="btn-yellow" id="onCreateBtn" style="font-size:22px;padding:12px 30px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>أنشئ الغرفة</button></p>
         </div>
         <div class="card">
-          <h2>📱 ادخل غرفة</h2>
+          <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>ادخل غرفة</h2>
           <label for="onJoinCode">رمز الغرفة</label>
           <input id="onJoinCode" placeholder="مثال: K7QX2M" maxlength="8" style="text-transform:uppercase;font-size:24px;letter-spacing:3px;text-align:center">
           <label for="onJoinName">اسمك</label>
@@ -224,7 +225,7 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
           <p class="small" id="onJoinHint">اكتب الرمز وبتظهر الفرق تختار منها.</p>
           <p><button class="btn-green" id="onJoinBtn" style="font-size:22px;padding:12px 30px">ادخل مع فريقي</button></p>
           <hr style="border:2px dashed #dbe7f8;margin:18px 0">
-          <h3>📺 شاشة كبيرة (اختياري)</h3>
+          <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>شاشة كبيرة (اختياري)</h3>
           <p class="small">جهاز يعرض الخريطة والسؤال بس، بدون أي تحكم. اكتب رمز الغرفة واضغط:</p>
           <button id="onDisplayBtn">اعرض كشاشة كبيرة</button>
         </div>
@@ -236,29 +237,29 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
   <section id="onlineGame" class="hidden">
     <div id="onRoleBanner">…</div>
     <div id="onStatus">…</div>
-    <p class="small"><span id="onConn">🟠 يتصل…</span> · رمز الغرفة: <b id="onRoomCode" style="font-size:20px;letter-spacing:2px"></b>
-      <button class="onMini" id="onLeaveBtn">🚪 خروج</button></p>
+    <p class="small"><span id="onConn"><span class="dot" style="background:#f2b134"></span>يتصل…</span> · رمز الغرفة: <b id="onRoomCode" style="font-size:20px;letter-spacing:2px"></b>
+      <button class="onMini" id="onLeaveBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>خروج</button></p>
     <div class="card" id="onInviteBox">
-      <h2>📨 ادعُ اللاعبين</h2>
+      <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>ادعُ اللاعبين</h2>
       <p>الرمز: <b id="onRoomCode2" style="display:none"></b><span class="small" id="onInviteLink" style="word-break:break-all"></span></p>
-      <p><button class="btn-yellow" id="onCopyInviteBtn">📋 انسخ رابط الدعوة</button></p>
+      <p><button class="btn-yellow" id="onCopyInviteBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>انسخ رابط الدعوة</button></p>
       <img id="onQr" alt="QR الدعوة" width="180" height="180" style="background:#fff;border-radius:14px;border:2px solid var(--line)" onerror="this.style.display='none'">
-      <p class="small">كل لاعب يدخل من جواله ويختار فريقه. إذا دخل اثنين أو أكثر من نفس الفريق، الهوست لازم يحدد الكابتن 👑 — الكابتن بس يختار المنطقة ويجاوب، والباقين يتفرجون.</p>
+      <p class="small">كل لاعب يدخل من جواله ويختار فريقه. إذا دخل اثنين أو أكثر من نفس الفريق، الهوست لازم يحدد الكابتن  — الكابتن بس يختار المنطقة ويجاوب، والباقين يتفرجون.</p>
     </div>
     <div class="scoreboard" id="onScoreboard"></div>
     <div class="card" id="onLobby">
-      <h2>🛋️ اللوبي — الفرق والكباتن</h2>
+      <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/></svg>اللوبي — الفرق والكباتن</h2>
       <div id="onPlayers"></div>
-      <p><button class="btn-yellow hidden" id="onStartBtn" style="font-size:24px;padding:14px 34px">🎬 ابدأ الحلقة</button></p>
+      <p><button class="btn-yellow hidden" id="onStartBtn" style="font-size:24px;padding:14px 34px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>ابدأ الحلقة</button></p>
       <p class="small" id="onStartHint"></p>
     </div>
     <div id="onPlayWrap" class="hidden">
       <div id="gameWrap">
         <div class="card">
-          <h2>🗺️ خريطة المملكة <span class="small" id="onMapHint"></span></h2>
+          <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 5.6 9 3 3.7 5.3a1 1 0 0 0-.7 1v12.4a.5.5 0 0 0 .7.5L9 17l6 3 5.3-2.3a1 1 0 0 0 .7-1V4.3a.5.5 0 0 0-.7-.5Z"/><path d="M9 3v14"/><path d="M15 6v14"/></svg>خريطة المملكة <span class="small" id="onMapHint"></span></h2>
           <div class="legend" id="onLegend"></div>
           <svg id="onMapSvg" viewBox="0 0 720 600" role="img" aria-label="خريطة مناطق المملكة"></svg>
-          <p><button id="onZoomOutBtn">🔍 عرض المملكة كاملة</button></p>
+          <p><button id="onZoomOutBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>عرض المملكة كاملة</button></p>
           <div id="onPlayersPlay"></div>
         </div>
         <div class="card">
@@ -268,9 +269,9 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
           <div id="onPollBox"></div>
           <div class="opts" id="onOpts"></div>
           <p>
-            <button id="onFiftyBtn">✂️ حذف إجابتين</button>
-            <button id="onAudienceBtn">👥 سؤال الجمهور</button>
-            <button class="btn-yellow hidden" id="onNextBtn">المنطقة الجاية ➡️</button>
+            <button id="onFiftyBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>حذف إجابتين</button>
+            <button id="onAudienceBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>سؤال الجمهور</button>
+            <button class="btn-yellow hidden" id="onNextBtn">المنطقة الجاية</button>
           </p>
           <p class="small" id="onLifeInfo"></p>
         </div>
@@ -280,43 +281,43 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
       <div id="onDoneBody" style="font-size:20px"></div>
     </div>
     <div class="card hidden" id="onHostPanel">
-      <h2>🎤 تحكم الهوست الكامل</h2>
+      <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>تحكم الهوست الكامل</h2>
       <div class="onHostGrid">
-        <button id="onPauseBtn">⏸️ إيقاف مؤقت</button>
-        <button id="onUndoBtn">↩️ تراجع</button>
-        <button id="onChangeQBtn">🔄 غيّر السؤال</button>
-        <button id="onSkipBtn">⏭️ تخطَّ السؤال</button>
-        <button id="onRevealBtn">👀 اكشف الإجابة</button>
+        <button id="onPauseBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>إيقاف مؤقت</button>
+        <button id="onUndoBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg>تراجع</button>
+        <button id="onChangeQBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>غيّر السؤال</button>
+        <button id="onSkipBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>تخطَّ السؤال</button>
+        <button id="onRevealBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>اكشف الإجابة</button>
       </div>
       <h3>حكم يدوي على فريق</h3>
       <div class="onHostGrid">
         <select id="onForceTeam" style="width:auto"></select>
-        <button class="btn-green" id="onForceCorrectBtn">✅ احسبها صح (نقطة تقدّم بالمنطقة)</button>
-        <button class="btn-pink" id="onForceWrongBtn">❌ احسبها غلط (يخرج من السؤال)</button>
+        <button class="btn-green" id="onForceCorrectBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>احسبها صح (نقطة تقدّم بالمنطقة)</button>
+        <button class="btn-pink" id="onForceWrongBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>احسبها غلط (يخرج من السؤال)</button>
       </div>
       <h3>نقاط الفرق (زيادة / تنقيص)</h3>
       <div id="onAdjust"></div>
       <h3>دور اختيار المنطقة</h3>
       <div class="onHostGrid">
         <select id="onChooserSel" style="width:auto"></select>
-        <button id="onSetChooserBtn">🗺️ عطِه الدور</button>
+        <button id="onSetChooserBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 5.6 9 3 3.7 5.3a1 1 0 0 0-.7 1v12.4a.5.5 0 0 0 .7.5L9 17l6 3 5.3-2.3a1 1 0 0 0 .7-1V4.3a.5.5 0 0 0-.7-.5Z"/><path d="M9 3v14"/><path d="M15 6v14"/></svg>عطِه الدور</button>
       </div>
       <h3>إعدادات اللوبي</h3>
       <div class="grid2">
         <div><label>عدد الفرق</label><select id="onLobbyTeamCount"><option>2</option><option>3</option><option>4</option></select>
-        <label>نوع المباراة</label><select id="onLobbyMode"><option value="league">🏆 دوري رمضان</option><option value="friendly">🤝 خارج الدوري</option></select></div>
-        <div><label>مستوى الصعوبة</label><select id="onLobbyDiff"><option value="easy">🟢 سهل</option><option value="medium">🟡 متوسط</option><option value="hard">🔴 صعب</option></select>
+        <label>نوع المباراة</label><select id="onLobbyMode"><option value="league">دوري رمضان</option><option value="friendly">خارج الدوري</option></select></div>
+        <div><label>مستوى الصعوبة</label><select id="onLobbyDiff"><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select>
         <label>حد الأسئلة</label><select id="onLobbyLimit"><option value="30">٣٠</option><option value="60">٦٠</option><option value="999">الكل</option></select>
         <label>المؤقّت</label><select id="onLobbyTimer"><option value="0">بدون</option><option value="30">٣٠ ثانية</option><option value="60">٦٠ ثانية</option></select>
         <label>اسم الحلقة</label><input id="onLobbyEpisode" maxlength="40"></div>
       </div>
       <p><button id="onApplySettingsBtn">طبّق الإعدادات (من اللوبي)</button></p>
       <div class="onHostGrid">
-        <button class="btn-pink" id="onEndBtn">🏁 إنهاء الحلقة</button>
-        <button id="onToLobbyBtn">🏠 رجوع للوبي / حلقة جديدة</button>
-        <button class="btn-pink" id="onCloseRoomBtn">🔒 قفل الغرفة</button>
+        <button class="btn-pink" id="onEndBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>إنهاء الحلقة</button>
+        <button id="onToLobbyBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>رجوع للوبي / حلقة جديدة</button>
+        <button class="btn-pink" id="onCloseRoomBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>قفل الغرفة</button>
       </div>
-      <p class="small">تعيين الكابتن 👑 وطرد اللاعبين 🚪 من قائمة الفرق في اللوبي، وتقدر تغيّر الكابتن أي وقت من نفس القائمة.</p>
+      <p class="small">تعيين الكابتن  وطرد اللاعبين  من قائمة الفرق في اللوبي، وتقدر تغيّر الكابتن أي وقت من نفس القائمة.</p>
     </div>
   </section>
   <div id="onToast" class="hidden"></div>
@@ -327,11 +328,11 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
     <div class="scoreboard" id="scoreboard"></div>
     <div class="gameWrap">
       <div class="card" id="mapCard">
-        <h2>🗺️ خريطة المملكة <span class="small" id="mapHint"></span></h2>
+        <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 5.6 9 3 3.7 5.3a1 1 0 0 0-.7 1v12.4a.5.5 0 0 0 .7.5L9 17l6 3 5.3-2.3a1 1 0 0 0 .7-1V4.3a.5.5 0 0 0-.7-.5Z"/><path d="M9 3v14"/><path d="M15 6v14"/></svg>خريطة المملكة <span class="small" id="mapHint"></span></h2>
         <div class="legend" id="legend"></div>
         <svg id="mapSvg" viewBox="0 0 720 600" role="img" aria-label="خريطة مناطق المملكة"></svg>
         <p>
-          <button id="zoomOutBtn">🔍 عرض المملكة كاملة</button>
+          <button id="zoomOutBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>عرض المملكة كاملة</button>
           <button id="endBtn" class="btn-pink">إنهاء الحلقة</button>
         </p>
       </div>
@@ -341,14 +342,14 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
         <div id="qText">اختر منطقة من الخريطة لبدء السؤال.</div>
         <div id="pollBox"></div>
         <div class="opts" id="opts"></div>
-        <p class="small" id="hostHint" style="margin-top:16px;font-weight:800">🎤 المقدم: اضغط إجابة الفريق أولًا، وبعد ما تنكشف صح أو خطأ بتطلع لك قائمة تحدد منها الفريق اللي جاوب.</p>
+        <p class="small" id="hostHint" style="margin-top:16px;font-weight:800">المقدم: اضغط إجابة الفريق أولًا، وبعد ما تنكشف صح أو خطأ بتطلع لك قائمة تحدد منها الفريق اللي جاوب.</p>
         <div id="hostBar" class="hidden">
-          <b>🎤 تحكم المقدم اللاعب</b>
+          <b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>تحكم المقدم اللاعب</b>
           <div class="row">
-            <button id="myAnswerBtn">🎤 هذي إجابتي أنا</button>
-            <button id="revealBtn">👀 اكشف الإجابة</button>
-            <button id="changeQBtn">🔄 غيّر السؤال</button>
-            <button id="undoBtn">↩️ تراجع</button>
+            <button id="myAnswerBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>هذي إجابتي أنا</button>
+            <button id="revealBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>اكشف الإجابة</button>
+            <button id="changeQBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>غيّر السؤال</button>
+            <button id="undoBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg>تراجع</button>
           </div>
           <div class="row">
             <span style="font-weight:800">نقاط:</span>
@@ -359,9 +360,9 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
           <p class="small" style="margin:4px 0">قبل ما تجاوب بنفسك فعّل «هذي إجابتي أنا» ثم اضغط خيارك — تنحسب لفريقك مباشرة بدون قائمة. إجابات بقية الفرق اضغطها عادي وبتطلع لك قائمة تحدد منها الفريق.</p>
         </div>
         <p>
-          <button id="fiftyBtn">✂️ حذف إجابتين</button>
-          <button id="audienceBtn">👥 سؤال الجمهور</button>
-          <button id="skipBtn">⏭️ تخطي السؤال</button>
+          <button id="fiftyBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>حذف إجابتين</button>
+          <button id="audienceBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>سؤال الجمهور</button>
+          <button id="skipBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>تخطي السؤال</button>
         </p>
         <p class="small" id="lifeInfo"></p>
       </div>
@@ -371,10 +372,10 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
   <!-- RESULT -->
   <section id="result" class="hidden">
     <div class="card" style="text-align:center">
-      <h1 id="resultTitle">🏆 نهاية الحلقة</h1>
+      <h1 id="resultTitle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>نهاية الحلقة</h1>
       <div id="resultBody" style="font-size:20px"></div>
-      <p><button class="btn-green" id="againBtn" style="font-size:22px">🔁 حلقة جديدة</button>
-      <button id="homeBtn">🏠 الرئيسية</button></p>
+      <p><button class="btn-green" id="againBtn" style="font-size:22px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>حلقة جديدة</button>
+      <button id="homeBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>الرئيسية</button></p>
     </div>
   </section>
 </main>
@@ -399,7 +400,9 @@ const QUESTIONS={"riyadh": [{"q": "ما عاصمة المملكة العربية
 const REGIONS=[{"id": "tabuk", "name": "تبوك", "lx": 148.9, "ly": 167.3, "zoom": [20, 105, 207, 202], "path": "M46.5,126.9L44.5,135.1L45.3,140.2L40.9,153.5L38.3,156.4L39.5,158.7L42.4,154.6L45.8,155.7L45.3,157.2L46.3,155.5L46.6,157.2L52.9,155.4L57.9,157.8L56.3,159.5L61.1,164.5L68.4,180.2L82.8,200.6L97.4,230.3L103.0,233.6L102.0,239.0L103.2,242.7L106.0,244.9L106.7,243.5L110.4,247.7L119.7,265.2L120.1,276.6L116.8,277.3L124.0,288.9L125.5,284.6L142.4,277.7L143.4,255.0L139.1,253.0L136.3,243.9L129.4,234.1L123.5,230.3L120.6,231.6L117.4,221.9L120.0,212.4L112.8,207.9L111.8,192.7L105.8,189.1L119.0,183.0L127.5,186.2L135.2,182.4L141.0,193.6L148.8,195.9L152.7,204.8L158.8,201.5L164.3,203.4L166.0,199.9L168.2,203.5L178.0,209.2L195.2,207.2L198.2,210.0L202.4,199.5L208.9,191.7L208.2,189.3L201.7,184.4L197.3,167.5L187.7,158.9L171.1,152.1L163.7,154.8L161.0,151.4L146.7,150.7L140.1,148.1L136.2,142.8L134.8,127.7L128.9,131.7L125.3,138.4L107.9,135.8L96.7,138.9L94.3,138.1L85.5,126.1L77.4,123.1L62.7,125.2L58.0,127.7L46.5,126.9ZM113.1,256.1L110.8,254.3L113.1,256.1ZM110.5,256.2L109.4,257.1L105.5,253.2L109.2,258.3L110.5,256.2ZM105.9,253.2L108.6,255.2L102.6,251.1L105.9,253.2ZM102.6,250.4L98.0,247.7L98.4,245.5L96.8,247.7L98.3,249.8L102.6,250.4ZM98.4,244.5L100.4,245.3L98.7,242.1L99.8,239.7L98.4,244.5Z", "tint": "#a9cff9", "cities": [["تبوك", 99.2, 145.7, 30], ["الوجه", 99.5, 225.5, 20], ["ضباء", 72.7, 184.1, 20], ["حقل", 58, 130, 20], ["تيماء", 159.3, 173.7, 20]]}, {"id": "jouf", "name": "الجوف", "lx": 158.1, "ly": 102.0, "zoom": [28, 0, 252, 180], "path": "M142.4,19.9L111.1,29.6L142.2,66.7L132.1,72.9L127.3,84.8L104.0,90.7L96.4,104.1L83.1,115.4L49.8,109.4L46.0,126.5L58.0,127.7L62.7,125.2L77.4,123.1L85.5,126.1L94.3,138.1L96.7,138.9L107.9,135.8L125.3,138.4L128.9,131.7L134.1,127.5L135.9,129.8L136.2,142.8L140.1,148.1L146.7,150.7L161.0,151.4L163.0,154.7L170.4,152.1L173.3,153.6L178.1,148.6L206.3,134.1L220.4,129.4L225.5,123.3L227.8,107.0L261.7,82.2L250.5,66.6L239.7,64.4L230.6,57.9L209.1,57.8L199.8,52.9L179.2,49.5L148.6,51.6L138.9,38.9L142.4,19.9Z", "tint": "#8abef5", "cities": [["سكاكا", 215.5, 83.0, 30], ["دومة الجندل", 194.5, 95.8, 20], ["القريات", 122.7, 35.7, 20], ["طبرجل", 149.5, 66.6, 10]]}, {"id": "northern", "name": "الحدود الشمالية", "lx": 344.1, "ly": 51.7, "zoom": [121, 0, 297, 198], "path": "M399.8,119.7L346.9,115.0L267.1,45.0L215.1,13.0L178.1,6.1L172.2,10.9L142.4,19.9L138.7,34.1L139.3,40.0L149.3,51.9L179.2,49.5L199.8,52.9L209.1,57.8L230.6,57.9L239.7,64.4L250.5,66.6L261.7,82.2L227.8,107.0L225.5,123.3L220.4,129.4L226.4,131.5L244.7,127.2L255.5,130.2L264.8,128.9L276.6,132.1L285.2,140.1L294.3,137.5L296.2,143.7L298.8,145.6L309.8,148.1L317.1,144.4L328.7,165.8L341.8,169.4L352.6,180.0L356.0,177.3L354.4,174.1L355.5,169.6L362.8,159.2L375.4,134.4L380.7,128.6L399.8,119.7Z", "tint": "#c2dcfa", "cities": [["عرعر", 235.5, 48.7, 30], ["رفحاء", 310.2, 99.1, 20], ["طريف", 162.9, 23.0, 20], ["العويقيلة", 270.9, 60.6, 10]]}, {"id": "hail", "name": "حائل", "lx": 216.0, "ly": 159.9, "zoom": [155, 101, 213, 186], "path": "M220.4,129.4L206.3,134.1L178.1,148.6L173.3,153.6L186.5,158.3L195.5,165.5L198.0,169.1L201.7,184.4L208.9,190.2L201.5,201.6L198.2,210.0L198.9,214.0L197.1,219.2L198.0,221.5L202.5,222.9L200.9,237.4L202.4,257.0L204.5,259.8L222.5,256.3L229.5,249.9L246.8,251.7L262.7,245.2L261.6,237.6L263.5,235.5L269.1,236.6L269.0,229.9L270.7,225.4L275.5,224.4L281.1,215.4L292.8,205.7L300.8,201.6L305.8,193.9L322.5,184.9L333.1,193.7L340.4,194.4L344.9,188.9L346.2,180.9L350.2,177.7L341.8,169.4L328.7,165.8L317.1,144.4L309.8,148.1L298.8,145.6L296.2,143.7L294.3,137.5L285.2,140.1L276.6,132.1L264.8,128.9L255.5,130.2L244.7,127.2L226.4,131.5L220.4,129.4Z", "tint": "#93d2ea", "cities": [["حائل", 255.3, 178.1, 30], ["بقعاء", 277.6, 160.6, 20], ["الشنان", 277.0, 191.6, 10], ["الغزالة", 234.0, 197.5, 10]]}, {"id": "madinah", "name": "المدينة المنورة", "lx": 222.1, "ly": 260.6, "zoom": [84, 164, 206, 219], "path": "M124.0,288.9L126.4,293.3L125.4,295.4L128.2,299.1L131.5,299.8L132.9,298.2L138.7,303.5L141.2,301.3L141.0,303.0L142.3,302.9L140.8,303.9L153.9,313.9L156.6,317.1L159.3,326.1L161.0,326.9L159.9,325.4L161.1,325.2L162.4,330.7L171.1,329.9L178.9,339.6L186.0,339.6L188.1,343.8L201.1,340.9L202.4,344.6L200.3,353.0L205.9,357.0L206.3,364.5L209.7,365.3L216.3,360.7L224.1,361.8L228.3,355.4L247.8,338.7L243.0,331.3L256.2,322.4L257.6,319.1L257.2,311.2L264.4,311.0L264.8,293.9L267.7,286.3L264.2,282.8L260.9,271.8L254.1,268.0L254.3,256.6L252.9,253.6L230.4,249.7L222.5,256.3L204.0,259.5L202.2,256.0L200.9,237.4L202.5,222.9L197.1,220.1L199.0,213.2L197.2,208.3L178.0,209.2L168.2,203.5L165.4,199.9L164.3,203.4L158.8,201.5L152.7,204.8L148.8,195.9L141.0,193.6L135.2,182.4L127.5,186.2L119.0,183.0L105.6,189.8L111.3,191.6L112.4,207.1L120.0,212.4L117.4,221.9L120.6,231.6L123.5,230.3L129.4,234.1L136.3,243.9L139.1,253.0L143.4,255.0L142.4,277.7L125.5,284.6L124.0,288.9Z", "tint": "#a9cff9", "cities": [["المدينة المنورة", 191.9, 291.5, 40], ["ينبع", 144.6, 305.7, 30], ["العلا", 140.4, 211.7, 30], ["خيبر", 182.1, 245.7, 20], ["بدر", 166.9, 317.3, 20]]}, {"id": "qassim", "name": "القصيم", "lx": 286.2, "ly": 202.8, "zoom": [196, 143, 206, 186], "path": "M267.7,286.3L273.0,279.7L280.4,282.9L296.8,283.4L299.4,280.0L298.5,273.2L304.4,265.6L317.3,261.3L326.4,250.6L347.5,250.2L346.4,234.4L337.3,219.3L337.7,210.3L350.8,198.9L350.1,192.7L344.9,188.9L340.4,194.4L333.9,193.9L322.5,184.9L308.0,192.3L300.8,201.6L292.8,205.7L281.1,215.4L275.5,224.4L270.7,225.4L269.0,229.9L269.1,236.6L263.5,235.5L261.6,237.6L263.3,244.7L246.8,251.7L254.0,254.8L254.1,268.0L260.9,271.8L264.2,282.8L267.7,286.3Z", "tint": "#b7e6c9", "cities": [["بريدة", 326.3, 211.8, 30], ["عنيزة", 322.6, 248.1, 30], ["الرس", 298.4, 245.8, 20], ["المذنب", 340, 232, 10], ["البكيرية", 303.9, 221.9, 10]]}, {"id": "riyadh", "name": "الرياض", "lx": 377.7, "ly": 357.6, "zoom": [246, 159, 229, 345], "path": "M356.0,177.3L353.3,180.1L350.2,177.7L346.2,180.9L344.8,188.4L350.1,192.7L351.5,197.7L337.7,210.3L337.4,220.9L346.4,234.4L347.5,250.2L326.4,250.6L317.3,261.3L304.4,265.6L298.5,273.2L299.4,280.0L296.8,283.4L280.4,282.9L271.6,280.2L264.8,293.9L264.2,316.8L268.1,321.6L276.3,347.4L293.5,350.4L295.5,352.4L294.9,360.2L296.4,363.2L310.1,364.9L310.8,385.3L308.3,391.1L307.3,407.5L315.7,421.8L327.5,437.3L323.9,454.3L329.0,463.2L341.0,476.0L353.9,484.5L364.6,486.0L440.0,475.7L456.9,321.9L455.9,306.4L452.1,299.0L432.4,279.6L430.4,224.7L419.2,219.2L412.1,211.2L404.7,211.7L393.8,203.9L384.1,202.3L377.4,195.2L363.8,188.5L360.2,180.9L356.0,177.3Z", "tint": "#8abef5", "cities": [["الرياض", 413.9, 283.6, 50], ["الدرعية", 390.1, 277.8, 30], ["الخرج", 427.5, 304.5, 20], ["الدوادمي", 337.7, 290.0, 20], ["المجمعة", 367.0, 238.2, 20], ["وادي الدواسر", 349.9, 441.1, 20]]}, {"id": "eastern", "name": "الشرقية", "lx": 533.2, "ly": 338.9, "zoom": [336, 101, 362, 484], "path": "M430.4,566.6L435.3,552.9L452.7,527.3L479.8,511.1L569.1,495.7L660.6,458.4L680.7,383.6L667.0,357.4L664.5,360.5L586.8,348.7L557.4,306.1L556.7,299.5L551.9,297.0L547.8,297.6L549.6,292.4L554.5,287.3L551.4,285.5L548.5,289.8L547.5,285.8L538.7,287.9L533.4,281.2L532.0,281.6L531.0,276.2L525.9,269.7L523.2,255.5L520.4,252.6L519.4,253.8L513.3,245.7L516.7,248.2L511.9,234.9L509.5,233.1L508.5,234.4L508.1,229.3L509.8,227.0L513.1,233.1L515.4,222.4L514.6,219.4L509.7,216.0L508.4,207.4L513.6,209.7L508.0,203.0L499.6,198.7L495.7,193.3L495.7,189.9L493.2,190.6L494.3,192.2L489.7,191.6L490.9,189.6L488.1,189.5L487.8,184.3L485.1,184.8L486.3,181.7L482.0,180.7L487.8,180.4L485.6,176.8L480.1,177.1L477.3,174.0L475.7,175.8L475.3,173.6L473.2,174.3L474.6,171.5L471.6,170.3L472.6,166.3L472.4,168.9L474.0,167.2L473.4,170.0L474.7,166.3L470.5,161.3L472.0,159.6L467.7,158.1L466.7,151.8L463.7,148.0L464.1,144.7L462.1,145.4L462.9,141.2L461.0,139.7L437.7,140.0L430.5,122.8L403.0,119.0L385.0,126.1L377.7,131.6L356.2,168.3L354.4,174.1L360.7,181.7L363.8,188.5L377.4,195.2L384.1,202.3L393.8,203.9L404.7,211.7L412.1,211.2L419.2,219.2L430.4,224.7L432.4,279.6L452.1,299.0L456.6,309.1L456.9,321.9L430.4,566.6ZM495.5,184.0L493.6,183.7L492.2,186.3L494.5,184.2L495.5,186.1L499.3,185.3L495.5,184.0Z", "tint": "#c2dcfa", "cities": [["الدمام", 508, 216, 40], ["الخبر", 514, 241, 30], ["الأحساء", 495.8, 258.1, 30], ["الجبيل", 494, 191, 30], ["حفر الباطن", 385.9, 143.8, 20], ["الخفجي", 462, 146, 20]]}, {"id": "makkah", "name": "مكة المكرمة", "lx": 261.8, "ly": 340.8, "zoom": [136, 292, 206, 254], "path": "M255.6,465.8L249.4,467.2L243.8,481.6L240.2,481.4L233.4,473.9L232.8,460.0L228.3,455.1L231.7,451.0L238.5,448.4L241.9,440.7L241.3,433.0L243.0,430.2L246.7,431.1L249.8,436.9L264.1,433.2L270.0,444.1L272.7,445.3L293.0,428.5L302.1,426.0L306.6,426.9L315.7,421.8L307.2,406.7L308.3,391.1L310.8,385.3L310.1,364.9L296.4,363.2L294.9,360.2L295.5,352.4L293.5,350.4L276.3,347.4L268.1,321.6L264.4,317.6L264.4,311.0L257.2,311.2L257.6,319.1L256.2,322.4L243.0,331.3L243.4,333.7L247.9,336.9L247.2,339.4L241.2,342.9L224.1,361.8L216.3,360.7L210.4,365.3L206.3,364.5L205.9,357.0L200.3,353.0L202.4,344.6L201.1,340.9L188.1,343.8L186.0,339.6L178.9,339.6L171.1,329.9L162.4,330.7L167.1,340.8L167.2,346.4L170.1,347.7L172.2,351.2L170.6,351.5L168.8,348.5L170.3,352.2L172.4,355.8L171.6,352.7L173.7,355.1L172.9,356.6L175.8,363.3L175.4,370.0L177.7,368.6L174.5,374.9L173.5,383.6L171.2,383.4L175.3,393.9L176.6,393.1L176.1,399.5L178.5,405.9L175.8,409.2L178.6,416.9L182.4,423.8L187.0,427.4L186.2,429.5L188.7,430.4L190.6,437.1L196.5,445.2L202.0,448.6L200.8,446.8L206.4,447.8L220.1,459.7L223.8,467.2L226.5,466.6L228.1,469.7L227.0,472.9L232.6,476.7L233.0,482.8L235.4,485.7L236.4,490.9L239.7,493.0L238.5,497.9L241.9,501.7L240.7,506.8L247.5,515.2L249.3,524.5L252.5,528.3L257.2,522.6L259.0,514.4L255.8,504.6L246.9,502.4L246.2,489.8L252.9,487.1L258.5,487.2L260.4,485.1L260.7,467.9L258.8,465.2L255.6,465.8Z", "tint": "#93d2ea", "cities": [["مكة المكرمة", 203.3, 399.8, 50], ["جدة", 179.1, 402.7, 40], ["الطائف", 222.3, 415.3, 30], ["رابغ", 174.2, 353.8, 20], ["القنفذة", 236.7, 490.7, 20]]}, {"id": "bahah", "name": "الباحة", "lx": 226.7, "ly": 441.5, "zoom": [144, 363, 206, 186], "path": "M265.8,435.0L262.7,432.9L249.8,436.9L246.7,431.1L243.0,430.2L241.3,433.0L241.9,440.7L238.5,448.4L231.7,451.0L228.3,455.1L232.8,460.0L233.4,473.9L240.2,481.4L244.9,480.7L249.4,467.2L255.6,465.8L260.0,451.6L265.6,446.1L264.3,440.7L265.8,435.0Z", "tint": "#b7e6c9", "cities": [["الباحة", 259, 452, 30], ["بلجرشي", 248, 471, 20], ["المخواة", 233, 461, 20], ["المندق", 242, 441, 10]]}, {"id": "asir", "name": "عسير", "lx": 316.7, "ly": 491.8, "zoom": [191, 395, 206, 186], "path": "M341.6,476.4L329.0,463.2L323.9,454.3L327.5,437.3L315.7,421.8L306.6,426.9L302.1,426.0L293.0,428.5L272.7,445.3L269.5,443.4L265.8,435.0L264.3,440.7L265.6,446.1L260.0,451.6L255.6,465.8L258.8,465.2L260.7,467.9L260.4,485.1L248.8,489.9L246.6,488.8L246.2,500.1L248.1,503.4L256.4,505.2L259.0,514.4L257.8,521.1L262.8,521.8L263.1,531.0L267.9,531.7L270.5,536.1L277.6,537.1L284.0,545.5L285.6,544.7L288.4,535.6L293.0,533.1L294.2,537.8L305.7,552.2L310.2,550.9L314.8,553.8L315.1,524.6L328.3,506.2L337.0,501.0L338.0,495.7L336.8,488.4L341.2,483.2L341.6,476.4Z", "tint": "#a9cff9", "cities": [["أبها", 274.2, 529.3, 40], ["خميس مشيط", 295.4, 517.2, 30], ["محايل", 262.0, 508.3, 20], ["بيشة", 283.3, 457.9, 20], ["النماص", 270.6, 485.2, 20]]}, {"id": "jazan", "name": "جازان", "lx": 275.5, "ly": 542.2, "zoom": [176, 464, 206, 136], "path": "M257.8,521.1L252.4,529.3L258.3,539.1L260.8,539.6L274.0,553.2L275.9,569.2L275.7,563.4L281.4,570.0L282.4,576.4L286.5,580.2L288.9,593.6L291.4,592.5L292.5,589.6L296.4,587.5L297.9,582.4L300.8,582.7L301.8,577.7L298.7,573.5L298.9,566.9L300.1,562.3L303.0,560.0L300.3,558.0L305.7,552.2L294.2,537.8L293.0,533.1L288.4,535.6L285.6,544.7L284.0,545.5L277.6,537.1L270.5,536.1L267.9,531.7L263.1,531.0L262.8,521.8L257.8,521.1ZM270.5,581.1L266.7,577.1L265.9,580.8L261.9,579.6L257.4,574.0L258.0,577.1L263.4,582.5L267.4,581.6L268.4,582.8L267.0,583.7L270.2,585.7L270.5,581.1ZM262.3,577.9L264.9,579.1L262.7,576.2L264.3,575.6L262.9,571.2L260.6,569.7L262.6,571.8L259.8,574.2L262.3,577.9Z", "tint": "#8abef5", "cities": [["جازان", 285, 576, 30], ["صبيا", 283, 552, 20], ["أبو عريش", 300, 562, 10], ["فرسان", 263, 580, 20]]}, {"id": "najran", "name": "نجران", "lx": 383.8, "ly": 516.1, "zoom": [274, 431, 206, 169], "path": "M440.0,475.7L364.6,486.0L353.9,484.5L341.6,476.4L341.2,483.2L336.8,488.4L338.0,495.7L337.0,501.0L328.3,506.2L315.1,524.6L314.8,553.8L317.6,557.0L322.3,557.0L323.2,558.9L330.3,555.1L361.3,554.2L369.4,558.5L396.6,561.8L408.5,559.9L416.4,571.8L423.1,571.7L430.4,566.6L440.0,475.7Z", "tint": "#c2dcfa", "cities": [["نجران", 329.8, 551.9, 30], ["شرورة", 421.0, 551.9, 20], ["حبونا", 339.2, 528.9, 10], ["يدمة", 359.9, 542.3, 10]]}];
 /* Region-majority core: base questions by region size; difficulty scales count + question level */
 const REGION_BASE={eastern:11,riyadh:9,northern:7,tabuk:7,madinah:7,makkah:7,hail:6,jouf:6,najran:6,asir:5,qassim:5,jazan:3,bahah:3};
-const DIFFS={easy:{name:"سهل",icon:"🟢",level:1,mult:.6},medium:{name:"متوسط",icon:"🟡",level:2,mult:1},hard:{name:"صعب",icon:"🔴",level:3,mult:1.5}};
+const ICONS={trophy:`<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>`,scroll:`<path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/>`,volume:`<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>`,"volume-x":`<path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>`,smartphone:`<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>`,globe:`<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>`,users:`<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,mic:`<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>`,play:`<polygon points="6 3 20 12 6 21 6 3"/>`,tv:`<rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/>`,map:`<path d="M14.1 5.6 9 3 3.7 5.3a1 1 0 0 0-.7 1v12.4a.5.5 0 0 0 .7.5L9 17l6 3 5.3-2.3a1 1 0 0 0 .7-1V4.3a.5.5 0 0 0-.7-.5Z"/><path d="M9 3v14"/><path d="M15 6v14"/>`,scissors:`<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>`,pause:`<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>`,undo:`<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>`,refresh:`<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>`,skip:`<polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/>`,eye:`<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>`,check:`<path d="M20 6 9 17l-5-5"/>`,x:`<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`,flag:`<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>`,home:`<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>`,lock:`<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,copy:`<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`,logout:`<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>`,search:`<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`,crown:`<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>`,mail:`<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>`,sofa:`<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/>`,trash:`<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>`,pin:`<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>`};
+const icon=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
+const DIFFS={easy:{name:"سهل",icon:"",level:1,mult:.6},medium:{name:"متوسط",icon:"",level:2,mult:1},hard:{name:"صعب",icon:"",level:3,mult:1.5}};
 const neededFor=(regionId,diff)=>Math.max(3,Math.round(REGION_BASE[regionId]*DIFFS[diff].mult));
 const bonusFor=regionId=>REGION_BASE[regionId]*10;
 function freshRegions(diff,teamCount){const o={};for(const r of REGIONS)o[r.id]={needed:neededFor(r.id,diff),answered:0,progress:Array(teamCount).fill(0),owner:null,bonus:bonusFor(r.id)};return o;}
@@ -413,7 +416,7 @@ function regionMapSVG(regionsState,teams){
     h+=`<path class="region-pick" data-region="${r.id}" d="${r.path}" fill="${fill}" fill-opacity="${st.owner!=null?.92:.88}" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"><title>${r.name}</title></path>`;
     if(st.owner==null&&leadVal>0)h+=`<path d="${r.path}" fill="${teams[leader].color}" fill-opacity="${Math.min(.55,.15+leadVal/st.needed*.5)}" stroke="none" style="pointer-events:none"/>`;
     h+=`<text class="region-name" x="${r.lx}" y="${r.ly}" text-anchor="middle">${r.name}</text>`;
-    const prog=st.owner!=null?`🏆 ${teams[st.owner].name}`:`${st.answered}/${st.needed} سؤال`;
+    const prog=st.owner!=null?`${teams[st.owner].name}`:`${st.answered}/${st.needed} سؤال`;
     h+=`<text class="region-prog" x="${r.lx}" y="${r.ly+17}" text-anchor="middle">${prog}</text>`;
     // mini progress bar segmented by team share
     const bw=54,bx=r.lx-bw/2,by=r.ly+22;let cx=bx;
@@ -460,7 +463,7 @@ function setMode(m){mode=m;$("modeLeague").classList.toggle("sel",m==="league");
   $("hostPlayBox").classList.toggle("hidden",m!=="friendly");if(m==="friendly")refreshHostTeamOptions();sClick();}
 $("modeLeague").onclick=()=>setMode("league");
 $("modeFriendly").onclick=()=>setMode("friendly");
-$("soundBtn").onclick=()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊 الصوت":"🔇 صامت";};
+$("soundBtn").onclick=()=>{soundOn=!soundOn;$("soundBtn").innerHTML=icon(soundOn?"volume":"volume-x")+(soundOn?"الصوت":"صامت");};
 
 /* ---------- map ---------- */
 let mapZoomRegion=null;
@@ -470,7 +473,7 @@ function buildMap(){
   svg.querySelectorAll(".region-pick").forEach(el=>{
     el.addEventListener("click",()=>chooseRegion(el.dataset.region));
   });
-  $("legend").innerHTML=G.teams.map((t,i)=>`<span style="background:${t.color}">${t.name}${G.hostTeam===i?" 🎤":""} · ${t.regionsWon} منطقة</span>`).join("");
+  $("legend").innerHTML=G.teams.map((t,i)=>`<span style="background:${t.color}">${t.name}${G.hostTeam===i?" (المقدم)":""} · ${t.regionsWon} منطقة</span>`).join("");
 }
 function zoomTo(vb){
   const svg=$("mapSvg"),cur=svg.getAttribute("viewBox").split(" ").map(Number),t0=performance.now();
@@ -495,13 +498,13 @@ function startGame(){
   $("setup").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
   $("hostBar").classList.toggle("hidden",hostTeam===null);
   $("hostHint").textContent=hostTeam===null
-    ?"🎤 المقدم: اضغط إجابة الفريق أولًا، وبعد ما تنكشف صح أو خطأ بتطلع لك قائمة تحدد منها الفريق اللي جاوب."
-    :`🎤 أنت المقدم ولاعب في ${teams[hostTeam].name}: اختر مناطقك في دورك وجاوب بنفسك (الإجابة الصحيحة مخفية عنك لين تنكشف)، وقبل إجابتك فعّل «هذي إجابتي أنا».`;
+    ?"المقدم: اضغط إجابة الفريق أولًا، وبعد ما تنكشف صح أو خطأ بتطلع لك قائمة تحدد منها الفريق اللي جاوب."
+    :`أنت المقدم ولاعب في ${teams[hostTeam].name}: اختر مناطقك في دورك وجاوب بنفسك (الإجابة الصحيحة مخفية عنك لين تنكشف)، وقبل إجابتك فعّل «هذي إجابتي أنا».`;
   if(hostTeam!==null)$("adjTeamSel").innerHTML=teams.map((t,i)=>`<option value="${i}">${t.name}</option>`).join("");
   setMyAnswer(false);
   buildMap();renderScores();setStatus(hostTeam===0
-    ?`🎬 بدأت الحلقة (${DIFFS[difficulty].icon} ${DIFFS[difficulty].name})! دورك يا مقدم (${teams[0].name}) — اختر أول منطقة من الخريطة.`
-    :`🎬 بدأت الحلقة (${DIFFS[difficulty].icon} ${DIFFS[difficulty].name})! ${teams[0].name} يختار أول منطقة من الخريطة.`);
+    ?`بدأت الحلقة (${DIFFS[difficulty].name})! دورك يا مقدم (${teams[0].name}) — اختر أول منطقة من الخريطة.`
+    :`بدأت الحلقة (${DIFFS[difficulty].name})! ${teams[0].name} يختار أول منطقة من الخريطة.`);
   $("qText").textContent="اختر منطقة من الخريطة لبدء السؤال. الرقم تحت اسم المنطقة = أسئلة انلعبت / أسئلة لازمة لأخذها.";$("opts").innerHTML="";$("pollBox").innerHTML="";
   updateLife();sFanfare();window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -509,11 +512,11 @@ function setStatus(t){$("status").textContent=t;}
 function renderScores(){
   $("scoreboard").innerHTML=G.teams.map((t,i)=>
    `<div class="score ${G.chooser===i&&G.phase==="choose"?"turn":""}" style="background:${t.color}22">
-     <div style="font-weight:900;color:${t.color}">${t.name}${G.hostTeam===i?" 🎤":""}</div><div class="pts">${t.score}</div>
-     <div class="small">🗺️ ${t.regionsWon} منطقة</div></div>`).join("");
+     <div style="font-weight:900;color:${t.color}">${t.name}${G.hostTeam===i?" (المقدم)":""}</div><div class="pts">${t.score}</div>
+     <div class="small">${t.regionsWon} منطقة</div></div>`).join("");
 }
 function updateLife(){
-  $("lifeInfo").textContent="وسائل المساعدة: "+G.teams.map((t,i)=>`${t.name}${G.hostTeam===i?" 🎤":""} (حذف ×${t.fifty} · جمهور ×${t.audience})`).join(" · ");
+  $("lifeInfo").textContent="وسائل المساعدة: "+G.teams.map((t,i)=>`${t.name}${G.hostTeam===i?" (المقدم)":""} (حذف ×${t.fifty} · جمهور ×${t.audience})`).join(" · ");
 }
 /* Team selection happens AFTER the answer is revealed: popup menu for the host. */
 let pickCallback=null;
@@ -545,20 +548,20 @@ function pickQuestion(regionId){
 function chooseRegion(regionId){
   if(!G||G.phase!=="choose")return;
   const region=REGIONS.find(r=>r.id===regionId),st=G.regions[regionId];
-  if(st.owner!==null){setStatus(`🏆 منطقة ${region.name} أخذها ${G.teams[st.owner].name} خلاص — اختر منطقة ثانية.`);return;}
+  if(st.owner!==null){setStatus(`منطقة ${region.name} أخذها ${G.teams[st.owner].name} خلاص — اختر منطقة ثانية.`);return;}
   G.current={regionId,regionName:region.name,value:10};
   G.tried=[];G.phase="question";
   mapZoomRegion=regionId;buildMap();zoomTo(region.zoom);
   const q=pickQuestion(regionId);G.current.q=q;
-  $("qTitle").textContent=`🗺️ منطقة ${region.name} · ${st.answered}/${st.needed} · مكافأة أخذها +${st.bonus}`;
+  $("qTitle").textContent=`منطقة ${region.name} · ${st.answered}/${st.needed} · مكافأة أخذها +${st.bonus}`;
   $("qText").textContent=q.q;$("pollBox").innerHTML="";
   renderOpts();updateLife();renderScores();
   setMyAnswer(false);
   setStatus(G.hostTeam===null
-    ?`❓ سؤال منطقة ${region.name}: المقدم يضغط إجابة الفريق، وبعدها يحدد الفريق من القائمة.`
+    ?`سؤال منطقة ${region.name}: المقدم يضغط إجابة الفريق، وبعدها يحدد الفريق من القائمة.`
     :G.chooser===G.hostTeam
-      ?`❓ سؤال منطقة ${region.name}: دورك يا مقدم — فعّل «هذي إجابتي أنا» واضغط خيارك.`
-      :`❓ سؤال منطقة ${region.name}: اضغط إجابة الفريق وبعدها حدده من القائمة، وإذا جاء دورك فعّل «هذي إجابتي أنا».`);
+      ?`سؤال منطقة ${region.name}: دورك يا مقدم — فعّل «هذي إجابتي أنا» واضغط خيارك.`
+      :`سؤال منطقة ${region.name}: اضغط إجابة الفريق وبعدها حدده من القائمة، وإذا جاء دورك فعّل «هذي إجابتي أنا».`);
   startTimer();sClick();
 }
 function chooseCity(cityId,regionId){chooseRegion(regionId);}
@@ -573,43 +576,43 @@ function startTimer(){
   timeLeft=G.timerSec;bar.style.width="100%";bar.style.background="#22c55e";
   timerInt=setInterval(()=>{timeLeft--;bar.style.width=Math.max(0,timeLeft/G.timerSec*100)+"%";
     if(timeLeft<=5)bar.style.background="#ff625b";
-    if(timeLeft<=0){stopTimer();setStatus("⏰ انتهى الوقت! اضغط إجابة فريق آخر أو تخطَّ السؤال.");sBad();}},1000);
+    if(timeLeft<=0){stopTimer();setStatus("انتهى الوقت! اضغط إجابة فريق آخر أو تخطَّ السؤال.");sBad();}},1000);
 }
 function stopTimer(){if(timerInt)clearInterval(timerInt);timerInt=null;}
 function resumeTimer(){
   if(!G.timerSec||timeLeft<=0)return;stopTimer();
   timerInt=setInterval(()=>{timeLeft--;$("timerFill").style.width=Math.max(0,timeLeft/G.timerSec*100)+"%";
     if(timeLeft<=5)$("timerFill").style.background="#ff625b";
-    if(timeLeft<=0){stopTimer();setStatus("⏰ انتهى الوقت! اضغط إجابة فريق آخر أو تخطَّ السؤال.");sBad();}},1000);
+    if(timeLeft<=0){stopTimer();setStatus("انتهى الوقت! اضغط إجابة فريق آخر أو تخطَّ السؤال.");sBad();}},1000);
 }
 /* ---------- presenter-as-player (friendly, single-screen) ---------- */
 function setMyAnswer(on){if(G)G.myAnswer=!!on;const b=$("myAnswerBtn");if(b){b.classList.toggle("armed",!!on);
-  b.textContent=on?"🎤 إجابتي أنا — مفعّلة، اضغط خيارك":"🎤 هذي إجابتي أنا";}}
+  b.innerHTML=icon("mic")+(on?"إجابتي أنا — مفعّلة، اضغط خيارك":"هذي إجابتي أنا");}}
 $("myAnswerBtn").onclick=()=>{if(!G||G.hostTeam===null)return;
-  if(G.tried.includes(G.hostTeam)){setStatus("🎤 فريقك جرّب في هذا السؤال خلاص — الفرصة لبقية الفرق.");return;}
+  if(G.tried.includes(G.hostTeam)){setStatus("فريقك جرّب في هذا السؤال خلاص — الفرصة لبقية الفرق.");return;}
   setMyAnswer(!G.myAnswer);sClick();
-  setStatus(G.myAnswer?"🎤 وضع إجابتك مفعّل: اضغط خيارك وينحسب لفريقك مباشرة.":"🎤 وضع إجابتك مطفأ: الضغطة الجاية إجابة فريق آخر وبتطلع قائمة التحديد.");};
+  setStatus(G.myAnswer?"وضع إجابتك مفعّل: اضغط خيارك وينحسب لفريقك مباشرة.":"وضع إجابتك مطفأ: الضغطة الجاية إجابة فريق آخر وبتطلع قائمة التحديد.");};
 function snapshot(){if(!G||G.hostTeam===null)return;
   G.history.push(JSON.stringify({teams:G.teams,regions:G.regions,played:G.played,chooser:G.chooser}));
   if(G.history.length>30)G.history.shift();}
 $("undoBtn").onclick=()=>{if(!G||G.hostTeam===null)return;
-  const prev=G.history.pop();if(!prev){setStatus("↩️ ما فيه خطوة سابقة للتراجع عنها.");return;}
+  const prev=G.history.pop();if(!prev){setStatus("↩ ما فيه خطوة سابقة للتراجع عنها.");return;}
   const st=JSON.parse(prev);G.teams=st.teams;G.regions=st.regions;G.played=st.played;G.chooser=st.chooser;
   G.phase="choose";G.tried=[];G.current=null;stopTimer();hideTeamPick();setMyAnswer(false);
   buildMap();renderScores();updateLife();
   $("qText").textContent="اختر منطقة من الخريطة لبدء السؤال.";$("opts").innerHTML="";$("pollBox").innerHTML="";
   mapZoomRegion=null;buildMap();zoomTo([0,0,720,600]);
-  setStatus(`↩️ تراجعنا خطوة. ${G.chooser===G.hostTeam?"دورك يا مقدم":G.teams[G.chooser].name} يختار المنطقة.`);sClick();};
+  setStatus(`↩ تراجعنا خطوة. ${G.chooser===G.hostTeam?"دورك يا مقدم":G.teams[G.chooser].name} يختار المنطقة.`);sClick();};
 $("changeQBtn").onclick=()=>{if(!G||G.hostTeam===null||G.phase!=="question"||!G.current)return;
   const q=pickQuestion(G.current.regionId);G.current.q=q;
   $("qText").textContent=q.q;$("pollBox").innerHTML="";renderOpts();setMyAnswer(false);
-  setStatus("🔄 سؤال جديد لنفس المنطقة — الإجابة الصحيحة مخفية لين تنكشف.");startTimer();sClick();};
+  setStatus("سؤال جديد لنفس المنطقة — الإجابة الصحيحة مخفية لين تنكشف.");startTimer();sClick();};
 $("revealBtn").onclick=()=>{if(!G||G.hostTeam===null||G.phase!=="question")return;
   stopTimer();revealCorrect();G.phase="revealed";setMyAnswer(false);
-  setStatus("👀 انكشفت الإجابة الصحيحة. اضغط «تخطي السؤال» للانتقال للمنطقة الجاية.");sClick();};
+  setStatus("انكشفت الإجابة الصحيحة. اضغط «تخطي السؤال» للانتقال للمنطقة الجاية.");sClick();};
 document.querySelectorAll("#hostBar [data-adj]").forEach(b=>b.onclick=()=>{if(!G||G.hostTeam===null)return;
   snapshot();const t=G.teams[+$("adjTeamSel").value],d=+b.dataset.adj;t.score+=d;renderScores();
-  setStatus(`🎤 ${d>0?"+":""}${d} نقطة لـ${t.name} (صار ${t.score}).`);sClick();});
+  setStatus(` ${d>0?"+":""}${d} نقطة لـ${t.name} (صار ${t.score}).`);sClick();});
 function answer(i,btn){
   if(G.phase!=="question")return;
   const opt=G.current.q.opts[i];
@@ -623,12 +626,12 @@ function answer(i,btn){
   }
   if(opt.correct){
     btn.classList.add("correct");sGood();G.phase="pickTeam";
-    setStatus("✅ إجابة صحيحة! حدد الفريق اللي جاوب من القائمة.");
-    showTeamPick("🎉 مين الفريق اللي جاوب؟","إجابة صحيحة — اختر الفريق صاحب الإجابة عشان ياخذ نقطة تقدّم في المنطقة.",null,awardCity);
+    setStatus("إجابة صحيحة! حدد الفريق اللي جاوب من القائمة.");
+    showTeamPick("مين الفريق اللي جاوب؟","إجابة صحيحة — اختر الفريق صاحب الإجابة عشان ياخذ نقطة تقدّم في المنطقة.",null,awardCity);
   }else{
     btn.classList.add("wrong");btn.disabled=true;sBad();G.phase="pickTeam";
-    setStatus("❌ إجابة خاطئة! حدد الفريق اللي جاوب من القائمة.");
-    showTeamPick("❌ مين الفريق اللي جاوب غلط؟","اختر الفريق صاحب الإجابة الخاطئة، أو مرّرها إذا ما كان فريق معين.",
+    setStatus("إجابة خاطئة! حدد الفريق اللي جاوب من القائمة.");
+    showTeamPick("مين الفريق اللي جاوب غلط؟","اختر الفريق صاحب الإجابة الخاطئة، أو مرّرها إذا ما كان فريق معين.",
       "ولا فريق — مرّرها لبقية الفرق",wrongTeam);
   }
 }
@@ -646,7 +649,7 @@ function finishRegionQuestion(msg,chooserNext){
   buildMap();renderScores();updateLife();
   if(checkEnd())return;
   G.chooser=chooserNext;G.phase="choose";
-  setStatus(msg+(chooserNext===G.hostTeam?" دورك يا مقدم تختار المنطقة الجاية.":` ${G.teams[chooserNext].name} يختار المنطقة الجاية.`));
+  setStatus(msg+(chooserNext===G.hostTeam?"دورك يا مقدم تختار المنطقة الجاية.":` ${G.teams[chooserNext].name} يختار المنطقة الجاية.`));
   $("qText").textContent="اختر منطقة من الخريطة.";$("opts").innerHTML="";$("pollBox").innerHTML="";
   setTimeout(()=>{mapZoomRegion=null;buildMap();zoomTo([0,0,720,600]);},1000);
 }
@@ -654,7 +657,7 @@ function takeRegion(ownerIdx,msgPrefix){
   const st=G.regions[G.current.regionId],team=G.teams[ownerIdx];
   st.owner=ownerIdx;team.score+=st.bonus;team.regionsWon++;
   confetti();sFanfare();
-  finishRegionQuestion(`${msgPrefix} 🏆 ${team.name} أخذ منطقة ${G.current.regionName} كاملة بالأغلبية (${st.progress.join("–")}) وتلوّنت بلونه! مكافأة +${st.bonus}.`,ownerIdx);
+  finishRegionQuestion(`${msgPrefix}  ${team.name} أخذ منطقة ${G.current.regionName} كاملة بالأغلبية (${st.progress.join("–")}) وتلوّنت بلونه! مكافأة +${st.bonus}.`,ownerIdx);
 }
 function awardCity(teamIdx){
   snapshot();
@@ -664,15 +667,15 @@ function awardCity(teamIdx){
   if(dec==="tie"){
     st.needed++; // tiebreak question extends the region
     buildMap();renderScores();updateLife();
-    setStatus(`🤝 تعادل في منطقة ${G.current.regionName} (${st.progress.join("–")})! سؤال حسم إضافي — ${team.name} يختار نفس المنطقة أو غيرها، والأغلبية تحسمها.`);
+    setStatus(`تعادل في منطقة ${G.current.regionName} (${st.progress.join("–")})! سؤال حسم إضافي — ${team.name} يختار نفس المنطقة أو غيرها، والأغلبية تحسمها.`);
     G.chooser=teamIdx;G.phase="choose";
     $("qText").textContent="اختر منطقة من الخريطة — منطقة التعادل تحتاج سؤال حسم.";$("opts").innerHTML="";$("pollBox").innerHTML="";
     setTimeout(()=>{mapZoomRegion=null;buildMap();zoomTo([0,0,720,600]);},1200);
     if(checkEnd())return;
     return;
   }
-  if(dec!==null){takeRegion(dec,`✅ ${team.name} جاوب صح (+١٠) في ${G.current.regionName}.`);return;}
-  finishRegionQuestion(`✅ ${team.name} جاوب صح (+١٠) — تقدّمه في ${G.current.regionName}: ${st.progress[teamIdx]} من ${st.needed} (${st.answered}/${st.needed} انلعبت).`,teamIdx);
+  if(dec!==null){takeRegion(dec,` ${team.name} جاوب صح (+١٠) في ${G.current.regionName}.`);return;}
+  finishRegionQuestion(` ${team.name} جاوب صح (+١٠) — تقدّمه في ${G.current.regionName}: ${st.progress[teamIdx]} من ${st.needed} (${st.answered}/${st.needed} انلعبت).`,teamIdx);
 }
 function wrongTeam(teamIdx){
   snapshot();
@@ -685,20 +688,20 @@ function wrongTeam(teamIdx){
     if(dec==="tie"){
       st.needed++;buildMap();renderScores();
       G.chooser=(G.chooser+1)%G.teams.length;G.phase="choose";
-      setStatus(`😅 ما أحد عرفها، وتعادل في ${G.current.regionName} (${st.progress.join("–")})! سؤال حسم إضافي يحسم الأغلبية. ${G.teams[G.chooser].name} يختار.`);
+      setStatus(`ما أحد عرفها، وتعادل في ${G.current.regionName} (${st.progress.join("–")})! سؤال حسم إضافي يحسم الأغلبية. ${G.teams[G.chooser].name} يختار.`);
       if(checkEnd())return;
       setTimeout(()=>{mapZoomRegion=null;buildMap();zoomTo([0,0,720,600]);$("qText").textContent="اختر منطقة من الخريطة.";$("opts").innerHTML="";$("pollBox").innerHTML="";},1600);
     }else if(dec!==null){
-      takeRegion(dec,`😅 ما أحد عرفها في ${G.current.regionName}، بس الأغلبية محسومة.`);
+      takeRegion(dec,`ما أحد عرفها في ${G.current.regionName}، بس الأغلبية محسومة.`);
     }else{
       const next=(G.chooser+1)%G.teams.length;
-      finishRegionQuestion(`😅 ما أحد عرفها! منطقة ${G.current.regionName} لسه مفتوحة (${st.answered}/${st.needed}).`,next);
+      finishRegionQuestion(`ما أحد عرفها! منطقة ${G.current.regionName} لسه مفتوحة (${st.answered}/${st.needed}).`,next);
     }
   }else{
     G.phase="question";
-    setStatus(teamIdx===null?"⏭️ مرّت الإجابة الخاطئة. فرصة لبقية الفرق — المقدم يضغط إجابتهم."
-      :teamIdx===G.hostTeam?"❌ خطأ يا مقدم! فرصة لبقية الفرق — اضغط إجابتهم وحدد الفريق من القائمة."
-      :`❌ خطأ يا ${G.teams[teamIdx].name}! فرصة لبقية الفرق — المقدم يضغط إجابتهم.`);
+    setStatus(teamIdx===null?"مرّت الإجابة الخاطئة. فرصة لبقية الفرق — المقدم يضغط إجابتهم."
+      :teamIdx===G.hostTeam?"خطأ يا مقدم! فرصة لبقية الفرق — اضغط إجابتهم وحدد الفريق من القائمة."
+      :`خطأ يا ${G.teams[teamIdx].name}! فرصة لبقية الفرق — المقدم يضغط إجابتهم.`);
     resumeTimer();
   }
 }
@@ -708,7 +711,7 @@ function revealCorrect(){
 $("skipBtn").onclick=()=>{
   if(!G||(G.phase!=="question"&&G.phase!=="revealed"))return;snapshot();stopTimer();revealCorrect();G.played++;G.phase="choose";setMyAnswer(false);
   G.chooser=(G.chooser+1)%G.teams.length;renderScores();
-  setStatus(`⏭️ تخطينا سؤال ${G.current.regionName} (ما انحسب على المنطقة). ${G.teams[G.chooser].name} يختار المنطقة الجاية.`);
+  setStatus(`تخطينا سؤال ${G.current.regionName} (ما انحسب على المنطقة). ${G.teams[G.chooser].name} يختار المنطقة الجاية.`);
   if(checkEnd())return;
   setTimeout(()=>{mapZoomRegion=null;buildMap();zoomTo([0,0,720,600]);$("qText").textContent="اختر منطقة من الخريطة.";$("opts").innerHTML="";$("pollBox").innerHTML="";},1400);
 };
@@ -716,7 +719,7 @@ $("fiftyBtn").onclick=()=>{
   if(!G||G.phase!=="question")return;
   if(G.hostTeam!==null&&G.myAnswer){useFifty(G.hostTeam);return;}
   G.phase="pickTeam";stopTimer();
-  showTeamPick("✂️ مين الفريق اللي يستخدم حذف إجابتين؟","اختر الفريق صاحب وسيلة المساعدة.","إلغاء",teamIdx=>{
+  showTeamPick("مين الفريق اللي يستخدم حذف إجابتين؟","اختر الفريق صاحب وسيلة المساعدة.","إلغاء",teamIdx=>{
     G.phase="question";resumeTimer();
     if(teamIdx===null)return;
     useFifty(teamIdx);
@@ -724,16 +727,16 @@ $("fiftyBtn").onclick=()=>{
 };
 function useFifty(teamIdx){
     const t=G.teams[teamIdx];
-    if(t.fifty<=0){setStatus(`✂️ ${t.name} ما عنده حذف إجابتين باقي.`);return;}
+    if(t.fifty<=0){setStatus(` ${t.name} ما عنده حذف إجابتين باقي.`);return;}
     t.fifty--;const wrongs=shuffle(G.current.q.opts.map((o,i)=>i).filter(i=>!G.current.q.opts[i].correct&&!$("opts").children[i].disabled)).slice(0,2);
     $("opts").querySelectorAll(".opt").forEach((b,i)=>{if(wrongs.includes(i)){b.classList.add("dim");b.disabled=true;}});
-    updateLife();sClick();setStatus(teamIdx===G.hostTeam?"✂️ حذفت إجابتين يا مقدم. اضغط خيارك.":`✂️ ${t.name} حذف إجابتين. المقدم يضغط إجابة الفريق.`);
+    updateLife();sClick();setStatus(teamIdx===G.hostTeam?"حذفت إجابتين يا مقدم. اضغط خيارك.":` ${t.name} حذف إجابتين. المقدم يضغط إجابة الفريق.`);
 }
 $("audienceBtn").onclick=()=>{
   if(!G||G.phase!=="question")return;
   if(G.hostTeam!==null&&G.myAnswer){useAudience(G.hostTeam);return;}
   G.phase="pickTeam";stopTimer();
-  showTeamPick("👥 مين الفريق اللي يستخدم سؤال الجمهور؟","اختر الفريق صاحب وسيلة المساعدة.","إلغاء",teamIdx=>{
+  showTeamPick("مين الفريق اللي يستخدم سؤال الجمهور؟","اختر الفريق صاحب وسيلة المساعدة.","إلغاء",teamIdx=>{
     G.phase="question";resumeTimer();
     if(teamIdx===null)return;
     useAudience(teamIdx);
@@ -741,13 +744,13 @@ $("audienceBtn").onclick=()=>{
 };
 function useAudience(teamIdx){
     const t=G.teams[teamIdx];
-    if(t.audience<=0){setStatus(`👥 ${t.name} ما عنده سؤال جمهور باقي.`);return;}
+    if(t.audience<=0){setStatus(` ${t.name} ما عنده سؤال جمهور باقي.`);return;}
     t.audience--;
     let pct=G.current.q.opts.map(o=>o.correct?45+Math.floor(Math.random()*30):5+Math.floor(Math.random()*20));
     const sum=pct.reduce((a,b)=>a+b,0);pct=pct.map(p=>Math.round(p/sum*100));
-    $("pollBox").innerHTML="<h3>👥 تصويت الجمهور</h3>"+G.current.q.opts.map((o,i)=>
+    $("pollBox").innerHTML="<h3>"+icon("users")+"تصويت الجمهور</h3>"+G.current.q.opts.map((o,i)=>
      `<div class="poll">${["أ","ب","ج","د"][i]}. ${o.text} — ${pct[i]}%<div class="pollbar" style="width:${pct[i]}%"></div></div>`).join("");
-    updateLife();sClick();setStatus(teamIdx===G.hostTeam?"👥 سألت الجمهور يا مقدم. اضغط خيارك.":`👥 ${t.name} سأل الجمهور. المقدم يضغط إجابة الفريق.`);
+    updateLife();sClick();setStatus(teamIdx===G.hostTeam?"سألت الجمهور يا مقدم. اضغط خيارك.":` ${t.name} سأل الجمهور. المقدم يضغط إجابة الفريق.`);
 }
 function checkEnd(){
   const allTaken=REGIONS.every(r=>G.regions[r.id].owner!==null);
@@ -769,12 +772,12 @@ function endEpisode(){
     sorted.forEach((t,i)=>{if(i>0&&!tie)L.teams[t.name].points+=Math.max(0,2-i);});
     L.history.unshift({date:new Date().toLocaleDateString("ar-SA"),episode:G.episode||"حلقة",
       result:G.teams.map(t=>`${t.name}: ${t.score}`).join(" · "),winner:tie?"تعادل":top.name});
-    saveLeague(L);leagueMsg="<p>🏆 انحفظت النتيجة في ترتيب دوري رمضان.</p>";
+    saveLeague(L);leagueMsg="<p>انحفظت النتيجة في ترتيب دوري رمضان.</p>";
   }
   $("game").classList.add("hidden");$("result").classList.remove("hidden");
-  $("resultTitle").textContent=tie?"🤝 تعادل في الحلقة!":`🏆 الفائز: ${top.name}`;
-  $("resultBody").innerHTML=G.teams.map((t,i)=>`<p><b style="color:${t.color}">${t.name}${G.hostTeam===i?" 🎤":""}</b> — ${t.score} نقطة · 🗺️ ${t.regionsWon} منطقة</p>`).join("")
-    +(G.mode==="friendly"?"<p>🤝 مباراة خارج الدوري — ما أثرت في الترتيب.</p>":leagueMsg);
+  $("resultTitle").textContent=tie?"تعادل في الحلقة!":`الفائز: ${top.name}`;
+  $("resultBody").innerHTML=G.teams.map((t,i)=>`<p><b style="color:${t.color}">${t.name}${G.hostTeam===i?" (المقدم)":""}</b> — ${t.score} نقطة · ${t.regionsWon} منطقة</p>`).join("")
+    +(G.mode==="friendly"?"<p>مباراة خارج الدوري — ما أثرت في الترتيب.</p>":leagueMsg);
   confetti();sFanfare();window.scrollTo({top:0,behavior:"smooth"});
 }
 $("againBtn").onclick=()=>{$("result").classList.add("hidden");$("setup").classList.remove("hidden");};
@@ -795,21 +798,21 @@ $("modalClose").onclick=()=>$("modal").classList.add("hidden");
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")$("modal").classList.add("hidden");});
 $("standingsBtn").onclick=()=>{
   const L=loadLeague(),rows=Object.entries(L.teams).sort((a,b)=>b[1].points-a[1].points||b[1].score-a[1].score);
-  showModal(`<h2>🏆 ترتيب دوري رمضان</h2>`+(rows.length?
+  showModal(`<h2>ترتيب دوري رمضان</h2>`+(rows.length?
    `<table><tr><th>#</th><th>الفريق</th><th>نقاط الدوري</th><th>مجموع النقاط</th><th>فوز</th><th>حلقات</th></tr>
-    ${rows.map(([n,t],i)=>`<tr><td>${i===0?"👑":i+1}</td><td><b>${n}</b></td><td>${t.points}</td><td>${t.score}</td><td>${t.wins}</td><td>${t.episodes}</td></tr>`).join("")}</table>
-    <h3>سجل الحلقات</h3>${L.history.slice(0,15).map(h=>`<p>📺 ${h.date} — ${h.episode}: ${h.result} · الفائز: <b>${h.winner}</b></p>`).join("")}
-    <p><button class="btn-pink" id="resetLeague">🗑️ تصفير الدوري</button></p>`
+    ${rows.map(([n,t],i)=>`<tr><td>${i+1}</td><td><b>${n}</b></td><td>${t.points}</td><td>${t.score}</td><td>${t.wins}</td><td>${t.episodes}</td></tr>`).join("")}</table>
+    <h3>سجل الحلقات</h3>${L.history.slice(0,15).map(h=>`<p> ${h.date} — ${h.episode}: ${h.result} · الفائز: <b>${h.winner}</b></p>`).join("")}
+    <p><button class="btn-pink" id="resetLeague">تصفير الدوري</button></p>`
    :"<p>لسا ما لعبتوا حلقة دوري. ابدأ أول حلقة الليلة!</p>"));
   const rb=$("resetLeague");if(rb)rb.onclick=()=>{if(confirm("تصفير ترتيب الدوري وسجله نهائيًا؟")){localStorage.removeItem("ruh-al-madina-league");$("modal").classList.add("hidden");}};
 };
 $("rulesBtn").onclick=()=>showModal(RULES_HTML);
-const RULES_HTML=`<h2>📜 قوانين «بلبل Location»</h2>
-<h3>الفكرة الجديدة: أغلبية المنطقة</h3><p>مناطق المملكة الـ١٣ على الخريطة، وكل منطقة تحتاج عدد أسئلة حسب حجمها لفتحها بالكامل (الشرقية أكبرها، والباحة وجازان أصغرها). الفريق اللي يجاوب على <b>أغلبية</b> أسئلة المنطقة ياخذها كاملة فتتلوّن بلونه وياخذ مكافأة حسب حجمها.</p>
+const RULES_HTML=`<h2>قوانين «بلبل Location»</h2>
+<h3>الفكرة الجديدة: أغلبية المنطقة</h3><p>مناطق المملكة الـ١٣ على الخريطة، وكل منطقة تحتاج عدد أسئلة حسب حجمها لفتحها بالكامل (الشرقية أكبرها، والباحة وجازان أصغرها). الفريق اللي يجاوب على <b>أغلبية</b>أسئلة المنطقة ياخذها كاملة فتتلوّن بلونه وياخذ مكافأة حسب حجمها.</p>
 <h3>أوضاع الصعوبة</h3><ul>
-<li>🟢 <b>سهل:</b> أسئلة سهلة وعدد أسئلة أقل لأخذ المناطق.</li>
-<li>🟡 <b>متوسط:</b> أسئلة أصعب وعدد أكثر.</li>
-<li>🔴 <b>صعب:</b> الأصعب وأكثر عدد أسئلة.</li></ul>
+<li> <b>سهل:</b>أسئلة سهلة وعدد أسئلة أقل لأخذ المناطق.</li>
+<li> <b>متوسط:</b>أسئلة أصعب وعدد أكثر.</li>
+<li> <b>صعب:</b>الأصعب وأكثر عدد أسئلة.</li></ul>
 <p>عدد الأسئلة اللازم مكتوب تحت اسم كل منطقة (انلعب/اللازم)، وشريط صغير يوري تقدّم كل فريق فيها.</p>
 <h3>سير اللعب</h3><ol>
 <li>الفريق صاحب الدور يختار منطقة ما انأخذت بعد، فيظهر سؤال من ثقافتها بمستوى الصعوبة المختار.</li>
@@ -818,11 +821,11 @@ const RULES_HTML=`<h2>📜 قوانين «بلبل Location»</h2>
 <li>تنتهي الحلقة إذا انأخذت كل المناطق أو وصل حد أسئلة الحلقة. الفائز أعلى نقاط، وعدد المناطق مكتوب جنب كل فريق.</li></ol>
 <h3>النقاط</h3><ul><li>كل إجابة صحيحة +١٠.</li><li>مكافأة أخذ المنطقة حسب حجمها: من +٣٠ (الباحة/جازان) إلى +١١٠ (الشرقية).</li>
 <li>نقاط الدوري: الفائز ٣، الثاني ١.</li></ul>
-<h3>نوعا المباراة</h3><ul><li>🏆 <b>دوري رمضان:</b> حلقة كل ليلة وترتيب عام محفوظ على الجهاز.</li>
-<li>🤝 <b>خارج الدوري:</b> ودية لا تؤثر في الترتيب، وفيها خيار 🎤 المقدم يلعب كمقدم ولاعب في نفس الوقت (يختار فريقه ومناطقه ويجاوب بنفسه والإجابة مخفية عنه لين تنكشف، مع تحكم المقدم: كشف/تراجع/تغيير سؤال/نقاط).</li></ul>
-<h3>وسائل المساعدة والمؤقّت</h3><p>لكل فريق مرة بالحلقة: ✂️ حذف إجابتين و👥 سؤال الجمهور. المؤقّت اختياري ٣٠/٦٠ ثانية.</p>
-<h3>🌐 الأونلاين</h3><ul><li>الهوست ينشئ غرفة ويختار الصعوبة ويتحكم بكل شي (كباتن، تراجع، نقاط، طرد، تغيير سؤال، حكم يدوي).</li>
-<li>الكابتن 👑 بس يختار المنطقة ويجاوب، وبقية فريقه يتفرجون من جوالاتهم. الغلط يفتح سرقة لكباتن بقية الفرق.</li>
+<h3>نوعا المباراة</h3><ul><li> <b>دوري رمضان:</b>حلقة كل ليلة وترتيب عام محفوظ على الجهاز.</li>
+<li> <b>خارج الدوري:</b>ودية لا تؤثر في الترتيب، وفيها خيار  المقدم يلعب كمقدم ولاعب في نفس الوقت (يختار فريقه ومناطقه ويجاوب بنفسه والإجابة مخفية عنه لين تنكشف، مع تحكم المقدم: كشف/تراجع/تغيير سؤال/نقاط).</li></ul>
+<h3>وسائل المساعدة والمؤقّت</h3><p>لكل فريق مرة بالحلقة:  حذف إجابتين و سؤال الجمهور. المؤقّت اختياري ٣٠/٦٠ ثانية.</p>
+<h3>الأونلاين</h3><ul><li>الهوست ينشئ غرفة ويختار الصعوبة ويتحكم بكل شي (كباتن، تراجع، نقاط، طرد، تغيير سؤال، حكم يدوي).</li>
+<li>الكابتن  بس يختار المنطقة ويجاوب، وبقية فريقه يتفرجون من جوالاتهم. الغلط يفتح سرقة لكباتن بقية الفرق.</li>
 <li>شاشة كبيرة اختيارية تعرض الخريطة والسؤال. نتيجة الدوري تنحفظ على جهاز الهوست.</li></ul>`;
 
 /* ================= ONLINE MODE (Cloudflare Worker + Durable Object) =================
@@ -880,7 +883,7 @@ $("onCreateBtn").onclick=async()=>{
     const d=await onApi("/rooms",{method:"POST",body:{teamCount:n,teams,mode:$("onMode").value,difficulty:$("onDiff").value,limit:+$("onLimit").value,timerSec:+$("onTimer").value,episode:$("onEpisode").value.trim()}});
     ON={role:"host",code:d.code,hostToken:d.hostToken,state:d.state,zoomRegion:null,lastSeq:0};
     onSaveSession();enterOnlineRoom();sFanfare();
-  }catch(e){onToast("⚠️ "+e.message);}
+  }catch(e){onToast(" "+e.message);}
   $("onCreateBtn").disabled=false;
 };
 
@@ -894,10 +897,10 @@ async function fetchRoomInfo(){
     onJoinInfo=d;
     if(onJoinTeam>=d.teams.length)onJoinTeam=0;
     $("onJoinTeams").innerHTML="<label>اختر فريقك</label>"+d.teams.map((t,i)=>
-      `<button type="button" class="onTeamPick ${i===onJoinTeam?"sel":""}" data-team="${i}" style="background:${t.color}">${esc(t.name)} · ${t.members} لاعب${t.hasCaptain?" · 👑 فيه كابتن":""}</button>`).join("");
+      `<button type="button" class="onTeamPick ${i===onJoinTeam?"sel":""}" data-team="${i}" style="background:${t.color}">${esc(t.name)} · ${t.members} لاعب${t.hasCaptain?" · فيه كابتن":""}</button>`).join("");
     $("onJoinTeams").querySelectorAll(".onTeamPick").forEach(b=>b.onclick=()=>{onJoinTeam=+b.dataset.team;fetchRoomInfo();sClick();});
-    $("onJoinHint").textContent=d.closed?"🔒 الغرفة مقفلة":(d.phase==="lobby"?"الغرفة في اللوبي — ادخل وانتظر الهوست يبدأ":"اللعبة شغالة — تقدر تدخل متفرج مع فريقك");
-  }catch(e){$("onJoinTeams").innerHTML="";$("onJoinHint").textContent="⚠️ "+e.message;}
+    $("onJoinHint").textContent=d.closed?"الغرفة مقفلة":(d.phase==="lobby"?"الغرفة في اللوبي — ادخل وانتظر الهوست يبدأ":"اللعبة شغالة — تقدر تدخل متفرج مع فريقك");
+  }catch(e){$("onJoinTeams").innerHTML="";$("onJoinHint").textContent=" "+e.message;}
 }
 let onInfoDeb=null;
 $("onJoinCode").addEventListener("input",()=>{clearTimeout(onInfoDeb);onInfoDeb=setTimeout(fetchRoomInfo,450);});
@@ -911,7 +914,7 @@ async function joinRoom(isDisplay){
     const d=await onApi("/rooms/"+encodeURIComponent(code)+"/join",{method:"POST",body:{name:name||"الشاشة الكبيرة",team:onJoinTeam,role:isDisplay?"display":"player"}});
     ON={role:isDisplay?"display":"player",code,playerId:d.playerId,playerToken:d.playerToken,state:d.state,zoomRegion:null,lastSeq:0};
     onSaveSession();enterOnlineRoom();sClick();
-  }catch(e){onToast("⚠️ "+e.message);}
+  }catch(e){onToast(" "+e.message);}
 }
 $("onJoinBtn").onclick=()=>joinRoom(false);
 $("onDisplayBtn").onclick=()=>joinRoom(true);
@@ -921,7 +924,7 @@ $("onResumeBtn").onclick=async()=>{
   try{
     const d=await onApi("/rooms/"+ON.code+"/state?role="+ON.role);
     ON.state=d.state;enterOnlineRoom();
-  }catch(e){onToast("⚠️ "+e.message);localStorage.removeItem("ruh-online-session");$("onResumeBox").classList.add("hidden");}
+  }catch(e){onToast(" "+e.message);localStorage.removeItem("ruh-online-session");$("onResumeBox").classList.add("hidden");}
 };
 (function initOnlineHome(){
   const p=new URLSearchParams(location.search);
@@ -956,9 +959,9 @@ function connectWs(){
   let ws;
   try{ws=new WebSocket(`${base}/rooms/${ON.code}/ws?${q}`);}catch(e){return;}
   ON.ws=ws;
-  ws.onopen=()=>{ON.wsDownSince=null;$("onConn").textContent="🟢 متصل";};
+  ws.onopen=()=>{ON.wsDownSince=null;$("onConn").innerHTML='<span class="dot" style="background:#1d9e57"></span>متصل';};
   ws.onmessage=ev=>{try{const d=JSON.parse(ev.data);if(d.type==="state"&&d.state){ON.state=d.state;renderOnline();}}catch(e){}};
-  ws.onclose=()=>{if(!ON||ON.ws!==ws)return;$("onConn").textContent="🟠 يعيد الاتصال…";if(!ON.wsDownSince)ON.wsDownSince=Date.now();setTimeout(()=>{if(ON&&ON.ws===ws)connectWs();},3000);};
+  ws.onclose=()=>{if(!ON||ON.ws!==ws)return;$("onConn").innerHTML='<span class="dot" style="background:#f2b134"></span>يعيد الاتصال…';if(!ON.wsDownSince)ON.wsDownSince=Date.now();setTimeout(()=>{if(ON&&ON.ws===ws)connectWs();},3000);};
   ws.onerror=()=>{try{ws.close();}catch(e){}};
   clearInterval(ON.pingInt);
   ON.pingInt=setInterval(()=>{try{if(ws.readyState===1)ws.send('{"type":"ping"}');}catch(e){}},25000);
@@ -979,7 +982,7 @@ async function onAction(action,body={}){
   try{
     const d=await onApi("/rooms/"+ON.code+"/action",{method:"POST",body:{action,...body}});
     ON.state=d.state;renderOnline();return true;
-  }catch(e){onToast("⚠️ "+e.message);return false;}
+  }catch(e){onToast(" "+e.message);return false;}
 }
 
 /* ---- rendering ---- */
@@ -997,16 +1000,16 @@ function renderOnline(){
   const qr=$("onQr");const qrSrc="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data="+encodeURIComponent(invite);
   if(qr.dataset.src!==qrSrc){qr.dataset.src=qrSrc;qr.src=qrSrc;}
   $("onRoleBanner").textContent=
-    ON.role==="host"?"🎤 أنت الهوست — تحكم كامل باللعبة":
-    ON.role==="display"?"📺 الشاشة الكبيرة — عرض الخريطة والسؤال":
-    me.captain?`👑 أنت كابتن ${st.teams[me.team].name} — تختار المنطقة وتجاوب`:
-    `👀 أنت مع ${st.teams[me.team]?.name||""} تتفرج من جوالك — الكابتن ${captainName(st,me.team)} يختار المنطقة ويجاوب`;
-  $("onStatus").textContent=(g.paused?"⏸️ موقوفة مؤقتًا · ":"")+(g.lastResult?.msg||"بانتظار بدء الحلقة…");
+    ON.role==="host"?"أنت الهوست — تحكم كامل باللعبة":
+    ON.role==="display"?"الشاشة الكبيرة — عرض الخريطة والسؤال":
+    me.captain?`أنت كابتن ${st.teams[me.team].name} — تختار المنطقة وتجاوب`:
+    `أنت مع ${st.teams[me.team]?.name||""} تتفرج من جوالك — الكابتن ${captainName(st,me.team)} يختار المنطقة ويجاوب`;
+  $("onStatus").textContent=(g.paused?"موقوفة مؤقتًا · ":"")+(g.lastResult?.msg||"بانتظار بدء الحلقة…");
   $("onScoreboard").innerHTML=st.teams.map((t,i)=>
     `<div class="score ${g.chooser===i&&(g.phase==="choose"||g.phase==="question")?"turn":""}" style="background:${t.color}22">
-      <div style="font-weight:900;color:${t.color}">${esc(t.name)}${g.chooser===i&&g.phase!=="lobby"&&g.phase!=="done"?" 🗺️":""}</div>
+      <div style="font-weight:900;color:${t.color}">${esc(t.name)}${g.chooser===i&&g.phase!=="lobby"&&g.phase!=="done"?"":""}</div>
       <div class="pts">${t.score}</div>
-      <div class="small">🗺️ ${t.regionsWon??t.regions??t.cities??0} منطقة · 👑 ${esc(captainName(st,i))}</div></div>`).join("");
+      <div class="small"> ${t.regionsWon??t.regions??t.cities??0} منطقة ·  ${esc(captainName(st,i))}</div></div>`).join("");
   // sounds on new events
   const seq=g.lastResult?.seq||0;
   if(seq&&seq!==ON.lastSeq){ON.lastSeq=seq;
@@ -1019,11 +1022,11 @@ function renderOnline(){
   if(g.phase==="done"){
     const sorted=[...st.teams].sort((a,b)=>b.score-a.score);
     const tie=sorted.length>1&&sorted[1].score===sorted[0].score;
-    $("onDoneBody").innerHTML=`<h1>${tie?"🤝 تعادل في الحلقة!":`🏆 الفائز: ${esc(sorted[0].name)}`}</h1>`+
-      st.teams.map(t=>`<p><b style="color:${t.color}">${esc(t.name)}</b> — ${t.score} نقطة · 🗺️ ${t.regionsWon} منطقة</p>`).join("");
+    $("onDoneBody").innerHTML=`<h1>${tie?"تعادل في الحلقة!":`الفائز: ${esc(sorted[0].name)}`}</h1>`+
+      st.teams.map(t=>`<p><b style="color:${t.color}">${esc(t.name)}</b> — ${t.score} نقطة · ${t.regionsWon} منطقة</p>`).join("");
     if(ON.role==="host"&&st.settings.mode==="league")saveOnlineLeague(st);
   }
-  if(st.closed)onToast("🔒 الهوست قفل الغرفة");
+  if(st.closed)onToast("الهوست قفل الغرفة");
 }
 function saveOnlineLeague(st){
   const key=st.code+":"+(st.game.lastResult?.seq||0);
@@ -1034,8 +1037,8 @@ function saveOnlineLeague(st){
   st.teams.forEach(t=>{L.teams[t.name]=L.teams[t.name]||{points:0,score:0,wins:0,episodes:0};L.teams[t.name].score+=t.score;L.teams[t.name].episodes++;});
   if(!tie){L.teams[top.name].points+=3;L.teams[top.name].wins++;}
   sorted.forEach((t,i)=>{if(i>0&&!tie)L.teams[t.name].points+=Math.max(0,2-i);});
-  L.history.unshift({date:new Date().toLocaleDateString("ar-SA"),episode:(st.settings.episode||"حلقة أونلاين")+" 🌐",result:st.teams.map(t=>`${t.name}: ${t.score}`).join(" · "),winner:tie?"تعادل":top.name});
-  saveLeague(L);onToast("🏆 انحفظت النتيجة في ترتيب دوري رمضان على جهاز الهوست");
+  L.history.unshift({date:new Date().toLocaleDateString("ar-SA"),episode:(st.settings.episode||"حلقة أونلاين")+" ",result:st.teams.map(t=>`${t.name}: ${t.score}`).join(" · "),winner:tie?"تعادل":top.name});
+  saveLeague(L);onToast("انحفظت النتيجة في ترتيب دوري رمضان على جهاز الهوست");
 }
 function renderOnPlayers(st){
   const host=ON.role==="host";
@@ -1043,14 +1046,14 @@ function renderOnPlayers(st){
     const ms=st.players.filter(p=>p.role==="player"&&p.team===ti);
     const needCap=ms.length>1&&!t.captainId;
     return `<div class="onTeamBox" style="border-color:${t.color}">
-      <h3 style="color:${t.color}">${esc(t.name)} ${needCap?'<span class="onWarn">⚠️ حدد الكابتن</span>':""}</h3>
+      <h3 style="color:${t.color}">${esc(t.name)} ${needCap?'<span class="onWarn">حدد الكابتن</span>':""}</h3>
       ${ms.length?ms.map(p=>`<div class="onPlayer">
-        <span>${p.online?"🟢":"⚪"} ${esc(p.name)} ${t.captainId===p.id?"👑 كابتن":""}</span>
-        ${host?`<span>${t.captainId!==p.id?`<button class="onMini" data-cap="${ti}:${p.id}" title="اجعله كابتن">👑</button>`:""}
-        <button class="onMini" data-kick="${p.id}" title="طرد">🚪</button></span>`:""}
+        <span><span class="dot" style="background:${p.online?"#1d9e57":"#c3cede"}"></span> ${esc(p.name)} ${t.captainId===p.id?"الكابتن":""}</span>
+        ${host?`<span>${t.captainId!==p.id?`<button class="onMini" data-cap="${ti}:${p.id}" title="اجعله كابتن">${icon("crown")}</button>`:""}
+        <button class="onMini" data-kick="${p.id}" title="طرد">${icon("logout")}</button></span>`:""}
       </div>`).join(""):'<p class="small">ما أحد انضم بعد — شارك الرمز أو الرابط</p>'}
     </div>`;
-  }).join("")+(st.players.some(p=>p.role==="display")?`<p class="small">📺 الشاشة الكبيرة متصلة (${st.players.filter(p=>p.role==="display").length})</p>`:"");
+  }).join("")+(st.players.some(p=>p.role==="display")?`<p class="small">الشاشة الكبيرة متصلة (${st.players.filter(p=>p.role==="display").length})</p>`:"");
   $("onPlayers").innerHTML=playersHtml;$("onPlayersPlay").innerHTML=playersHtml;
   if(host){
     document.querySelectorAll("#onPlayers [data-cap],#onPlayersPlay [data-cap]").forEach(b=>b.onclick=()=>{const[ti,pid]=b.dataset.cap.split(":");onAction("setCaptain",{team:+ti,playerId:pid});});
@@ -1062,7 +1065,7 @@ function renderOnPlayers(st){
     const problems=st.teams.map((t,i)=>{const ms=st.players.filter(p=>p.role==="player"&&p.team===i);
       return !ms.length?`${t.name}: بدون لاعبين`:!t.captainId?`${t.name}: بدون كابتن`:null;}).filter(Boolean);
     startBtn.disabled=problems.length>0;
-    $("onStartHint").textContent=problems.length?("قبل البدء: "+problems.join(" · ")):"كل الفرق جاهزة وكباتنها محددين ✅";
+    $("onStartHint").textContent=problems.length?("قبل البدء: "+problems.join(" · ")):"كل الفرق جاهزة وكباتنها محددين ";
   }
 }
 function renderOnMap(st){
@@ -1099,7 +1102,7 @@ function renderOnQuestion(st){
   const g=st.game,cur=g.current;
   clearInterval(onTimerInt);
   if(!cur){
-    $("onQTitle").textContent=g.phase==="done"?"🏁 انتهت الحلقة":"السؤال";
+    $("onQTitle").textContent=g.phase==="done"?"انتهت الحلقة":"السؤال";
     $("onQText").textContent=g.phase==="choose"?`كابتن ${st.teams[g.chooser].name} يختار منطقة من الخريطة. الرقم تحت اسم المنطقة = أسئلة انلعبت / لازمة لأخذها.`:"";
     $("onOpts").innerHTML="";$("onPollBox").innerHTML="";$("onLifeInfo").textContent="";
     $("onTimerFill").style.width="100%";
@@ -1107,7 +1110,7 @@ function renderOnQuestion(st){
     return;
   }
   const rst=g.regions?.[cur.regionId];
-  $("onQTitle").textContent=`🗺️ منطقة ${cur.regionName}${rst?` · ${rst.answered}/${rst.needed} · مكافأة أخذها +${rst.bonus}`:""}${cur.steal?" · 🔥 فرصة سرقة":""}`;
+  $("onQTitle").textContent=`منطقة ${cur.regionName}${rst?` · ${rst.answered}/${rst.needed} · مكافأة أخذها +${rst.bonus}`:""}${cur.steal?" ·  فرصة سرقة":""}`;
   $("onQText").textContent=cur.q;
   const me=onMe();
   const eligible=g.phase==="question"&&!g.paused&&!cur.tried.includes(me.team)&&(cur.steal||me.team===g.chooser);
@@ -1119,13 +1122,13 @@ function renderOnQuestion(st){
     if(cur.lastAnswer&&cur.lastAnswer.optIdx===i)cls+=cur.lastAnswer.correct?" correct":" wrong";
     if(g.phase==="reveal"&&cur.correctIdx===i)cls+=" correct";
     if(ON.role==="host"&&cur.correctIdx===i&&g.phase==="question")cls+=" host-correct";
-    return `<button class="${cls}" data-i="${i}" ${canAnswer||hostCanAnswer?"":"disabled"}>${["أ","ب","ج","د"][i]}. ${esc(o)}${ON.role==="host"&&cur.correctIdx===i?" ✓":""}</button>`;
+    return `<button class="${cls}" data-i="${i}" ${canAnswer||hostCanAnswer?"":"disabled"}>${["أ","ب","ج","د"][i]}. ${esc(o)}${ON.role==="host"&&cur.correctIdx===i?" "+icon("check"):""}</button>`;
   }).join("");
   $("onOpts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     if(ON.role==="host")onAction("answer",{team:g.chooser,optIdx:+b.dataset.i});
     else onAction("answer",{optIdx:+b.dataset.i});
   });
-  $("onPollBox").innerHTML=cur.poll?`<h3>👥 تصويت الجمهور</h3>`+cur.opts.map((o,i)=>
+  $("onPollBox").innerHTML=cur.poll?`<h3>${icon("users")}تصويت الجمهور</h3>`+cur.opts.map((o,i)=>
     `<div class="poll">${["أ","ب","ج","د"][i]}. ${esc(o)} — ${cur.poll[i]}%<div class="pollbar" style="width:${cur.poll[i]}%"></div></div>`).join(""):"";
   $("onLifeInfo").textContent="وسائل المساعدة: "+st.teams.map(t=>`${t.name} (حذف ×${t.fifty} · جمهور ×${t.audience})`).join(" · ")
     +(cur.tried.length?` · خرج من السؤال: ${cur.tried.map(i=>st.teams[i].name).join("، ")}`:"");
@@ -1154,7 +1157,7 @@ function renderOnHost(st){
   $("onInviteBox").classList.toggle("hidden",!host&&st.game.phase!=="lobby");
   if(!host)return;
   const g=st.game;
-  $("onPauseBtn").textContent=g.paused?"▶️ استئناف":"⏸️ إيقاف مؤقت";
+  $("onPauseBtn").innerHTML=icon(g.paused?"play":"pause")+(g.paused?"استئناف":"إيقاف مؤقت");
   $("onPauseBtn").disabled=g.phase==="lobby"||g.phase==="done";
   const teamOpts=st.teams.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join("");
   for(const id of ["onForceTeam","onChooserSel"]){
@@ -1186,7 +1189,7 @@ $("onApplySettingsBtn").onclick=()=>onAction("settings",{settings:{
   teamCount:+$("onLobbyTeamCount").value,episode:$("onLobbyEpisode").value.trim()}});
 $("onCopyInviteBtn").onclick=async()=>{
   const link=$("onInviteLink").textContent;
-  try{await navigator.clipboard.writeText(link);onToast("📋 اننسخ رابط الدعوة");}
+  try{await navigator.clipboard.writeText(link);onToast("اننسخ رابط الدعوة");}
   catch(e){onToast("الرابط: "+link);}
 };
 
