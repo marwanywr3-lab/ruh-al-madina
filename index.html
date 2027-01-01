@@ -97,6 +97,13 @@ th{background:var(--sky);color:var(--ink)}
 .pickCard h2{font-size:clamp(24px,4vw,34px)}
 .pickTeams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 @media(max-width:520px){.pickTeams{grid-template-columns:1fr}}
+.hostPlayBox{border:2px dashed var(--blue);background:var(--sky);border-radius:16px;padding:14px 16px;margin-top:16px}
+.hostPlayBox label{display:flex;align-items:center;gap:10px;font-size:19px;cursor:pointer;margin:0}
+.hostPlayBox input[type=checkbox]{width:26px;height:26px;accent-color:var(--blue)}
+#hostBar{border:2px dashed var(--blue);background:var(--sky);border-radius:16px;padding:12px 14px;margin-top:14px}
+#hostBar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+#hostBar select{width:auto}
+#myAnswerBtn.armed{background:linear-gradient(135deg,#2f8dff,#0c74f3);color:#fff;border-color:transparent;outline:3px solid #f2b134}
 .pickTeam{color:#fff;text-shadow:0 1px 2px #0008;font-size:22px;padding:18px 12px;border-radius:16px;border-color:transparent}
 .pickExtra{margin-top:12px;width:100%}
 .onTeamPick{display:block;width:100%;margin:8px 0;color:#fff;text-shadow:0 1px 2px #0008;font-size:19px;border-color:transparent}
@@ -166,6 +173,14 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
           <select id="timerSel"><option value="0">بدون مؤقّت</option><option value="30" selected>٣٠ ثانية</option><option value="60">٦٠ ثانية</option></select>
           <label for="episodeName">اسم الحلقة (اختياري)</label>
           <input id="episodeName" placeholder="مثال: حلقة أول رمضان">
+        </div>
+      </div>
+      <div class="hostPlayBox hidden" id="hostPlayBox">
+        <label><input type="checkbox" id="hostPlays"> 🎤 المقدم يلعب كمقدم ولاعب في نفس الوقت</label>
+        <p class="small" style="margin:6px 0">المقدم يصير لاعبًا في فريق يختاره: يختار المدن في دوره ويجاوب بنفسه، والإجابة الصحيحة تبقى مخفية عنه لين تنكشف مثل باقي اللاعبين، ويحتفظ بتحكم المقدم (كشف، قائمة الفرق، تراجع، تغيير سؤال، زيادة/تنقيص نقاط). متاح في مباراة خارج الدوري فقط.</p>
+        <div id="hostTeamWrap" class="hidden">
+          <label for="hostTeamSel">فريق المقدم</label>
+          <select id="hostTeamSel"></select>
         </div>
       </div>
       <p style="margin-top:18px"><button class="btn-yellow" id="startBtn" style="font-size:24px;padding:14px 34px">🎬 ابدأ الحلقة</button></p>
@@ -320,7 +335,23 @@ body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
         <div id="qText">اختر مدينة من الخريطة لبدء السؤال.</div>
         <div id="pollBox"></div>
         <div class="opts" id="opts"></div>
-        <p class="small" style="margin-top:16px;font-weight:800">🎤 المقدم: اضغط إجابة الفريق أولًا، وبعد ما تنكشف صح أو خطأ بتطلع لك قائمة تحدد منها الفريق اللي جاوب.</p>
+        <p class="small" id="hostHint" style="margin-top:16px;font-weight:800">🎤 المقدم: اضغط إجابة الفريق أولًا، وبعد ما تنكشف صح أو خطأ بتطلع لك قائمة تحدد منها الفريق اللي جاوب.</p>
+        <div id="hostBar" class="hidden">
+          <b>🎤 تحكم المقدم اللاعب</b>
+          <div class="row">
+            <button id="myAnswerBtn">🎤 هذي إجابتي أنا</button>
+            <button id="revealBtn">👀 اكشف الإجابة</button>
+            <button id="changeQBtn">🔄 غيّر السؤال</button>
+            <button id="undoBtn">↩️ تراجع</button>
+          </div>
+          <div class="row">
+            <span style="font-weight:800">نقاط:</span>
+            <select id="adjTeamSel" aria-label="فريق تعديل النقاط"></select>
+            <button data-adj="10">+١٠</button><button data-adj="-10">−١٠</button>
+            <button data-adj="50">+٥٠</button><button data-adj="-50">−٥٠</button>
+          </div>
+          <p class="small" style="margin:4px 0">قبل ما تجاوب بنفسك فعّل «هذي إجابتي أنا» ثم اضغط خيارك — تنحسب لفريقك مباشرة بدون قائمة. إجابات بقية الفرق اضغطها عادي وبتطلع لك قائمة تحدد منها الفريق.</p>
+        </div>
         <p>
           <button id="fiftyBtn">✂️ حذف إجابتين</button>
           <button id="audienceBtn">👥 سؤال الجمهور</button>
@@ -381,10 +412,19 @@ function renderTeamInputs(){
     row.innerHTML=`<input id="tname${i}" value="${TEAM_NAMES[i]}" maxlength="24" aria-label="اسم الفريق ${i+1}">
     <input type="color" id="tcolor${i}" value="${TEAM_COLORS[i]}" aria-label="لون الفريق ${i+1}" style="height:48px;padding:4px">`;
     box.appendChild(row);
+    row.querySelector("input").addEventListener("input",refreshHostTeamOptions);
   }
 }
-$("teamCount").addEventListener("change",renderTeamInputs);renderTeamInputs();
-function setMode(m){mode=m;$("modeLeague").classList.toggle("sel",m==="league");$("modeFriendly").classList.toggle("sel",m==="friendly");sClick();}
+$("teamCount").addEventListener("change",()=>{renderTeamInputs();refreshHostTeamOptions();});renderTeamInputs();
+function refreshHostTeamOptions(){
+  const n=+$("teamCount").value,sel=$("hostTeamSel"),prev=sel.value;sel.innerHTML="";
+  for(let i=0;i<n;i++){const o=document.createElement("option");o.value=i;
+    o.textContent=(($("tname"+i)?.value.trim())||TEAM_NAMES[i]);sel.appendChild(o);}
+  if(prev!==""&&+prev<n)sel.value=prev;
+}
+$("hostPlays").addEventListener("change",()=>{$("hostTeamWrap").classList.toggle("hidden",!$("hostPlays").checked);refreshHostTeamOptions();sClick();});
+function setMode(m){mode=m;$("modeLeague").classList.toggle("sel",m==="league");$("modeFriendly").classList.toggle("sel",m==="friendly");
+  $("hostPlayBox").classList.toggle("hidden",m!=="friendly");if(m==="friendly")refreshHostTeamOptions();sClick();}
 $("modeLeague").onclick=()=>setMode("league");
 $("modeFriendly").onclick=()=>setMode("friendly");
 $("soundBtn").onclick=()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊 الصوت":"🔇 صامت";};
@@ -416,7 +456,7 @@ function buildMap(){
   svg.querySelectorAll(".city").forEach(el=>{
     el.addEventListener("click",()=>chooseCity(el.dataset.city,el.dataset.region));
   });
-  $("legend").innerHTML=G.teams.map(t=>`<span style="background:${t.color}">${t.name}</span>`).join("");
+  $("legend").innerHTML=G.teams.map((t,i)=>`<span style="background:${t.color}">${t.name}${G.hostTeam===i?" 🎤":""}</span>`).join("");
 }
 function zoomTo(vb){
   const svg=$("mapSvg"),cur=svg.getAttribute("viewBox").split(" ").map(Number),t0=performance.now();
@@ -434,11 +474,20 @@ function startGame(){
   const n=+$("teamCount").value,teams=[];
   for(let i=0;i<n;i++)teams.push({name:($("tname"+i).value.trim()||TEAM_NAMES[i]),color:$("tcolor"+i).value,score:0,cities:0,fifty:1,audience:1});
   const totalCities=REGIONS.reduce((s,r)=>s+r.cities.length,0);
-  G={teams,mode,claimed:{},usedQ:{},chooser:0,current:null,tried:[],phase:"choose",
+  const hostTeam=(mode==="friendly"&&$("hostPlays").checked)?Math.min(+$("hostTeamSel").value||0,n-1):null;
+  G={teams,mode,hostTeam,history:[],myAnswer:false,claimed:{},usedQ:{},chooser:0,current:null,tried:[],phase:"choose",
      limit:Math.min(+$("qLimit").value,totalCities),played:0,timerSec:+$("timerSel").value,
      episode:$("episodeName").value.trim(),regionDone:{}};
   $("setup").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
-  buildMap();renderScores();setStatus(`🎬 بدأت الحلقة! ${teams[0].name} يختار أول مدينة من الخريطة.`);
+  $("hostBar").classList.toggle("hidden",hostTeam===null);
+  $("hostHint").textContent=hostTeam===null
+    ?"🎤 المقدم: اضغط إجابة الفريق أولًا، وبعد ما تنكشف صح أو خطأ بتطلع لك قائمة تحدد منها الفريق اللي جاوب."
+    :`🎤 أنت المقدم ولاعب في ${teams[hostTeam].name}: اختر مدنك في دورك وجاوب بنفسك (الإجابة الصحيحة مخفية عنك لين تنكشف)، وقبل إجابتك فعّل «هذي إجابتي أنا».`;
+  if(hostTeam!==null)$("adjTeamSel").innerHTML=teams.map((t,i)=>`<option value="${i}">${t.name}</option>`).join("");
+  setMyAnswer(false);
+  buildMap();renderScores();setStatus(hostTeam===0
+    ?`🎬 بدأت الحلقة! دورك يا مقدم (${teams[0].name}) — اختر أول مدينة من الخريطة.`
+    :`🎬 بدأت الحلقة! ${teams[0].name} يختار أول مدينة من الخريطة.`);
   $("qText").textContent="اختر مدينة من الخريطة لبدء السؤال.";$("opts").innerHTML="";$("pollBox").innerHTML="";
   updateLife();sFanfare();window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -446,11 +495,11 @@ function setStatus(t){$("status").textContent=t;}
 function renderScores(){
   $("scoreboard").innerHTML=G.teams.map((t,i)=>
    `<div class="score ${G.chooser===i&&G.phase==="choose"?"turn":""}" style="background:${t.color}22">
-     <div style="font-weight:900;color:${t.color}">${t.name}</div><div class="pts">${t.score}</div>
+     <div style="font-weight:900;color:${t.color}">${t.name}${G.hostTeam===i?" 🎤":""}</div><div class="pts">${t.score}</div>
      <div class="small">🏙️ ${t.cities} مدينة</div></div>`).join("");
 }
 function updateLife(){
-  $("lifeInfo").textContent="وسائل المساعدة: "+G.teams.map(t=>`${t.name} (حذف ×${t.fifty} · جمهور ×${t.audience})`).join(" · ");
+  $("lifeInfo").textContent="وسائل المساعدة: "+G.teams.map((t,i)=>`${t.name}${G.hostTeam===i?" 🎤":""} (حذف ×${t.fifty} · جمهور ×${t.audience})`).join(" · ");
 }
 /* Team selection happens AFTER the answer is revealed: popup menu for the host. */
 let pickCallback=null;
@@ -486,7 +535,12 @@ function chooseCity(cityId,regionId){
   $("qTitle").textContent=`🏙️ ${city[0]} — ${region.name} · ${city[3]} نقطة`;
   $("qText").textContent=q.q;$("pollBox").innerHTML="";
   renderOpts();updateLife();renderScores();
-  setStatus(`❓ سؤال ${city[0]}: المقدم يضغط إجابة الفريق، وبعدها يحدد الفريق من القائمة.`);
+  setMyAnswer(false);
+  setStatus(G.hostTeam===null
+    ?`❓ سؤال ${city[0]}: المقدم يضغط إجابة الفريق، وبعدها يحدد الفريق من القائمة.`
+    :G.chooser===G.hostTeam
+      ?`❓ سؤال ${city[0]}: دورك يا مقدم — فعّل «هذي إجابتي أنا» واضغط خيارك.`
+      :`❓ سؤال ${city[0]}: اضغط إجابة الفريق وبعدها حدده من القائمة، وإذا جاء دورك فعّل «هذي إجابتي أنا».`);
   startTimer();sClick();
 }
 function renderOpts(){
@@ -509,10 +563,45 @@ function resumeTimer(){
     if(timeLeft<=5)$("timerFill").style.background="#ff625b";
     if(timeLeft<=0){stopTimer();setStatus("⏰ انتهى الوقت! اضغط إجابة فريق آخر أو تخطَّ المدينة.");sBad();}},1000);
 }
+/* ---------- presenter-as-player (friendly, single-screen) ---------- */
+function setMyAnswer(on){if(G)G.myAnswer=!!on;const b=$("myAnswerBtn");if(b){b.classList.toggle("armed",!!on);
+  b.textContent=on?"🎤 إجابتي أنا — مفعّلة، اضغط خيارك":"🎤 هذي إجابتي أنا";}}
+$("myAnswerBtn").onclick=()=>{if(!G||G.hostTeam===null)return;
+  if(G.tried.includes(G.hostTeam)){setStatus("🎤 فريقك جرّب في هذا السؤال خلاص — الفرصة لبقية الفرق.");return;}
+  setMyAnswer(!G.myAnswer);sClick();
+  setStatus(G.myAnswer?"🎤 وضع إجابتك مفعّل: اضغط خيارك وينحسب لفريقك مباشرة.":"🎤 وضع إجابتك مطفأ: الضغطة الجاية إجابة فريق آخر وبتطلع قائمة التحديد.");};
+function snapshot(){if(!G||G.hostTeam===null)return;
+  G.history.push(JSON.stringify({teams:G.teams,claimed:G.claimed,played:G.played,chooser:G.chooser,regionDone:G.regionDone}));
+  if(G.history.length>30)G.history.shift();}
+$("undoBtn").onclick=()=>{if(!G||G.hostTeam===null)return;
+  const prev=G.history.pop();if(!prev){setStatus("↩️ ما فيه خطوة سابقة للتراجع عنها.");return;}
+  const st=JSON.parse(prev);G.teams=st.teams;G.claimed=st.claimed;G.played=st.played;G.chooser=st.chooser;G.regionDone=st.regionDone;
+  G.phase="choose";G.tried=[];G.current=null;stopTimer();hideTeamPick();setMyAnswer(false);
+  buildMap();renderScores();updateLife();
+  $("qText").textContent="اختر مدينة من الخريطة لبدء السؤال.";$("opts").innerHTML="";$("pollBox").innerHTML="";
+  mapZoomRegion=null;buildMap();zoomTo([0,0,720,600]);
+  setStatus(`↩️ تراجعنا خطوة. ${G.chooser===G.hostTeam?"دورك يا مقدم":G.teams[G.chooser].name} يختار المدينة.`);sClick();};
+$("changeQBtn").onclick=()=>{if(!G||G.hostTeam===null||G.phase!=="question"||!G.current)return;
+  const q=pickQuestion(G.current.regionId);G.current.q=q;
+  $("qText").textContent=q.q;$("pollBox").innerHTML="";renderOpts();setMyAnswer(false);
+  setStatus("🔄 سؤال جديد لنفس المدينة — الإجابة الصحيحة مخفية لين تنكشف.");startTimer();sClick();};
+$("revealBtn").onclick=()=>{if(!G||G.hostTeam===null||G.phase!=="question")return;
+  stopTimer();revealCorrect();G.phase="revealed";setMyAnswer(false);
+  setStatus("👀 انكشفت الإجابة الصحيحة. اضغط «تخطي المدينة» للانتقال للمدينة الجاية.");sClick();};
+document.querySelectorAll("#hostBar [data-adj]").forEach(b=>b.onclick=()=>{if(!G||G.hostTeam===null)return;
+  snapshot();const t=G.teams[+$("adjTeamSel").value],d=+b.dataset.adj;t.score+=d;renderScores();
+  setStatus(`🎤 ${d>0?"+":""}${d} نقطة لـ${t.name} (صار ${t.score}).`);sClick();});
 function answer(i,btn){
   if(G.phase!=="question")return;
   const opt=G.current.q.opts[i];
   stopTimer(); /* pause while host picks the team */
+  if(G.hostTeam!==null&&G.myAnswer&&!G.tried.includes(G.hostTeam)){
+    /* presenter's own answer: attribute directly, no team menu */
+    setMyAnswer(false);
+    if(opt.correct){btn.classList.add("correct");sGood();awardCity(G.hostTeam);}
+    else{btn.classList.add("wrong");btn.disabled=true;sBad();wrongTeam(G.hostTeam);}
+    return;
+  }
   if(opt.correct){
     btn.classList.add("correct");sGood();G.phase="pickTeam";
     setStatus("✅ إجابة صحيحة! حدد الفريق اللي جاوب من القائمة.");
@@ -525,6 +614,7 @@ function answer(i,btn){
   }
 }
 function awardCity(teamIdx){
+  snapshot();
   const team=G.teams[teamIdx];
   G.claimed[G.current.cityId]=teamIdx;team.score+=G.current.value;team.cities++;G.played++;
   buildMap();
@@ -538,22 +628,24 @@ function awardCity(teamIdx){
   }
   G.chooser=teamIdx;G.phase="choose";renderScores();updateLife();
   if(checkEnd())return;
-  setStatus(msg+` ${team.name} يختار المدينة الجاية.`);
+  setStatus(msg+(teamIdx===G.hostTeam?" دورك يا مقدم تختار المدينة الجاية.":` ${team.name} يختار المدينة الجاية.`));
   $("qText").textContent="اختر مدينة جديدة من الخريطة.";$("opts").innerHTML="";$("pollBox").innerHTML="";
   setTimeout(()=>{mapZoomRegion=null;buildMap();zoomTo([0,0,720,600]);},900);
 }
 function wrongTeam(teamIdx){
+  snapshot();
   if(teamIdx!==null&&!G.tried.includes(teamIdx))G.tried.push(teamIdx);
   if(G.tried.length>=G.teams.length){
     G.played++;G.phase="choose";
     G.chooser=(G.chooser+1)%G.teams.length;
-    setStatus(`😅 ما أحد عرفها! ${G.current.cityName} تبقى حرة. ${G.teams[G.chooser].name} يختار المدينة الجاية.`);
+    setStatus(`😅 ما أحد عرفها! ${G.current.cityName} تبقى حرة. ${G.chooser===G.hostTeam?"دورك يا مقدم تختار":G.teams[G.chooser].name+" يختار"} المدينة الجاية.`);
     revealCorrect();renderScores();
     if(checkEnd())return;
     setTimeout(()=>{mapZoomRegion=null;buildMap();zoomTo([0,0,720,600]);$("qText").textContent="اختر مدينة جديدة من الخريطة.";$("opts").innerHTML="";$("pollBox").innerHTML="";},1600);
   }else{
     G.phase="question";
     setStatus(teamIdx===null?"⏭️ مرّت الإجابة الخاطئة. فرصة لبقية الفرق — المقدم يضغط إجابتهم."
+      :teamIdx===G.hostTeam?"❌ خطأ يا مقدم! فرصة لبقية الفرق — اضغط إجابتهم وحدد الفريق من القائمة."
       :`❌ خطأ يا ${G.teams[teamIdx].name}! فرصة لبقية الفرق — المقدم يضغط إجابتهم.`);
     resumeTimer();
   }
@@ -562,7 +654,7 @@ function revealCorrect(){
   $("opts").querySelectorAll(".opt").forEach((b,i)=>{if(G.current.q.opts[i].correct)b.classList.add("correct");});
 }
 $("skipBtn").onclick=()=>{
-  if(!G||G.phase!=="question")return;stopTimer();revealCorrect();G.played++;G.phase="choose";
+  if(!G||(G.phase!=="question"&&G.phase!=="revealed"))return;snapshot();stopTimer();revealCorrect();G.played++;G.phase="choose";setMyAnswer(false);
   G.chooser=(G.chooser+1)%G.teams.length;renderScores();
   setStatus(`⏭️ تخطينا ${G.current.cityName}. ${G.teams[G.chooser].name} يختار المدينة الجاية.`);
   if(checkEnd())return;
@@ -570,23 +662,32 @@ $("skipBtn").onclick=()=>{
 };
 $("fiftyBtn").onclick=()=>{
   if(!G||G.phase!=="question")return;
+  if(G.hostTeam!==null&&G.myAnswer){useFifty(G.hostTeam);return;}
   G.phase="pickTeam";stopTimer();
   showTeamPick("✂️ مين الفريق اللي يستخدم حذف إجابتين؟","اختر الفريق صاحب وسيلة المساعدة.","إلغاء",teamIdx=>{
     G.phase="question";resumeTimer();
     if(teamIdx===null)return;
+    useFifty(teamIdx);
+  });
+};
+function useFifty(teamIdx){
     const t=G.teams[teamIdx];
     if(t.fifty<=0){setStatus(`✂️ ${t.name} ما عنده حذف إجابتين باقي.`);return;}
     t.fifty--;const wrongs=shuffle(G.current.q.opts.map((o,i)=>i).filter(i=>!G.current.q.opts[i].correct&&!$("opts").children[i].disabled)).slice(0,2);
     $("opts").querySelectorAll(".opt").forEach((b,i)=>{if(wrongs.includes(i)){b.classList.add("dim");b.disabled=true;}});
-    updateLife();sClick();setStatus(`✂️ ${t.name} حذف إجابتين. المقدم يضغط إجابة الفريق.`);
-  });
-};
+    updateLife();sClick();setStatus(teamIdx===G.hostTeam?"✂️ حذفت إجابتين يا مقدم. اضغط خيارك.":`✂️ ${t.name} حذف إجابتين. المقدم يضغط إجابة الفريق.`);
+}
 $("audienceBtn").onclick=()=>{
   if(!G||G.phase!=="question")return;
+  if(G.hostTeam!==null&&G.myAnswer){useAudience(G.hostTeam);return;}
   G.phase="pickTeam";stopTimer();
   showTeamPick("👥 مين الفريق اللي يستخدم سؤال الجمهور؟","اختر الفريق صاحب وسيلة المساعدة.","إلغاء",teamIdx=>{
     G.phase="question";resumeTimer();
     if(teamIdx===null)return;
+    useAudience(teamIdx);
+  });
+};
+function useAudience(teamIdx){
     const t=G.teams[teamIdx];
     if(t.audience<=0){setStatus(`👥 ${t.name} ما عنده سؤال جمهور باقي.`);return;}
     t.audience--;
@@ -594,9 +695,8 @@ $("audienceBtn").onclick=()=>{
     const sum=pct.reduce((a,b)=>a+b,0);pct=pct.map(p=>Math.round(p/sum*100));
     $("pollBox").innerHTML="<h3>👥 تصويت الجمهور</h3>"+G.current.q.opts.map((o,i)=>
      `<div class="poll">${["أ","ب","ج","د"][i]}. ${o.text} — ${pct[i]}%<div class="pollbar" style="width:${pct[i]}%"></div></div>`).join("");
-    updateLife();sClick();setStatus(`👥 ${t.name} سأل الجمهور. المقدم يضغط إجابة الفريق.`);
-  });
-};
+    updateLife();sClick();setStatus(teamIdx===G.hostTeam?"👥 سألت الجمهور يا مقدم. اضغط خيارك.":`👥 ${t.name} سأل الجمهور. المقدم يضغط إجابة الفريق.`);
+}
 function checkEnd(){
   const total=REGIONS.reduce((s,r)=>s+r.cities.length,0);
   if(G.played>=G.limit||Object.keys(G.claimed).length>=total){endEpisode();return true;}
@@ -621,7 +721,7 @@ function endEpisode(){
   }
   $("game").classList.add("hidden");$("result").classList.remove("hidden");
   $("resultTitle").textContent=tie?"🤝 تعادل في الحلقة!":`🏆 الفائز: ${top.name}`;
-  $("resultBody").innerHTML=G.teams.map(t=>`<p><b style="color:${t.color}">${t.name}</b> — ${t.score} نقطة · ${t.cities} مدينة</p>`).join("")
+  $("resultBody").innerHTML=G.teams.map((t,i)=>`<p><b style="color:${t.color}">${t.name}${G.hostTeam===i?" 🎤":""}</b> — ${t.score} نقطة · ${t.cities} مدينة</p>`).join("")
     +(G.mode==="friendly"?"<p>🤝 مباراة خارج الدوري — ما أثرت في الترتيب.</p>":leagueMsg);
   confetti();sFanfare();window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -656,7 +756,7 @@ const RULES_HTML=`<h2>📜 قوانين «بلبل Location»</h2>
 <h3>الفكرة</h3><p>مسابقة تلفزيونية رمضانية لفرق العائلة (٢–٤ فرق). خريطة مدن المملكة داخل مناطقها الثلاث عشرة، والفرق تدخل المدن بالإجابة الصحيحة فتتلوّن المدينة بلون الفريق.</p>
 <h3>نوعا المباراة</h3><ul>
 <li><b>🏆 دوري رمضان:</b> حلقة كل ليلة، والنتائج تتراكم في ترتيب عام محفوظ على الجهاز، وبطل الموسم آخر رمضان.</li>
-<li><b>🤝 مباراة خارج الدوري:</b> مباراة ودية مستقلة لا تؤثر في ترتيب الدوري.</li></ul>
+<li><b>🤝 مباراة خارج الدوري:</b> مباراة ودية مستقلة لا تؤثر في ترتيب الدوري. فيها خيار <b>🎤 المقدم يلعب كمقدم ولاعب في نفس الوقت</b>: المقدم يختار فريقه، يختار المدن في دوره ويجاوب بنفسه (الإجابة الصحيحة مخفية عنه لين تنكشف)، وقبل إجابته يفعّل «هذي إجابتي أنا» فتنحسب لفريقه مباشرة، ويحتفظ بتحكم المقدم: كشف الإجابة، قائمة تحديد الفريق لبقية الفرق، تراجع، تغيير سؤال، وزيادة/تنقيص نقاط.</li></ul>
 <h3>سير اللعب</h3><ol>
 <li>الفريق صاحب الدور يختار مدينة حرة من الخريطة، فتقرّب الكاميرا على منطقتها.</li>
 <li>يظهر سؤال من ثقافة منطقة المدينة (أو ثقافة سعودية/عربية عامة) بأربعة خيارات.</li>
