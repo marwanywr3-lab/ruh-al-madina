@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>روح المدينة 🌙 مسابقة رمضان</title>
+<meta name="description" content="روح المدينة — مسابقة تلفزيونية رمضانية: فرق تتنافس على مدن المملكة بالأسئلة، مباراة خارج الدوري أو دوري رمضان.">
+<style>
+:root{--yellow:#FFD23F;--green:#06D6A0;--dgreen:#047857;--white:#FFFDF5;--ink:#14213D;--pink:#EF476F;--blue:#118AB2;--orange:#FF8C42}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--white);color:var(--ink);min-height:100vh;
+background-image:radial-gradient(#ffd23f55 2px,transparent 2px),radial-gradient(#06d6a044 2px,transparent 2px);background-size:34px 34px,52px 52px;background-position:0 0,17px 26px}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px;flex-wrap:wrap}
+.logo{font-size:clamp(28px,5vw,52px);font-weight:900;background:var(--yellow);border:4px solid var(--ink);border-radius:18px;padding:4px 20px;box-shadow:6px 6px 0 var(--ink);transform:rotate(-1.5deg)}
+.logo span{color:var(--dgreen)}
+.tag{background:var(--green);border:3px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:800;box-shadow:4px 4px 0 var(--ink)}
+.spacer{flex:1}
+button{font-family:inherit;cursor:pointer;font-weight:800;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:10px 18px;font-size:17px;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-yellow{background:var(--yellow)} .btn-green{background:var(--green)} .btn-pink{background:var(--pink);color:#fff}
+main{max-width:1400px;margin:0 auto;padding:6px 16px 40px}
+.card{background:#fff;border:4px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:20px;margin:14px 0}
+h1,h2,h3{margin:.2em 0 .5em}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.mode{border:4px solid var(--ink);border-radius:20px;padding:22px;cursor:pointer;box-shadow:6px 6px 0 var(--ink);transition:transform .1s}
+.mode:hover{transform:rotate(-.6deg) scale(1.015)}
+.mode.sel{outline:5px solid var(--pink)}
+.mode .big{font-size:30px;font-weight:900}
+.mode.league{background:linear-gradient(135deg,var(--yellow),#ffe89a)}
+.mode.friendly{background:linear-gradient(135deg,var(--green),#a7f3d0)}
+label{font-weight:800;display:block;margin:10px 0 4px}
+input,select{font-family:inherit;font-size:17px;padding:10px;border:3px solid var(--ink);border-radius:12px;width:100%;background:#fff}
+.team-row{display:grid;grid-template-columns:1fr 90px;gap:10px;margin:8px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.hidden{display:none!important}
+/* game layout */
+#gameWrap{display:grid;grid-template-columns:minmax(320px,1.25fr) minmax(300px,1fr);gap:16px;align-items:start}
+@media(max-width:900px){#gameWrap{grid-template-columns:1fr}}
+#mapCard{position:sticky;top:8px}
+@media(max-width:900px){#mapCard{position:static}}
+#mapSvg{width:100%;height:auto;display:block;background:linear-gradient(180deg,#e0fbfc,#fff8d6);border:3px solid var(--ink);border-radius:16px}
+.city{cursor:pointer}
+.city circle{stroke:var(--ink);stroke-width:2.5;transition:fill .5s}
+.city text{font-size:15px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}
+.city.free:hover circle{stroke-width:5}
+.city.claimed{cursor:default}
+.city.pulse circle{animation:pulse 1s ease-in-out 3}
+@keyframes pulse{0%,100%{r:11}50%{r:17}}
+.region-label{font-size:19px;font-weight:900;fill:#04785788;pointer-events:none}
+.scoreboard{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.score{flex:1;min-width:130px;border:3px solid var(--ink);border-radius:16px;padding:10px;text-align:center;box-shadow:4px 4px 0 var(--ink);background:#fff}
+.score .pts{font-size:34px;font-weight:900}
+.score.turn{outline:4px solid var(--pink)}
+#status{font-size:clamp(19px,2.6vw,27px);font-weight:900;background:var(--yellow);border:3px solid var(--ink);border-radius:16px;padding:12px 16px;box-shadow:5px 5px 0 var(--ink);margin:12px 0}
+#qText{font-size:clamp(22px,3.4vw,36px);font-weight:900;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{font-size:clamp(17px,2.2vw,23px);padding:16px;text-align:right;background:#fff}
+.opt.correct{background:var(--green)} .opt.wrong{background:var(--pink);color:#fff} .opt.dim{opacity:.35}
+.teamBtns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.teamBtn{color:#fff;text-shadow:0 1px 2px #0008}
+.teamBtn.sel{outline:5px solid var(--ink)}
+#timerBar{height:16px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff;margin:10px 0}
+#timerFill{height:100%;background:var(--green);width:100%;transition:width 1s linear}
+.poll{margin:6px 0;font-weight:800}.pollbar{height:14px;background:var(--blue);border:2px solid var(--ink);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:18px}
+th,td{border:2.5px solid var(--ink);padding:9px;text-align:center}
+th{background:var(--yellow)}
+.modal{position:fixed;inset:0;background:#14213dcc;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:18px;z-index:50}
+.modal .card{max-width:820px;width:100%}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;width:12px;height:18px;top:-30px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.small{font-size:14px;opacity:.8}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-weight:800}
+.legend span{border:2.5px solid var(--ink);border-radius:999px;padding:2px 12px;color:#fff;text-shadow:0 1px 2px #0008}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">روح <span>المدينة</span> 🌙</div>
+  <div class="tag">مسابقة رمضان التلفزيونية</div>
+  <div class="spacer"></div>
+  <button id="rulesBtn">📜 القوانين</button>
+  <button id="standingsBtn">🏆 ترتيب الدوري</button>
+  <button id="soundBtn">🔊 الصوت</button>
+</header>
+<main>
+  <!-- SETUP -->
+  <section id="setup">
+    <div class="card">
+      <h1>اختر نوع المباراة</h1>
+      <div class="mode-grid">
+        <div class="mode league sel" id="modeLeague" role="button" tabindex="0">
+          <div class="big">🏆 دوري رمضان</div>
+          <p>حلقة كل ليلة، وترتيب عام يتراكم طول الشهر. بطل الموسم يُتوَّج آخر رمضان. النتائج تنحفظ على هذا الجهاز.</p>
+        </div>
+        <div class="mode friendly" id="modeFriendly" role="button" tabindex="0">
+          <div class="big">🤝 مباراة خارج الدوري</div>
+          <p>مباراة ودية مستقلة للمتعة والتجربة، <b>لا تؤثر</b> في ترتيب الدوري ولا تنحفظ في سجله.</p>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <label for="teamCount">عدد الفرق (٢–٤)</label>
+          <select id="teamCount"><option>2</option><option>3</option><option>4</option></select>
+          <div id="teamInputs"></div>
+        </div>
+        <div>
+          <label for="qLimit">عدد المدن في الحلقة</label>
+          <select id="qLimit"><option value="12">١٢ مدينة — حلقة سريعة</option><option value="20" selected>٢٠ مدينة — حلقة كاملة</option><option value="999">كل المدن — ملحمة</option></select>
+          <label for="timerSel">مؤقّت السؤال</label>
+          <select id="timerSel"><option value="0">بدون مؤقّت</option><option value="30" selected>٣٠ ثانية</option><option value="60">٦٠ ثانية</option></select>
+          <label for="episodeName">اسم الحلقة (اختياري)</label>
+          <input id="episodeName" placeholder="مثال: حلقة أول رمضان">
+        </div>
+      </div>
+      <p style="margin-top:18px"><button class="btn-yellow" id="startBtn" style="font-size:24px;padding:14px 34px">🎬 ابدأ الحلقة</button></p>
+      <p class="small">طريقة اللعب باختصار: الفائز بالسؤال يختار مدينة، يدخلها فريقه فتتلوّن بلونه. أكمل منطقة كاملة وخذ المكافأة. التفاصيل في «القوانين».</p>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="hidden">
+    <div id="status">…</div>
+    <div class="scoreboard" id="scoreboard"></div>
+    <div id="gameWrap">
+      <div class="card" id="mapCard">
+        <h2>🗺️ خريطة المملكة <span class="small" id="mapHint"></span></h2>
+        <div class="legend" id="legend"></div>
+        <svg id="mapSvg" viewBox="0 0 1000 820" role="img" aria-label="خريطة مدن المملكة"></svg>
+        <p>
+          <button id="zoomOutBtn">🔍 عرض المملكة كاملة</button>
+          <button id="endBtn" class="btn-pink">إنهاء الحلقة</button>
+        </p>
+      </div>
+      <div class="card" id="qCard">
+        <h2 id="qTitle">السؤال</h2>
+        <div id="timerBar"><div id="timerFill"></div></div>
+        <div id="qText">اختر مدينة من الخريطة لبدء السؤال.</div>
+        <div id="pollBox"></div>
+        <div class="opts" id="opts"></div>
+        <h3 style="margin-top:18px">من يجاوب؟ <span class="small">(المقدم يضغط فريق صاحب الإجابة)</span></h3>
+        <div class="teamBtns" id="teamBtns"></div>
+        <p>
+          <button id="fiftyBtn">✂️ حذف إجابتين</button>
+          <button id="audienceBtn">👥 سؤال الجمهور</button>
+          <button id="skipBtn">⏭️ تخطي المدينة</button>
+        </p>
+        <p class="small" id="lifeInfo"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="card" style="text-align:center">
+      <h1 id="resultTitle">🏆 نهاية الحلقة</h1>
+      <div id="resultBody" style="font-size:20px"></div>
+      <p><button class="btn-green" id="againBtn" style="font-size:22px">🔁 حلقة جديدة</button>
+      <button id="homeBtn">🏠 الرئيسية</button></p>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden"><div class="card"><div id="modalBody"></div>
+<p><button class="btn-yellow" id="modalClose">إغلاق</button></p></div></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const QUESTIONS={"riyadh": [{"q": "ما عاصمة المملكة العربية السعودية؟", "o": ["الرياض", "جدة", "الدمام", "مكة المكرمة"], "d": 1}, {"q": "أي وادٍ مشهور يمر بمدينة الرياض؟", "o": ["وادي حنيفة", "وادي الرمة", "وادي نجران", "وادي الديسة"], "d": 2}, {"q": "ما اسم البرج الشهير في الرياض الذي تعلوه فتحة على شكل قوس؟", "o": ["برج المملكة", "برج الفيصلية", "برج رافال", "برج المجدول"], "d": 1}, {"q": "حي الطريف التاريخي المدرج في قائمة التراث العالمي يقع في أي مدينة؟", "o": ["الدرعية", "الخرج", "المجمعة", "الزلفي"], "d": 2}, {"q": "كانت الدرعية عاصمة لأي دولة؟", "o": ["الدولة السعودية الأولى", "الدولة الأموية", "الدولة العباسية", "الدولة العثمانية"], "d": 2}, {"q": "ما اسم الحصن التاريخي الشهير في وسط الرياض؟", "o": ["قصر المصمك", "قصر المربع", "قصر شبرا", "قصر القشلة"], "d": 1}, {"q": "ما اسم المطار الدولي الرئيسي في الرياض؟", "o": ["مطار الملك خالد الدولي", "مطار الملك فهد الدولي", "مطار الملك عبدالعزيز الدولي", "مطار الأمير محمد بن عبدالعزيز الدولي"], "d": 1}, {"q": "أي أكلة تُعد من الأكلات النجدية الشعبية المشهورة؟", "o": ["الجريش", "المندي", "الكبسة الحجازية", "المرقوق البحري"], "d": 2}, {"q": "سلسلة جبال طويق الشهيرة تقع في أي منطقة؟", "o": ["منطقة الرياض", "منطقة عسير", "منطقة تبوك", "منطقة الجوف"], "d": 3}, {"q": "في أي فصل يقام «موسم الرياض» الترفيهي عادة؟", "o": ["الشتاء", "الصيف", "الربيع فقط", "الخريف فقط"], "d": 1}], "makkah": [{"q": "في أي مدينة تقع الكعبة المشرفة؟", "o": ["مكة المكرمة", "المدينة المنورة", "جدة", "الطائف"], "d": 1}, {"q": "ما اسم الغار الذي نزل فيه الوحي على النبي محمد ﷺ أول مرة؟", "o": ["غار حراء", "غار ثور", "غار الكهف", "غار الطائف"], "d": 1}, {"q": "يقع غار حراء في أي جبل؟", "o": ["جبل النور", "جبل ثور", "جبل أحد", "جبل الرحمة"], "d": 2}, {"q": "ما اسم الماء المبارك الذي يشربه الحجاج والمعتمرون في مكة؟", "o": ["ماء زمزم", "ماء العين", "ماء الصفا", "ماء منى"], "d": 1}, {"q": "أين يقف الحجاج في يوم التاسع من ذي الحجة؟", "o": ["عرفات", "منى", "مزدلفة", "الجعرانة"], "d": 1}, {"q": "تُلقب مدينة جدة بأي لقب؟", "o": ["عروس البحر الأحمر", "عروس الشمال", "لؤلؤة الخليج", "مدينة الورد"], "d": 1}, {"q": "تشتهر مدينة الطائف بزراعة أي نبات عطري؟", "o": ["الورد الطائفي", "الفل", "الكادي", "الريحان البري"], "d": 1}, {"q": "ما اسم البرج الشهير المطل على المسجد الحرام؟", "o": ["برج الساعة", "برج المملكة", "برج الفيصلية", "برج جدة"], "d": 1}, {"q": "في أي شهر هجري يؤدي المسلمون فريضة الحج؟", "o": ["ذو الحجة", "رمضان", "محرم", "شعبان"], "d": 1}, {"q": "بين أي مكانين يسعى الحجاج والمعتمرون؟", "o": ["الصفا والمروة", "منى وعرفات", "مكة وجدة", "الطائف والهدا"], "d": 2}], "madinah": [{"q": "ما اسم المسجد الذي يضم قبر النبي محمد ﷺ؟", "o": ["المسجد النبوي", "مسجد قباء", "مسجد القبلتين", "المسجد الحرام"], "d": 1}, {"q": "ما أول مسجد أُسس في الإسلام؟", "o": ["مسجد قباء", "المسجد النبوي", "مسجد الجمعة", "مسجد بني حرام"], "d": 2}, {"q": "ما اسم الجبل الشهير في المدينة المنورة المرتبط بغزوة أحد؟", "o": ["جبل أحد", "جبل النور", "جبل ثور", "جبل سلع الأصغر"], "d": 1}, {"q": "أي نوع تمر تشتهر به المدينة المنورة ويُذكر في الأحاديث النبوية؟", "o": ["العجوة", "السكري", "الخلاص", "الصفري"], "d": 1}, {"q": "ما اسم المقبرة التاريخية الشهيرة بجوار المسجد النبوي؟", "o": ["البقيع", "المعلاة", "الشهداء", "العوالي"], "d": 2}, {"q": "لماذا سُمي مسجد القبلتين بهذا الاسم؟", "o": ["لتحول القبلة فيه من القدس إلى مكة", "لأنه يقع بين مدينتين", "لأن له محرابين كبيرين فقط", "لأنه بُني على جبلين"], "d": 3}, {"q": "هاجر النبي محمد ﷺ من مكة إلى أي مدينة؟", "o": ["المدينة المنورة", "الطائف", "تبوك", "خيبر"], "d": 1}, {"q": "ما اسم الوادي الشهير في المدينة المنورة الذي يسمى وادي العقيق؟", "o": ["وادي العقيق", "وادي حنيفة", "وادي الرمة", "وادي لجب"], "d": 2}, {"q": "محافظة العلا الشهيرة بآثار مدائن صالح تتبع أي منطقة؟", "o": ["منطقة المدينة المنورة", "منطقة تبوك", "منطقة حائل", "منطقة الجوف"], "d": 2}, {"q": "ما اسم القبة الشهيرة فوق الحجرة النبوية في المسجد النبوي؟", "o": ["القبة الخضراء", "القبة الذهبية", "القبة الزرقاء", "القبة البيضاء"], "d": 1}], "qassim": [{"q": "ما عاصمة منطقة القصيم؟", "o": ["بريدة", "عنيزة", "الرس", "البكيرية"], "d": 1}, {"q": "أي نوع تمر تشتهر به القصيم بشكل خاص؟", "o": ["السكري", "العجوة", "العنبرة", "المبروم"], "d": 1}, {"q": "ما اسم الحلوى الشعبية المشهورة في القصيم والمحشوة بالتمر؟", "o": ["الكليجا", "المعمول الشامي", "الكنافة", "البقلاوة"], "d": 1}, {"q": "ما اسم أطول وادٍ في شبه الجزيرة العربية ويمر بالقصيم؟", "o": ["وادي الرمة", "وادي حنيفة", "وادي الدواسر", "وادي نجران"], "d": 2}, {"q": "تُلقب مدينة عنيزة بأي لقب؟", "o": ["باريس نجد", "عروس الشمال", "مدينة الورد", "لؤلؤة الخليج"], "d": 3}, {"q": "ما اسم السوق التراثي الشهير في عنيزة؟", "o": ["سوق المسوكف", "سوق الزل", "سوق القيصرية", "سوق الثلاثاء"], "d": 3}, {"q": "أي مهرجان سنوي تشتهر به بريدة في موسم جني التمور؟", "o": ["مهرجان بريدة للتمور", "مهرجان الورد", "مهرجان المانجو", "مهرجان الزيتون"], "d": 1}, {"q": "أي محافظة من هذه تقع في منطقة القصيم؟", "o": ["الرس", "الخرج", "حفر الباطن", "العلا"], "d": 1}, {"q": "ما اسم البرج الشهير في مدينة بريدة؟", "o": ["برج بريدة", "برج المملكة", "برج الساعة", "برج المياه بالخبر"], "d": 2}, {"q": "تشتهر القصيم زراعياً بزراعة أي محصول إضافة إلى التمور؟", "o": ["القمح", "الأرز", "القهوة", "الشاي"], "d": 2}], "eastern": [{"q": "ما أكبر مدينة في المنطقة الشرقية؟", "o": ["الدمام", "الخبر", "الجبيل", "القطيف"], "d": 1}, {"q": "جسر الملك فهد يربط السعودية بأي دولة؟", "o": ["البحرين", "الكويت", "قطر", "الإمارات"], "d": 1}, {"q": "في أي مدينة يقع المقر الرئيسي لشركة أرامكو السعودية؟", "o": ["الظهران", "الرياض", "جدة", "ينبع"], "d": 2}, {"q": "تشتهر الأحساء بأنها واحدة من أكبر واحات العالم بزراعة ماذا؟", "o": ["النخيل", "الزيتون", "العنب", "الورد"], "d": 1}, {"q": "أي مدينة شرقية تُعد مركزاً صناعياً كبيراً للبتروكيماويات؟", "o": ["الجبيل", "القطيف", "سيهات", "صفوى"], "d": 1}, {"q": "ما اسم الشاطئ الشهير قرب الخبر؟", "o": ["شاطئ نصف القمر", "شاطئ أبحر", "شاطئ قيال", "شاطئ فرسان"], "d": 2}, {"q": "أي جزيرة تاريخية تقع قرب القطيف؟", "o": ["جزيرة تاروت", "جزيرة فرسان", "جزيرة قماح", "جزيرة جنا"], "d": 3}, {"q": "ما اسم السوق التراثي الشهير في الهفوف بالأحساء؟", "o": ["سوق القيصرية", "سوق المسوكف", "سوق الزل", "سوق الحبابة"], "d": 2}, {"q": "يُزرع في الأحساء نوع أرز محلي مشهور يسمى؟", "o": ["الأرز الحساوي", "الأرز البسمتي", "الأرز المصري", "الأرز الياسمين"], "d": 2}, {"q": "على أي بحر تطل المنطقة الشرقية؟", "o": ["الخليج العربي", "البحر الأحمر", "بحر العرب", "البحر المتوسط"], "d": 1}], "asir": [{"q": "ما عاصمة منطقة عسير؟", "o": ["أبها", "خميس مشيط", "بيشة", "محايل عسير"], "d": 1}, {"q": "ما اسم الجبل الشهير قرب أبها والمعروف بغابات العرعر وإطلالته المرتفعة؟", "o": ["جبل السودة", "جبل أحد", "جبل اللوز", "جبل أجا"], "d": 2}, {"q": "تشتهر قرية رجال ألمع التراثية بأي فن زخرفي؟", "o": ["فن القط العسيري", "فن السدو", "فن الخوص", "فن النقش على النحاس"], "d": 3}, {"q": "أي أكلة شعبية مشهورة في عسير تُطهى عادة في حفرة تحت الأرض؟", "o": ["الحنيذ", "الجريش", "الكليجا", "المطازيز"], "d": 2}, {"q": "ما اسم السوق الشعبي الشهير في أبها؟", "o": ["سوق الثلاثاء", "سوق القيصرية", "سوق المسوكف", "سوق الزل"], "d": 2}, {"q": "تمر سلسلة جبال السروات بمنطقة عسير، فما مناخ أبها صيفاً غالباً؟", "o": ["معتدل مائل للبرودة", "شديد الحرارة والرطوبة", "صحراوي حار جداً", "ممطر طوال اليوم"], "d": 1}, {"q": "أي مدينة عسيرية تُعد من أكبر مدن المنطقة وتشتهر بالتجارة؟", "o": ["خميس مشيط", "تنومة", "النماص", "سراة عبيدة"], "d": 2}, {"q": "ما اسم المنتزه الوطني الشهير في عسير؟", "o": ["منتزه عسير الوطني", "منتزه سلام", "منتزه رغدان", "منتزه الشفا"], "d": 1}, {"q": "يشتهر أهالي عسير قديماً بلبس أكاليل من أي نبات عطري؟", "o": ["الريحان والبرك", "الورد الطائفي", "الفل", "الياسمين"], "d": 3}, {"q": "أي محافظة عسيرية تشتهر بالنخيل والتمور وتقع في وادٍ؟", "o": ["بيشة", "أبها", "النماص", "تنومة"], "d": 2}], "tabuk": [{"q": "تقع منطقة تبوك في أي جهة من السعودية؟", "o": ["الشمال الغربي", "الجنوب الشرقي", "الوسط", "الجنوب الغربي"], "d": 1}, {"q": "مشروع مدينة نيوم يقع ضمن أي منطقة؟", "o": ["منطقة تبوك", "منطقة الجوف", "منطقة المدينة المنورة", "منطقة حائل"], "d": 1}, {"q": "أي جبل في تبوك يشتهر بتساقط الثلوج عليه شتاءً؟", "o": ["جبل اللوز", "جبل السودة", "جبل أحد", "جبل أجا"], "d": 2}, {"q": "ما اسم الوادي الشهير قرب تبوك المعروف بتكويناته الصخرية؟", "o": ["وادي الديسة", "وادي الرمة", "وادي حنيفة", "وادي لجب"], "d": 2}, {"q": "أي مدينة ساحلية تقع في منطقة تبوك على البحر الأحمر؟", "o": ["ضباء", "جدة", "ينبع", "جيزان"], "d": 1}, {"q": "تشتهر محافظة حقل بقربها من أي دولة؟", "o": ["الأردن", "الكويت", "العراق", "اليمن"], "d": 2}, {"q": "ما اسم القلعة التاريخية الشهيرة في مدينة تبوك؟", "o": ["قلعة تبوك", "قلعة مارد", "حصن المصمك", "قلعة أعيرف"], "d": 2}, {"q": "مرت بمنطقة تبوك سكة حديد تاريخية تسمى؟", "o": ["سكة حديد الحجاز", "سكة حديد الشمال", "قطار الحرمين", "سكة حديد الشرق"], "d": 2}, {"q": "أي محافظة تابعة لمنطقة تبوك تقع على ساحل البحر الأحمر جنوب ضباء؟", "o": ["الوجه", "حقل", "البدع", "تيماء"], "d": 2}, {"q": "تشتهر تيماء التابعة لتبوك تاريخياً بوجود ماذا؟", "o": ["بئر هداج", "سد مأرب", "عين زبيدة", "بئر زمزم"], "d": 3}], "hail": [{"q": "ما عاصمة منطقة حائل؟", "o": ["مدينة حائل", "بقعاء", "الشنان", "الغزالة"], "d": 1}, {"q": "ما اسما الجبلين الشهيرين في حائل؟", "o": ["أجا وسلمى", "النور وثور", "أحد وسلع", "السودة ونهران"], "d": 1}, {"q": "من الشاعر الجاهلي الشهير بالكرم ويرتبط اسمه بحائل؟", "o": ["حاتم الطائي", "عنترة بن شداد", "امرؤ القيس", "زهير بن أبي سلمى"], "d": 1}, {"q": "تشتهر حائل عند السعوديين بصفة مشهورة هي؟", "o": ["الكرم", "الصيد البحري", "زراعة الورد", "صناعة السفن"], "d": 1}, {"q": "ما اسم القصر التاريخي الشهير في حائل؟", "o": ["قصر القشلة", "قصر المصمك", "قصر شبرا", "قصر المربع"], "d": 2}, {"q": "نقوش جبة الصخرية المدرجة في التراث العالمي تقع في أي منطقة؟", "o": ["منطقة حائل", "منطقة الجوف", "منطقة تبوك", "منطقة القصيم"], "d": 2}, {"q": "أي صحراء رملية كبيرة تقع شمال حائل؟", "o": ["صحراء النفود الكبير", "الربع الخالي", "صحراء الدهناء", "صحراء الحماد"], "d": 2}, {"q": "ما اسم الوادي الترفيهي الشهير قرب مدينة حائل؟", "o": ["وادي مشار", "وادي حنيفة", "وادي لجب", "وادي الديسة"], "d": 3}, {"q": "مدينة فيد الأثرية التي كانت محطة على درب زبيدة تقع في أي منطقة؟", "o": ["منطقة حائل", "منطقة الرياض", "منطقة مكة المكرمة", "منطقة نجران"], "d": 3}, {"q": "ما اسم الحي التراثي الشهير في مدينة حائل؟", "o": ["حي برزان", "حي الطريف", "حي البلد", "حي الدرعية"], "d": 2}], "northern": [{"q": "ما عاصمة منطقة الحدود الشمالية؟", "o": ["عرعر", "رفحاء", "طريف", "العويقيلة"], "d": 1}, {"q": "منفذ جديدة عرعر الحدودي يربط السعودية بأي دولة؟", "o": ["العراق", "الأردن", "الكويت", "سوريا"], "d": 1}, {"q": "أي محافظة من هذه تتبع منطقة الحدود الشمالية؟", "o": ["رفحاء", "سكاكا", "حفر الباطن", "القريات"], "d": 1}, {"q": "مدينة وعد الشمال الصناعية تقع قرب أي محافظة؟", "o": ["طريف", "عرعر", "رفحاء", "العويقيلة"], "d": 2}, {"q": "يشتهر شمال السعودية بتعدين أي معدن مهم؟", "o": ["الفوسفات", "الذهب", "النحاس", "الفضة"], "d": 2}, {"q": "ما اسم خط الأنابيب التاريخي الذي مر بمدن الشمال؟", "o": ["خط التابلاين", "خط الزيت الشرقي", "خط الغاز الجنوبي", "خط الأنابيب البحري"], "d": 3}, {"q": "أي محافظة شمالية تقع قرب الحدود الأردنية؟", "o": ["طريف", "رفحاء", "العويقيلة", "عرعر"], "d": 2}, {"q": "كيف يكون شتاء منطقة الحدود الشمالية غالباً؟", "o": ["بارداً", "حاراً ورطباً", "معتدلاً كالصيف", "ممطراً يومياً"], "d": 1}, {"q": "ما اسم الوادي الذي تمر به مدينة عرعر؟", "o": ["وادي عرعر", "وادي الرمة", "وادي حنيفة", "وادي نجران"], "d": 2}, {"q": "تحد منطقة الحدود الشمالية من الشمال أي دولتين؟", "o": ["العراق والأردن", "الكويت وقطر", "اليمن وعمان", "سوريا ولبنان"], "d": 2}], "jazan": [{"q": "تقع منطقة جازان في أي جهة من السعودية؟", "o": ["الجنوب الغربي", "الشمال الشرقي", "الوسط", "الشمال الغربي"], "d": 1}, {"q": "على أي بحر تطل منطقة جازان؟", "o": ["البحر الأحمر", "الخليج العربي", "بحر العرب", "البحر المتوسط"], "d": 1}, {"q": "ما اسم الجزر الشهيرة التابعة لمنطقة جازان؟", "o": ["جزر فرسان", "جزر تاروت", "جزر قماح", "جزر حقل"], "d": 1}, {"q": "تشتهر جزر فرسان بموسم صيد أي سمك؟", "o": ["الحريد", "الهامور", "الكنعد", "الشعري"], "d": 2}, {"q": "أي محافظة جازانية جبلية تشتهر بمدرجاتها الزراعية الخضراء؟", "o": ["فيفاء", "صبيا", "أبو عريش", "بيش"], "d": 2}, {"q": "تشتهر جازان بزراعة أي فاكهة استوائية؟", "o": ["المانجو", "التفاح", "العنب البارد", "الكرز"], "d": 1}, {"q": "ما اسم الزهرة البيضاء العطرية المشهورة في جازان؟", "o": ["الفل", "الورد الطائفي", "الياسمين الشامي", "اللافندر"], "d": 1}, {"q": "ما اسم الوادي الشهير في جازان المعروف بمياهه وتكويناته الصخرية؟", "o": ["وادي لجب", "وادي الرمة", "وادي حنيفة", "وادي الديسة"], "d": 2}, {"q": "أي مدينة جازانية تُعد من أكبر مدن المنطقة بعد مدينة جازان؟", "o": ["صبيا", "فيفاء", "الدرب", "العارضة"], "d": 3}, {"q": "ما اسم الكورنيش الشهير في مدينة جازان؟", "o": ["كورنيش الحافة", "كورنيش الخبر", "كورنيش أبحر", "كورنيش الدمام"], "d": 3}], "najran": [{"q": "تقع منطقة نجران في أي جهة من السعودية؟", "o": ["الجنوب", "الشمال", "الشرق", "الغرب"], "d": 1}, {"q": "ما اسم الموقع الأثري الشهير في نجران المرتبط بقصة أصحاب الأخدود؟", "o": ["الأخدود", "مدائن صالح", "قرية الفاو", "جبة"], "d": 1}, {"q": "ما اسم القصر التاريخي الشهير في نجران المبني من الطين؟", "o": ["قصر الإمارة التاريخي", "قصر المصمك", "قصر شبرا", "قصر القشلة"], "d": 2}, {"q": "ما اسم الوادي الكبير الذي يمر بمدينة نجران؟", "o": ["وادي نجران", "وادي الرمة", "وادي حنيفة", "وادي الديسة"], "d": 1}, {"q": "يوجد في نجران سد كبير على وادي نجران يسمى؟", "o": ["سد نجران", "سد مأرب", "سد الملك فهد", "سد وادي حنيفة"], "d": 1}, {"q": "أي محافظة من هذه تتبع منطقة نجران؟", "o": ["شرورة", "بيشة", "خميس مشيط", "صبيا"], "d": 2}, {"q": "تشتهر نجران تاريخياً بأنها محطة على طريق تجارة أي سلعة؟", "o": ["البخور واللبان", "الحرير فقط", "التوابل البحرية", "الذهب"], "d": 3}, {"q": "ما اسم الجبل في نجران المعروف بنقش تاريخي شهير؟", "o": ["جبل رعوم", "جبل أحد", "جبل اللوز", "جبل أجا"], "d": 3}, {"q": "أي أكلة شعبية مشهورة في نجران والجنوب تُصنع من البر والسمن والعسل؟", "o": ["العريكة", "الكليجا", "الجريش", "المطازيز"], "d": 2}, {"q": "تحد منطقة نجران من الجنوب أي دولة؟", "o": ["اليمن", "عمان", "الإمارات", "قطر"], "d": 1}], "bahah": [{"q": "ما عاصمة منطقة الباحة؟", "o": ["مدينة الباحة", "بلجرشي", "المندق", "العقيق"], "d": 1}, {"q": "ما اسم الغابة الشهيرة قرب مدينة الباحة؟", "o": ["غابة رغدان", "غابة السودة", "غابة الشفا", "غابة فيفاء"], "d": 1}, {"q": "قرية ذي عين التراثية المبنية بالحجارة البيضاء تقع في أي منطقة؟", "o": ["منطقة الباحة", "منطقة عسير", "منطقة جازان", "منطقة مكة المكرمة"], "d": 2}, {"q": "أي محافظة من هذه تتبع منطقة الباحة؟", "o": ["بلجرشي", "النماص", "تنومة", "محايل"], "d": 1}, {"q": "تقع الباحة على سلسلة جبال تسمى؟", "o": ["جبال السروات", "جبال طويق", "جبال أجا", "جبال الحجاز الشمالية"], "d": 2}, {"q": "تنقسم منطقة الباحة جغرافياً إلى قسمين هما؟", "o": ["السراة وتهامة", "نجد والحجاز", "السهل والجبل فقط", "الوادي والصحراء"], "d": 2}, {"q": "تشتهر الباحة بإنتاج أي منتج طبيعي؟", "o": ["العسل", "الزيتون", "التمر السكري", "الورد"], "d": 1}, {"q": "أي فاكهة تشتهر بها منطقة الباحة؟", "o": ["الرمان", "المانجو", "التمر", "العنب الطائفي"], "d": 2}, {"q": "ما اسم المحافظة الباحية الشهيرة بغاباتها ومنتزهاتها شمال المنطقة؟", "o": ["المندق", "العقيق", "قلوة", "المخواة"], "d": 2}, {"q": "كيف يكون مناخ الباحة في الصيف غالباً؟", "o": ["معتدلاً لطيفاً", "حاراً جداً ورطباً", "صحراوياً جافاً شديد الحرارة", "بارداً مثلجاً"], "d": 1}], "jouf": [{"q": "ما عاصمة منطقة الجوف؟", "o": ["سكاكا", "دومة الجندل", "القريات", "طبرجل"], "d": 1}, {"q": "ما اسم القلعة التاريخية الشهيرة في دومة الجندل؟", "o": ["قلعة مارد", "قلعة تبوك", "حصن المصمك", "قلعة أعيرف"], "d": 1}, {"q": "تشتهر منطقة الجوف بزراعة أي شجرة مباركة؟", "o": ["الزيتون", "المانجو", "جوز الهند", "الموز"], "d": 1}, {"q": "ما اسم البحيرة الشهيرة في دومة الجندل؟", "o": ["بحيرة دومة الجندل", "بحيرة الأصفر", "بحيرة مدن", "بحيرة الشفا"], "d": 1}, {"q": "أعمدة الرجاجيل الأثرية تقع قرب أي مدينة؟", "o": ["سكاكا", "عرعر", "حائل", "تبوك"], "d": 2}, {"q": "أي محافظة من هذه تتبع منطقة الجوف؟", "o": ["القريات", "رفحاء", "طريف", "حفر الباطن"], "d": 1}, {"q": "ما اسم نوع التمر المشهور في الجوف؟", "o": ["حلوة الجوف", "السكري", "العجوة", "الخلاص"], "d": 2}, {"q": "يمر بمنطقة الجوف وادٍ تاريخي كبير يسمى؟", "o": ["وادي السرحان", "وادي الرمة", "وادي حنيفة", "وادي نجران"], "d": 3}, {"q": "مسجد عمر بن الخطاب التاريخي يقع في أي مدينة بالجوف؟", "o": ["دومة الجندل", "سكاكا", "طبرجل", "القريات"], "d": 3}, {"q": "تحد منطقة الجوف من الشمال أي دولة؟", "o": ["الأردن", "العراق", "الكويت", "سوريا"], "d": 2}], "general": [{"q": "في أي شهر هجري يصوم المسلمون شهر رمضان؟", "o": ["الشهر التاسع", "الشهر الأول", "الشهر السابع", "الشهر الثاني عشر"], "d": 1}, {"q": "في أي ليالٍ من رمضان تُتحرى ليلة القدر؟", "o": ["العشر الأواخر", "العشر الأوائل", "ليالي منتصف الشهر فقط", "أول ليلة فقط"], "d": 1}, {"q": "بماذا يُستحب أن يفطر الصائم أولاً؟", "o": ["التمر والماء", "القهوة والحلوى", "الأرز واللحم", "العصير الغازي"], "d": 1}, {"q": "ما اسم صلاة الليل الجماعية في رمضان بعد صلاة العشاء؟", "o": ["صلاة التراويح", "صلاة الضحى", "صلاة الاستسقاء", "صلاة الكسوف"], "d": 1}, {"q": "في أي يوم يأتي عيد الفطر؟", "o": ["أول شوال", "أول رمضان", "عاشر ذي الحجة", "أول محرم"], "d": 1}, {"q": "ما لون علم المملكة العربية السعودية؟", "o": ["الأخضر", "الأحمر", "الأزرق", "الأسود"], "d": 1}, {"q": "ما عملة المملكة العربية السعودية؟", "o": ["الريال", "الدينار", "الدرهم", "الجنيه"], "d": 1}, {"q": "في أي يوم يُحتفل باليوم الوطني السعودي؟", "o": ["23 سبتمبر", "22 فبراير", "1 يناير", "18 ديسمبر"], "d": 1}, {"q": "في أي عام ميلادي توحدت المملكة العربية السعودية؟", "o": ["1932", "1902", "1953", "1975"], "d": 2}, {"q": "من مؤسس المملكة العربية السعودية؟", "o": ["الملك عبدالعزيز آل سعود", "الملك سعود بن عبدالعزيز", "الملك فيصل بن عبدالعزيز", "الملك خالد بن عبدالعزيز"], "d": 1}, {"q": "ما أكبر صحراء رملية في السعودية وتقع في جنوبها؟", "o": ["الربع الخالي", "النفود الكبير", "الدهناء", "الحماد"], "d": 1}, {"q": "يحد السعودية من الغرب أي بحر؟", "o": ["البحر الأحمر", "الخليج العربي", "بحر العرب", "البحر المتوسط"], "d": 1}, {"q": "ما اسم كسوة الكعبة المشرفة السوداء المطرزة بالذهب؟", "o": ["كسوة الكعبة", "ستارة الحرم", "ثوب البيت", "حجاب الكعبة"], "d": 1}, {"q": "ما اللغة الرسمية في المملكة العربية السعودية؟", "o": ["العربية", "الإنجليزية", "الأردية", "الفارسية"], "d": 1}, {"q": "ما اسم الرؤية التنموية الكبرى للمملكة التي أُطلقت عام 2016؟", "o": ["رؤية السعودية 2030", "رؤية 2020", "خطة التحول 2040", "مشروع النهضة 2050"], "d": 1}]};
+/* Regions: id, name, label x/y, zoom viewBox, cities [name,x,y,value] */
+const REGIONS=[
+{id:"tabuk",name:"تبوك",lx:150,ly:120,zoom:[20,20,360,300],cities:[["تبوك",150,140,30],["الوجه",95,235,20],["ضباء",80,190,20],["حقل",70,80,20],["تيماء",245,175,20]]},
+{id:"jouf",name:"الجوف",lx:330,ly:95,zoom:[230,10,340,260],cities:[["سكاكا",360,110,30],["دومة الجندل",330,135,20],["القريات",270,70,20],["طبرجل",305,85,10]]},
+{id:"northern",name:"الحدود الشمالية",lx:520,ly:95,zoom:[410,10,360,260],cities:[["عرعر",520,95,30],["رفحاء",610,120,20],["طريف",445,80,20],["العويقيلة",565,105,10]]},
+{id:"hail",name:"حائل",lx:360,ly:235,zoom:[240,140,340,280],cities:[["حائل",365,240,30],["بقعاء",395,205,20],["الشنان",400,275,10],["الغزالة",330,275,10]]},
+{id:"madinah",name:"المدينة المنورة",lx:190,ly:320,zoom:[60,220,360,300],cities:[["المدينة المنورة",205,320,40],["ينبع",120,360,30],["العلا",215,245,30],["خيبر",245,285,20],["بدر",165,385,20]]},
+{id:"qassim",name:"القصيم",lx:460,ly:300,zoom:[340,200,340,280],cities:[["بريدة",470,295,30],["عنيزة",455,320,30],["الرس",425,330,20],["المذنب",470,350,10],["البكيرية",440,305,10]]},
+{id:"riyadh",name:"الرياض",lx:560,ly:430,zoom:[400,300,420,340],cities:[["الرياض",575,420,50],["الدرعية",555,405,30],["الخرج",590,465,20],["الدوادمي",475,405,20],["المجمعة",540,345,20],["وادي الدواسر",545,575,20]]},
+{id:"eastern",name:"الشرقية",lx:800,ly:330,zoom:[640,180,360,380],cities:[["الدمام",835,330,40],["الخبر",850,355,30],["الأحساء",800,420,30],["الجبيل",825,285,30],["حفر الباطن",700,215,20],["الخفجي",790,225,20]]},
+{id:"makkah",name:"مكة المكرمة",lx:215,ly:480,zoom:[80,380,380,320],cities:[["مكة المكرمة",225,490,50],["جدة",165,485,40],["الطائف",270,500,30],["رابغ",150,430,20],["القنفذة",215,585,20]]},
+{id:"bahah",name:"الباحة",lx:320,ly:580,zoom:[200,470,320,260],cities:[["الباحة",325,575,30],["بلجرشي",315,605,20],["المخواة",285,600,20],["المندق",335,555,10]]},
+{id:"asir",name:"عسير",lx:400,ly:650,zoom:[260,540,380,280],cities:[["أبها",395,640,40],["خميس مشيط",420,650,30],["محايل",345,615,20],["بيشة",465,585,20],["النماص",360,590,20]]},
+{id:"jazan",name:"جازان",lx:330,ly:735,zoom:[220,640,320,180],cities:[["جازان",320,740,30],["صبيا",335,720,20],["أبو عريش",345,745,10],["فرسان",275,765,20]]},
+{id:"najran",name:"نجران",lx:540,ly:700,zoom:[420,600,360,220],cities:[["نجران",545,705,30],["شرورة",650,690,20],["حبونا",520,675,10],["يدمة",500,650,10]]}
+];
+const TEAM_COLORS=["#EF476F","#118AB2","#FF8C42","#7B2CBF"];
+const TEAM_NAMES=["فريق الهلال","فريق النجوم","فريق الفوانيس","فريق السحور"];
+let mode="league",soundOn=true;
+let G=null,timerInt=null,timeLeft=0;
+
+/* ---------- sound ---------- */
+let AC=null;
+function beep(f,d,type){if(!soundOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.18));o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.18));}catch(e){}}
+const sGood=()=>{beep(660,.15);setTimeout(()=>beep(880,.2),120);setTimeout(()=>beep(1320,.3),260)};
+const sBad=()=>beep(180,.35,"sawtooth");
+const sClick=()=>beep(520,.07,"triangle");
+const sFanfare=()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.35,"triangle"),i*160))};
+
+/* ---------- setup UI ---------- */
+function renderTeamInputs(){
+  const n=+$("teamCount").value,box=$("teamInputs");box.innerHTML="";
+  for(let i=0;i<n;i++){
+    const row=document.createElement("div");row.className="team-row";
+    row.innerHTML=`<input id="tname${i}" value="${TEAM_NAMES[i]}" maxlength="24" aria-label="اسم الفريق ${i+1}">
+    <input type="color" id="tcolor${i}" value="${TEAM_COLORS[i]}" aria-label="لون الفريق ${i+1}" style="height:48px;padding:4px">`;
+    box.appendChild(row);
+  }
+}
+$("teamCount").addEventListener("change",renderTeamInputs);renderTeamInputs();
+function setMode(m){mode=m;$("modeLeague").classList.toggle("sel",m==="league");$("modeFriendly").classList.toggle("sel",m==="friendly");sClick();}
+$("modeLeague").onclick=()=>setMode("league");
+$("modeFriendly").onclick=()=>setMode("friendly");
+$("soundBtn").onclick=()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊 الصوت":"🔇 صامت";};
+
+/* ---------- map ---------- */
+function buildMap(){
+  const svg=$("mapSvg");let h="";
+  h+=`<path d="M70,80 L270,40 L445,55 L640,90 L790,200 L880,300 L860,470 L700,600 L660,720 L430,790 L300,800 L240,640 L140,520 L90,380 L60,220 Z"
+      fill="#FFF3C4" stroke="#14213D" stroke-width="5" stroke-linejoin="round"/>`;
+  for(const r of REGIONS){
+    h+=`<text class="region-label" x="${r.lx}" y="${r.ly-28}" text-anchor="middle">${r.name}</text>`;
+    r.cities.forEach((c,ci)=>{
+      const id=r.id+"-"+ci;
+      h+=`<g class="city free" data-city="${id}" data-region="${r.id}" tabindex="0" role="button" aria-label="${c[0]}">
+        <circle cx="${c[1]}" cy="${c[2]}" r="${c[3]>=40?14:c[3]>=30?12:10}" fill="#ffffff"/>
+        <text x="${c[1]}" y="${c[2]-18}" text-anchor="middle">${c[0]}</text>
+        <text x="${c[1]}" y="${c[2]+5}" text-anchor="middle" style="font-size:12px">${c[3]}</text></g>`;
+    });
+  }
+  svg.innerHTML=h;
+  svg.querySelectorAll(".city").forEach(el=>{
+    el.addEventListener("click",()=>chooseCity(el.dataset.city,el.dataset.region));
+  });
+  $("legend").innerHTML=G.teams.map(t=>`<span style="background:${t.color}">${t.name}</span>`).join("");
+}
+function zoomTo(vb){
+  const svg=$("mapSvg"),cur=svg.getAttribute("viewBox").split(" ").map(Number),t0=performance.now();
+  function step(t){const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);
+    svg.setAttribute("viewBox",cur.map((c,i)=>c+(vb[i]-c)*e).join(" "));
+    if(k<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+$("zoomOutBtn").onclick=()=>{zoomTo([0,0,1000,820]);sClick();};
+
+/* ---------- game ---------- */
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+$("startBtn").onclick=startGame;
+function startGame(){
+  const n=+$("teamCount").value,teams=[];
+  for(let i=0;i<n;i++)teams.push({name:($("tname"+i).value.trim()||TEAM_NAMES[i]),color:$("tcolor"+i).value,score:0,cities:0,fifty:1,audience:1});
+  const totalCities=REGIONS.reduce((s,r)=>s+r.cities.length,0);
+  G={teams,mode,claimed:{},usedQ:{},chooser:0,current:null,answering:null,tried:[],phase:"choose",
+     limit:Math.min(+$("qLimit").value,totalCities),played:0,timerSec:+$("timerSel").value,
+     episode:$("episodeName").value.trim(),regionDone:{}};
+  $("setup").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");
+  buildMap();renderScores();setStatus(`🎬 بدأت الحلقة! ${teams[0].name} يختار أول مدينة من الخريطة.`);
+  $("qText").textContent="اختر مدينة من الخريطة لبدء السؤال.";$("opts").innerHTML="";$("pollBox").innerHTML="";
+  renderTeamBtns();updateLife();sFanfare();window.scrollTo({top:0,behavior:"smooth"});
+}
+function setStatus(t){$("status").textContent=t;}
+function renderScores(){
+  $("scoreboard").innerHTML=G.teams.map((t,i)=>
+   `<div class="score ${G.chooser===i&&G.phase==="choose"?"turn":""}" style="background:${t.color}22">
+     <div style="font-weight:900;color:${t.color}">${t.name}</div><div class="pts">${t.score}</div>
+     <div class="small">🏙️ ${t.cities} مدينة</div></div>`).join("");
+}
+function renderTeamBtns(){
+  $("teamBtns").innerHTML=G.teams.map((t,i)=>
+   `<button class="teamBtn ${G.answering===i?"sel":""}" data-team="${i}" style="background:${t.color}" ${G.tried.includes(i)?"disabled":""}>${t.name}${G.tried.includes(i)?" ✖":""}</button>`).join("");
+  $("teamBtns").querySelectorAll("button").forEach(b=>b.onclick=()=>{G.answering=+b.dataset.team;sClick();renderTeamBtns();updateLife();});
+}
+function updateLife(){
+  const t=G.teams[G.answering??G.chooser];
+  $("lifeInfo").textContent=`وسائل مساعدة ${t.name}: حذف إجابتين ×${t.fifty} · سؤال الجمهور ×${t.audience}`;
+}
+function pickQuestion(regionId){
+  const bank=(QUESTIONS[regionId]||[]).concat(QUESTIONS.general||[]);
+  const fresh=bank.filter((q,i)=>!G.usedQ[regionId+":"+q.q]);
+  const pool=fresh.length?fresh:bank;
+  const q=pool[Math.floor(Math.random()*pool.length)];
+  G.usedQ[regionId+":"+q.q]=1;
+  const opts=shuffle(q.o.map((text,i)=>({text,correct:i===0})));
+  return {q:q.q,opts,d:q.d||1};
+}
+function chooseCity(cityId,regionId){
+  if(!G||G.phase!=="choose"||G.claimed[cityId])return;
+  const region=REGIONS.find(r=>r.id===regionId);
+  const ci=+cityId.split("-")[1],city=region.cities[ci];
+  G.current={cityId,regionId,cityName:city[0],value:city[3],regionName:region.name};
+  G.tried=[];G.answering=G.chooser;G.phase="question";
+  zoomTo(region.zoom);
+  const q=pickQuestion(regionId);G.current.q=q;
+  $("qTitle").textContent=`🏙️ ${city[0]} — ${region.name} · ${city[3]} نقطة`;
+  $("qText").textContent=q.q;$("pollBox").innerHTML="";
+  renderOpts();renderTeamBtns();updateLife();renderScores();
+  setStatus(`❓ سؤال ${city[0]}: من يجاوب أول؟ المقدم يضغط الفريق ثم الإجابة.`);
+  startTimer();sClick();
+}
+function renderOpts(){
+  $("opts").innerHTML=G.current.q.opts.map((o,i)=>
+   `<button class="opt" data-i="${i}">${["أ","ب","ج","د"][i]}. ${o.text}</button>`).join("");
+  $("opts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i,b));
+}
+function startTimer(){
+  stopTimer();const bar=$("timerFill");
+  if(!G.timerSec){bar.style.width="100%";bar.style.background="#06D6A0";return;}
+  timeLeft=G.timerSec;bar.style.width="100%";bar.style.background="#06D6A0";
+  timerInt=setInterval(()=>{timeLeft--;bar.style.width=Math.max(0,timeLeft/G.timerSec*100)+"%";
+    if(timeLeft<=5)bar.style.background="#EF476F";
+    if(timeLeft<=0){stopTimer();setStatus("⏰ انتهى الوقت! اختر فريقًا آخر يجاوب أو تخطَّ المدينة.");sBad();}},1000);
+}
+function stopTimer(){if(timerInt)clearInterval(timerInt);timerInt=null;}
+function answer(i,btn){
+  if(G.phase!=="question")return;
+  if(G.answering==null){setStatus("✋ اختر الفريق المجيب أولًا.");return;}
+  const team=G.teams[G.answering],opt=G.current.q.opts[i];
+  if(opt.correct){
+    stopTimer();btn.classList.add("correct");sGood();
+    G.claimed[G.current.cityId]=G.answering;team.score+=G.current.value;team.cities++;G.played++;
+    const el=document.querySelector(`[data-city="${G.current.cityId}"]`);
+    el.classList.remove("free");el.classList.add("claimed","pulse");
+    el.querySelector("circle").setAttribute("fill",team.color);
+    let msg=`✅ إجابة صحيحة! ${team.name} دخل ${G.current.cityName} (+${G.current.value}) وتلوّنت بلونه.`;
+    const region=REGIONS.find(r=>r.id===G.current.regionId);
+    const owned=region.cities.filter((c,ci)=>G.claimed[G.current.regionId+"-"+ci]===G.answering).length;
+    if(owned===region.cities.length&&!G.regionDone[G.current.regionId]){
+      G.regionDone[G.current.regionId]=G.answering;team.score+=50;msg+=` 🎉 أكمل منطقة ${region.name} كلها! مكافأة +٥٠`;confetti();sFanfare();
+    }
+    G.chooser=G.answering;G.phase="choose";renderScores();
+    if(checkEnd())return;
+    setStatus(msg+` ${team.name} يختار المدينة الجاية.`);
+    $("qText").textContent="اختر مدينة جديدة من الخريطة.";$("opts").innerHTML="";$("pollBox").innerHTML="";
+    setTimeout(()=>zoomTo([0,0,1000,820]),900);
+  }else{
+    btn.classList.add("wrong");btn.disabled=true;sBad();
+    G.tried.push(G.answering);
+    setStatus(`❌ خطأ يا ${team.name}! فرصة لفريق آخر.`);
+    G.answering=null;renderTeamBtns();
+    if(G.tried.length>=G.teams.length){
+      stopTimer();G.played++;G.phase="choose";
+      G.chooser=(G.chooser+1)%G.teams.length;
+      setStatus(`😅 ما أحد عرفها! ${G.current.cityName} تبقى حرة. ${G.teams[G.chooser].name} يختار المدينة الجاية.`);
+      revealCorrect();renderScores();
+      if(checkEnd())return;
+      setTimeout(()=>{zoomTo([0,0,1000,820]);$("qText").textContent="اختر مدينة جديدة من الخريطة.";$("opts").innerHTML="";},1600);
+    }
+  }
+}
+function revealCorrect(){
+  $("opts").querySelectorAll(".opt").forEach((b,i)=>{if(G.current.q.opts[i].correct)b.classList.add("correct");});
+}
+$("skipBtn").onclick=()=>{
+  if(!G||G.phase!=="question")return;stopTimer();revealCorrect();G.played++;G.phase="choose";
+  G.chooser=(G.chooser+1)%G.teams.length;renderScores();
+  setStatus(`⏭️ تخطينا ${G.current.cityName}. ${G.teams[G.chooser].name} يختار المدينة الجاية.`);
+  if(checkEnd())return;
+  setTimeout(()=>{zoomTo([0,0,1000,820]);$("qText").textContent="اختر مدينة جديدة من الخريطة.";$("opts").innerHTML="";$("pollBox").innerHTML="";},1400);
+};
+$("fiftyBtn").onclick=()=>{
+  if(!G||G.phase!=="question"||G.answering==null)return;
+  const t=G.teams[G.answering];if(t.fifty<=0){setStatus("✂️ ما عندكم حذف إجابتين باقي.");return;}
+  t.fifty--;const wrongs=shuffle(G.current.q.opts.map((o,i)=>i).filter(i=>!G.current.q.opts[i].correct)).slice(0,2);
+  $("opts").querySelectorAll(".opt").forEach((b,i)=>{if(wrongs.includes(i)){b.classList.add("dim");b.disabled=true;}});
+  updateLife();sClick();
+};
+$("audienceBtn").onclick=()=>{
+  if(!G||G.phase!=="question"||G.answering==null)return;
+  const t=G.teams[G.answering];if(t.audience<=0){setStatus("👥 ما عندكم سؤال جمهور باقي.");return;}
+  t.audience--;
+  let pct=G.current.q.opts.map(o=>o.correct?45+Math.floor(Math.random()*30):5+Math.floor(Math.random()*20));
+  const sum=pct.reduce((a,b)=>a+b,0);pct=pct.map(p=>Math.round(p/sum*100));
+  $("pollBox").innerHTML="<h3>👥 تصويت الجمهور</h3>"+G.current.q.opts.map((o,i)=>
+   `<div class="poll">${["أ","ب","ج","د"][i]}. ${o.text} — ${pct[i]}%<div class="pollbar" style="width:${pct[i]}%"></div></div>`).join("");
+  updateLife();sClick();
+};
+function checkEnd(){
+  const total=REGIONS.reduce((s,r)=>s+r.cities.length,0);
+  if(G.played>=G.limit||Object.keys(G.claimed).length>=total){endEpisode();return true;}
+  return false;
+}
+$("endBtn").onclick=()=>{if(G)endEpisode();};
+function endEpisode(){
+  stopTimer();G.phase="done";
+  const sorted=[...G.teams].sort((a,b)=>b.score-a.score);
+  const top=sorted[0],tie=sorted.length>1&&sorted[1].score===top.score;
+  let leagueMsg="";
+  if(G.mode==="league"&&!G.saved){
+    G.saved=true;
+    const L=loadLeague();
+    G.teams.forEach(t=>{L.teams[t.name]=L.teams[t.name]||{points:0,score:0,wins:0,episodes:0};
+      L.teams[t.name].score+=t.score;L.teams[t.name].episodes++;});
+    if(!tie){L.teams[top.name].points+=3;L.teams[top.name].wins++;}
+    sorted.forEach((t,i)=>{if(i>0&&!tie)L.teams[t.name].points+=Math.max(0,2-i);});
+    L.history.unshift({date:new Date().toLocaleDateString("ar-SA"),episode:G.episode||"حلقة",
+      result:G.teams.map(t=>`${t.name}: ${t.score}`).join(" · "),winner:tie?"تعادل":top.name});
+    saveLeague(L);leagueMsg="<p>🏆 انحفظت النتيجة في ترتيب دوري رمضان.</p>";
+  }
+  $("game").classList.add("hidden");$("result").classList.remove("hidden");
+  $("resultTitle").textContent=tie?"🤝 تعادل في الحلقة!":`🏆 الفائز: ${top.name}`;
+  $("resultBody").innerHTML=G.teams.map(t=>`<p><b style="color:${t.color}">${t.name}</b> — ${t.score} نقطة · ${t.cities} مدينة</p>`).join("")
+    +(G.mode==="friendly"?"<p>🤝 مباراة خارج الدوري — ما أثرت في الترتيب.</p>":leagueMsg);
+  confetti();sFanfare();window.scrollTo({top:0,behavior:"smooth"});
+}
+$("againBtn").onclick=()=>{$("result").classList.add("hidden");$("setup").classList.remove("hidden");};
+$("homeBtn").onclick=()=>{$("result").classList.add("hidden");$("setup").classList.remove("hidden");};
+function confetti(){
+  const c=document.createElement("div");c.className="confetti";
+  const cols=["#FFD23F","#06D6A0","#EF476F","#118AB2","#FF8C42"];
+  for(let i=0;i<70;i++){const p=document.createElement("i");
+    p.style.left=Math.random()*100+"vw";p.style.background=cols[i%cols.length];
+    p.style.animationDelay=(Math.random()*.5)+"s";p.style.transform=`rotate(${Math.random()*360}deg)`;c.appendChild(p);}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3600);
+}
+/* ---------- league storage ---------- */
+function loadLeague(){try{return JSON.parse(localStorage.getItem("ruh-al-madina-league"))||{teams:{},history:[]};}catch(e){return{teams:{},history:[]};}}
+function saveLeague(L){localStorage.setItem("ruh-al-madina-league",JSON.stringify(L));}
+function showModal(html){$("modalBody").innerHTML=html;$("modal").classList.remove("hidden");}
+$("modalClose").onclick=()=>$("modal").classList.add("hidden");
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")$("modal").classList.add("hidden");});
+$("standingsBtn").onclick=()=>{
+  const L=loadLeague(),rows=Object.entries(L.teams).sort((a,b)=>b[1].points-a[1].points||b[1].score-a[1].score);
+  showModal(`<h2>🏆 ترتيب دوري رمضان</h2>`+(rows.length?
+   `<table><tr><th>#</th><th>الفريق</th><th>نقاط الدوري</th><th>مجموع النقاط</th><th>فوز</th><th>حلقات</th></tr>
+    ${rows.map(([n,t],i)=>`<tr><td>${i===0?"👑":i+1}</td><td><b>${n}</b></td><td>${t.points}</td><td>${t.score}</td><td>${t.wins}</td><td>${t.episodes}</td></tr>`).join("")}</table>
+    <h3>سجل الحلقات</h3>${L.history.slice(0,15).map(h=>`<p>📺 ${h.date} — ${h.episode}: ${h.result} · الفائز: <b>${h.winner}</b></p>`).join("")}
+    <p><button class="btn-pink" id="resetLeague">🗑️ تصفير الدوري</button></p>`
+   :"<p>لسا ما لعبتوا حلقة دوري. ابدأ أول حلقة الليلة!</p>"));
+  const rb=$("resetLeague");if(rb)rb.onclick=()=>{if(confirm("تصفير ترتيب الدوري وسجله نهائيًا؟")){localStorage.removeItem("ruh-al-madina-league");$("modal").classList.add("hidden");}};
+};
+$("rulesBtn").onclick=()=>showModal(RULES_HTML);
+const RULES_HTML=`<h2>📜 قوانين «روح المدينة»</h2>
+<h3>الفكرة</h3><p>مسابقة تلفزيونية رمضانية لفرق العائلة (٢–٤ فرق). خريطة مدن المملكة داخل مناطقها الثلاث عشرة، والفرق تدخل المدن بالإجابة الصحيحة فتتلوّن المدينة بلون الفريق.</p>
+<h3>نوعا المباراة</h3><ul>
+<li><b>🏆 دوري رمضان:</b> حلقة كل ليلة، والنتائج تتراكم في ترتيب عام محفوظ على الجهاز، وبطل الموسم آخر رمضان.</li>
+<li><b>🤝 مباراة خارج الدوري:</b> مباراة ودية مستقلة لا تؤثر في ترتيب الدوري.</li></ul>
+<h3>سير اللعب</h3><ol>
+<li>الفريق صاحب الدور يختار مدينة حرة من الخريطة، فتقرّب الكاميرا على منطقتها.</li>
+<li>يظهر سؤال من ثقافة منطقة المدينة (أو ثقافة سعودية/عربية عامة) بأربعة خيارات.</li>
+<li>المقدم يضغط زر الفريق الذي أجاب أولًا، ثم يضغط إجابته.</li>
+<li>إجابة صحيحة: يدخل الفريق المدينة، تتلوّن بلونه، ويأخذ قيمتها نقاطًا، وهو من يختار المدينة التالية.</li>
+<li>إجابة خاطئة: تخرج المحاولة من الفريق، وفرصة لبقية الفرق. إذا أخطأ الكل تبقى المدينة حرة وينتقل اختيار المدينة للفريق التالي.</li>
+<li>تنتهي الحلقة بعدد المدن المحدد في الإعدادات أو باكتمال الخريطة، أو بإنهاء المقدم.</li></ol>
+<h3>النقاط</h3><ul>
+<li>قيمة المدينة مكتوبة عليها: ١٠ أو ٢٠ أو ٣٠ أو ٤٠ أو ٥٠ حسب حجمها وأهميتها.</li>
+<li><b>مكافأة المنطقة:</b> من يكمل كل مدن منطقة يأخذ +٥٠ نقطة إضافية.</li>
+<li>نقاط الدوري: الفائز بالحلقة ٣ نقاط، الثاني نقطة، والباقي صفر. عند التعادل لا نقاط فوز.</li></ul>
+<h3>وسائل المساعدة</h3><p>لكل فريق مرة واحدة في الحلقة: ✂️ حذف إجابتين، و👥 سؤال الجمهور (نسب تصويت تقريبية).</p>
+<h3>المؤقّت</h3><p>اختياري من الإعدادات: ٣٠ أو ٦٠ ثانية للسؤال، أو بدون مؤقّت.</p>
+<h3>الفوز</h3><p>أعلى مجموع نقاط في الحلقة يفوز بها. بطل دوري رمضان هو صاحب أعلى نقاط دوري بنهاية الشهر، وعند التساوي يُحسم بمجموع نقاط الحلقات.</p>`;
+</script>
+</body>
+</html>
