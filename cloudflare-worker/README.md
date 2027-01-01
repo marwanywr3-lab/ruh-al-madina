@@ -1,4 +1,4 @@
-# روح المدينة — سيرفر الأونلاين (Cloudflare Worker + Durable Object)
+# بلبل Location — سيرفر الأونلاين (Cloudflare Worker + Durable Object)
 
 غرفة لكل مباراة (`GameRoom` Durable Object، تخزين SQLite)، حالة موثوقة من
 السيرفر، بنك الأسئلة الـ٦٠٠ داخل السيرفر (`questions.js`) فالإجابة الصحيحة

@@ -1,4 +1,4 @@
-// روح المدينة — online room server (Cloudflare Durable Objects).
+// بلبل Location — online room server (Cloudflare Durable Objects).
 // Server-authoritative game state. The 600-question bank lives here
 // (questions.js) so the correct answer never reaches player/display
 // phones before the reveal; the host view includes it (TV host controls).
