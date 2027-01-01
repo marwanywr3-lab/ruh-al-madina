@@ -36,8 +36,8 @@ input,select{font-family:inherit;font-size:17px;padding:10px;border:3px solid va
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .hidden{display:none!important}
 /* game layout */
-#gameWrap{display:grid;grid-template-columns:minmax(320px,1.25fr) minmax(300px,1fr);gap:16px;align-items:start}
-@media(max-width:900px){#gameWrap{grid-template-columns:1fr}}
+.gameWrap,#gameWrap{display:grid;grid-template-columns:minmax(320px,1.25fr) minmax(300px,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.gameWrap,#gameWrap{grid-template-columns:1fr}}
 #mapCard{position:sticky;top:8px}
 @media(max-width:900px){#mapCard{position:static}}
 #mapSvg{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 40%,#4a1d8f,#2a0a52);border:3px solid #1d053d;border-radius:20px}
@@ -82,6 +82,28 @@ th{background:var(--yellow);color:var(--ink)}
 @media(max-width:520px){.pickTeams{grid-template-columns:1fr}}
 .pickTeam{color:#fff;text-shadow:0 1px 2px #0008;font-size:22px;padding:18px 12px;border-radius:16px}
 .pickExtra{margin-top:12px;width:100%}
+/* online mode */
+.mode.online{background:linear-gradient(135deg,#FF3B3B,#ff8a8a);color:#fff}
+.mode.single{background:linear-gradient(135deg,var(--yellow),#ffe89a);color:var(--ink)}
+.onTeamPick{display:block;width:100%;margin:8px 0;color:#fff;text-shadow:0 1px 2px #0008;font-size:19px}
+.onTeamPick.sel{outline:5px solid #fff}
+.onTeamBox{border:3px solid;border-radius:16px;padding:12px 14px;margin:10px 0;background:#ffffff10}
+.onPlayer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-weight:800;font-size:18px}
+.onMini{padding:4px 10px;font-size:15px;border-radius:10px;box-shadow:2px 2px 0 var(--ink)}
+.onWarn{color:var(--yellow);font-size:15px}
+#onStatus{font-size:clamp(19px,2.6vw,27px);font-weight:900;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:12px 16px;box-shadow:5px 5px 0 var(--ink);margin:12px 0}
+#onRoleBanner{font-size:19px;font-weight:900;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 14px;box-shadow:4px 4px 0 var(--ink);margin:10px 0}
+#onMapSvg{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 40%,#4a1d8f,#2a0a52);border:3px solid #1d053d;border-radius:20px}
+#onQText{font-size:clamp(22px,3.4vw,36px);font-weight:900;line-height:1.5}
+#onTimerBar{height:16px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff;margin:10px 0}
+#onTimerFill{height:100%;background:var(--green);width:100%}
+.opt.host-correct{outline:4px dashed #22c55e}
+#onToast{position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:var(--yellow);color:var(--ink);font-weight:900;font-size:18px;border:3px solid var(--ink);border-radius:14px;padding:12px 20px;box-shadow:5px 5px 0 var(--ink);z-index:90;max-width:92vw;text-align:center}
+.onHostGrid{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+body.on-display #onQText{font-size:clamp(30px,4.5vw,52px)}
+body.on-display #onStatus{font-size:clamp(24px,3.4vw,38px)}
+body.on-display .opt{font-size:clamp(22px,3vw,34px);padding:22px}
+
 </style>
 </head>
 <body>
@@ -96,6 +118,20 @@ th{background:var(--yellow);color:var(--ink)}
 <main>
   <!-- SETUP -->
   <section id="setup">
+    <div class="card">
+      <h1>كيف بتلعبون؟</h1>
+      <div class="mode-grid">
+        <div class="mode single sel" id="playSingle" role="button" tabindex="0">
+          <div class="big">📱 شاشة واحدة</div>
+          <p>كل شي على جهاز واحد: الخريطة والسؤال والمقدم يحدد الفريق اللي جاوب من قائمة.</p>
+        </div>
+        <div class="mode online" id="playOnline" role="button" tabindex="0">
+          <div class="big">🌐 أونلاين</div>
+          <p>كل فريق من جوالاته: كابتن يختار المدينة ويجاوب، والباقين يتفرجون من جوالاتهم. الهوست يتحكم بكل شي، وشاشة كبيرة اختيارية.</p>
+        </div>
+      </div>
+    </div>
+    <div id="singleSetup">
     <div class="card">
       <h1>اختر نوع المباراة</h1>
       <div class="mode-grid">
@@ -126,13 +162,140 @@ th{background:var(--yellow);color:var(--ink)}
       <p style="margin-top:18px"><button class="btn-yellow" id="startBtn" style="font-size:24px;padding:14px 34px">🎬 ابدأ الحلقة</button></p>
       <p class="small">طريقة اللعب باختصار: الفائز بالسؤال يختار مدينة، يدخلها فريقه فتتلوّن بلونه. أكمل منطقة كاملة وخذ المكافأة. التفاصيل في «القوانين».</p>
     </div>
+    </div>
+    <div id="onlineHome" class="hidden">
+      <div class="card hidden" id="onResumeBox">
+        <h2>🔁 جلسة سابقة</h2><p id="onResumeText"></p>
+        <button class="btn-yellow" id="onResumeBtn">كمّل الجلسة</button>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2>🎤 أنا الهوست — أنشئ غرفة</h2>
+          <p class="small">جهازك يتحكم باللعبة كلها: تعيين الكباتن، تراجع، نقاط، طرد، تغيير سؤال…</p>
+          <label for="onTeamCount">عدد الفرق (٢–٤)</label>
+          <select id="onTeamCount"><option>2</option><option>3</option><option>4</option></select>
+          <div id="onTeamInputs"></div>
+          <label for="onMode">نوع المباراة</label>
+          <select id="onMode"><option value="league">🏆 دوري رمضان (ينحفظ على جهاز الهوست)</option><option value="friendly">🤝 مباراة خارج الدوري</option></select>
+          <label for="onLimit">عدد المدن في الحلقة</label>
+          <select id="onLimit"><option value="12">١٢ مدينة — حلقة سريعة</option><option value="20" selected>٢٠ مدينة — حلقة كاملة</option><option value="999">كل المدن — ملحمة</option></select>
+          <label for="onTimer">مؤقّت السؤال</label>
+          <select id="onTimer"><option value="0">بدون مؤقّت</option><option value="30" selected>٣٠ ثانية</option><option value="60">٦٠ ثانية</option></select>
+          <label for="onEpisode">اسم الحلقة (اختياري)</label>
+          <input id="onEpisode" placeholder="مثال: حلقة أول رمضان">
+          <p style="margin-top:16px"><button class="btn-yellow" id="onCreateBtn" style="font-size:22px;padding:12px 30px">🌐 أنشئ الغرفة</button></p>
+        </div>
+        <div class="card">
+          <h2>📱 ادخل غرفة</h2>
+          <label for="onJoinCode">رمز الغرفة</label>
+          <input id="onJoinCode" placeholder="مثال: K7QX2M" maxlength="8" style="text-transform:uppercase;font-size:24px;letter-spacing:3px;text-align:center">
+          <label for="onJoinName">اسمك</label>
+          <input id="onJoinName" placeholder="اسمك عند الشلة" maxlength="24">
+          <div id="onJoinTeams"></div>
+          <p class="small" id="onJoinHint">اكتب الرمز وبتظهر الفرق تختار منها.</p>
+          <p><button class="btn-green" id="onJoinBtn" style="font-size:22px;padding:12px 30px">ادخل مع فريقي</button></p>
+          <hr style="border:2px dashed #ffffff55;margin:18px 0">
+          <h3>📺 شاشة كبيرة (اختياري)</h3>
+          <p class="small">جهاز يعرض الخريطة والسؤال بس، بدون أي تحكم. اكتب رمز الغرفة واضغط:</p>
+          <button id="onDisplayBtn">اعرض كشاشة كبيرة</button>
+        </div>
+      </div>
+    </div>
   </section>
+
+  <!-- ONLINE GAME -->
+  <section id="onlineGame" class="hidden">
+    <div id="onRoleBanner">…</div>
+    <div id="onStatus">…</div>
+    <p class="small"><span id="onConn">🟠 يتصل…</span> · رمز الغرفة: <b id="onRoomCode" style="font-size:20px;letter-spacing:2px"></b>
+      <button class="onMini" id="onLeaveBtn">🚪 خروج</button></p>
+    <div class="card" id="onInviteBox">
+      <h2>📨 ادعُ اللاعبين</h2>
+      <p>الرمز: <b id="onRoomCode2" style="display:none"></b><span class="small" id="onInviteLink" style="word-break:break-all"></span></p>
+      <p><button class="btn-yellow" id="onCopyInviteBtn">📋 انسخ رابط الدعوة</button></p>
+      <img id="onQr" alt="QR الدعوة" width="180" height="180" style="background:#fff;border-radius:14px;border:3px solid var(--ink)" onerror="this.style.display='none'">
+      <p class="small">كل لاعب يدخل من جواله ويختار فريقه. إذا دخل اثنين أو أكثر من نفس الفريق، الهوست لازم يحدد الكابتن 👑 — الكابتن بس يختار المدينة ويجاوب، والباقين يتفرجون.</p>
+    </div>
+    <div class="scoreboard" id="onScoreboard"></div>
+    <div class="card" id="onLobby">
+      <h2>🛋️ اللوبي — الفرق والكباتن</h2>
+      <div id="onPlayers"></div>
+      <p><button class="btn-yellow hidden" id="onStartBtn" style="font-size:24px;padding:14px 34px">🎬 ابدأ الحلقة</button></p>
+      <p class="small" id="onStartHint"></p>
+    </div>
+    <div id="onPlayWrap" class="hidden">
+      <div id="gameWrap">
+        <div class="card">
+          <h2>🗺️ خريطة المملكة <span class="small" id="onMapHint"></span></h2>
+          <div class="legend" id="onLegend"></div>
+          <svg id="onMapSvg" viewBox="0 0 720 600" role="img" aria-label="خريطة مدن المملكة"></svg>
+          <p><button id="onZoomOutBtn">🔍 عرض المملكة كاملة</button></p>
+          <div id="onPlayersPlay"></div>
+        </div>
+        <div class="card">
+          <h2 id="onQTitle">السؤال</h2>
+          <div id="onTimerBar"><div id="onTimerFill"></div></div>
+          <div id="onQText"></div>
+          <div id="onPollBox"></div>
+          <div class="opts" id="onOpts"></div>
+          <p>
+            <button id="onFiftyBtn">✂️ حذف إجابتين</button>
+            <button id="onAudienceBtn">👥 سؤال الجمهور</button>
+            <button class="btn-yellow hidden" id="onNextBtn">المدينة الجاية ➡️</button>
+          </p>
+          <p class="small" id="onLifeInfo"></p>
+        </div>
+      </div>
+    </div>
+    <div class="card hidden" id="onDone" style="text-align:center">
+      <div id="onDoneBody" style="font-size:20px"></div>
+    </div>
+    <div class="card hidden" id="onHostPanel">
+      <h2>🎤 تحكم الهوست الكامل</h2>
+      <div class="onHostGrid">
+        <button id="onPauseBtn">⏸️ إيقاف مؤقت</button>
+        <button id="onUndoBtn">↩️ تراجع</button>
+        <button id="onChangeQBtn">🔄 غيّر السؤال</button>
+        <button id="onSkipBtn">⏭️ تخطَّ المدينة</button>
+        <button id="onRevealBtn">👀 اكشف الإجابة</button>
+      </div>
+      <h3>حكم يدوي على فريق</h3>
+      <div class="onHostGrid">
+        <select id="onForceTeam" style="width:auto"></select>
+        <button class="btn-green" id="onForceCorrectBtn">✅ احسبها صح (يدخل المدينة)</button>
+        <button class="btn-pink" id="onForceWrongBtn">❌ احسبها غلط (يخرج من السؤال)</button>
+      </div>
+      <h3>نقاط الفرق (زيادة / تنقيص)</h3>
+      <div id="onAdjust"></div>
+      <h3>دور اختيار المدينة</h3>
+      <div class="onHostGrid">
+        <select id="onChooserSel" style="width:auto"></select>
+        <button id="onSetChooserBtn">🗺️ عطِه الدور</button>
+      </div>
+      <h3>إعدادات اللوبي</h3>
+      <div class="grid2">
+        <div><label>عدد الفرق</label><select id="onLobbyTeamCount"><option>2</option><option>3</option><option>4</option></select>
+        <label>نوع المباراة</label><select id="onLobbyMode"><option value="league">🏆 دوري رمضان</option><option value="friendly">🤝 خارج الدوري</option></select></div>
+        <div><label>عدد المدن</label><select id="onLobbyLimit"><option value="12">١٢</option><option value="20">٢٠</option><option value="999">الكل</option></select>
+        <label>المؤقّت</label><select id="onLobbyTimer"><option value="0">بدون</option><option value="30">٣٠ ثانية</option><option value="60">٦٠ ثانية</option></select>
+        <label>اسم الحلقة</label><input id="onLobbyEpisode" maxlength="40"></div>
+      </div>
+      <p><button id="onApplySettingsBtn">طبّق الإعدادات (من اللوبي)</button></p>
+      <div class="onHostGrid">
+        <button class="btn-pink" id="onEndBtn">🏁 إنهاء الحلقة</button>
+        <button id="onToLobbyBtn">🏠 رجوع للوبي / حلقة جديدة</button>
+        <button class="btn-pink" id="onCloseRoomBtn">🔒 قفل الغرفة</button>
+      </div>
+      <p class="small">تعيين الكابتن 👑 وطرد اللاعبين 🚪 من قائمة الفرق في اللوبي، وتقدر تغيّر الكابتن أي وقت من نفس القائمة.</p>
+    </div>
+  </section>
+  <div id="onToast" class="hidden"></div>
 
   <!-- GAME -->
   <section id="game" class="hidden">
     <div id="status">…</div>
     <div class="scoreboard" id="scoreboard"></div>
-    <div id="gameWrap">
+    <div class="gameWrap">
       <div class="card" id="mapCard">
         <h2>🗺️ خريطة المملكة <span class="small" id="mapHint"></span></h2>
         <div class="legend" id="legend"></div>
@@ -498,7 +661,394 @@ const RULES_HTML=`<h2>📜 قوانين «روح المدينة»</h2>
 <li>نقاط الدوري: الفائز بالحلقة ٣ نقاط، الثاني نقطة، والباقي صفر. عند التعادل لا نقاط فوز.</li></ul>
 <h3>وسائل المساعدة</h3><p>لكل فريق مرة واحدة في الحلقة: ✂️ حذف إجابتين، و👥 سؤال الجمهور (نسب تصويت تقريبية).</p>
 <h3>المؤقّت</h3><p>اختياري من الإعدادات: ٣٠ أو ٦٠ ثانية للسؤال، أو بدون مؤقّت.</p>
-<h3>الفوز</h3><p>أعلى مجموع نقاط في الحلقة يفوز بها. بطل دوري رمضان هو صاحب أعلى نقاط دوري بنهاية الشهر، وعند التساوي يُحسم بمجموع نقاط الحلقات.</p>`;
+<h3>الفوز</h3><p>أعلى مجموع نقاط في الحلقة يفوز بها. بطل دوري رمضان هو صاحب أعلى نقاط دوري بنهاية الشهر، وعند التساوي يُحسم بمجموع نقاط الحلقات.</p>
+<h3>🌐 وضع الأونلاين</h3><ul>
+<li><b>الهوست</b> ينشئ غرفة من جهازه ويشارك الرمز أو رابط الدعوة، ويتحكم بكل شي: تعيين الكباتن، بدء وإيقاف، تراجع، زيادة وتنقيص نقاط، طرد، تغيير سؤال، حكم يدوي صح/غلط، إنهاء وقفل الغرفة.</li>
+<li>كل لاعب يدخل من جواله ويختار فريقه. إذا دخل اثنين أو أكثر من نفس الفريق لازم الهوست يحدد <b>الكابتن</b> قبل البدء، ويقدر يغيّره أي وقت.</li>
+<li><b>الكابتن بس</b> يختار المدينة ويضغط الإجابة ويستخدم وسائل المساعدة؛ بقية أعضاء الفريق يتفرجون مباشرة من جوالاتهم.</li>
+<li>إجابة صحيحة: تتلون المدينة بلون الفريق وكابتنه يختار المدينة الجاية. إجابة خاطئة: فرصة سرقة لكباتن بقية الفرق، أول صح ياخذ المدينة.</li>
+<li><b>شاشة كبيرة اختيارية:</b> جهاز إضافي يدخل برمز الغرفة كشاشة عرض للخريطة والسؤال بدون تحكم.</li>
+<li>نتيجة الدوري تنحفظ على جهاز الهوست مثل وضع الشاشة الواحدة.</li></ul>`;
+
+/* ================= ONLINE MODE (Cloudflare Worker + Durable Object) =================
+   Roles: host (full control) · captain (one per team: picks city + answers)
+   member (spectates from own phone) · display (optional big screen). */
+const ONLINE_API=(()=>{const p=new URLSearchParams(location.search);
+  return (p.get("api")||localStorage.getItem("ruh-al-madina-api")||"https://ruh-al-madina-api.barboodmarwan.workers.dev").replace(/\/$/,"");})();
+let ON=null; // {role,code,hostToken,playerId,playerToken,state,ws,pingInt,pollInt,wsDownSince,zoomRegion,lastSeq,leagueSavedKey,serverOffset}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function onToast(msg){const t=$("onToast");t.textContent=msg;t.classList.remove("hidden");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add("hidden"),4200);}
+async function onApi(path,opts={}){
+  const headers={"Content-Type":"application/json",...(opts.headers||{})};
+  if(ON?.hostToken)headers["X-Host-Token"]=ON.hostToken;
+  if(ON?.playerId){headers["X-Player-Id"]=ON.playerId;headers["X-Player-Token"]=ON.playerToken;}
+  let res;
+  try{res=await fetch(ONLINE_API+path,{method:opts.method||"GET",headers,body:opts.body?JSON.stringify(opts.body):undefined});}
+  catch(e){throw new Error("ما قدرنا نوصل للسيرفر — تأكد من النت وحاول مرة ثانية");}
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok||data.ok===false)throw new Error(data.message||("خطأ "+res.status));
+  return data;
+}
+function onSaveSession(){
+  if(!ON)return;
+  localStorage.setItem("ruh-online-session",JSON.stringify({code:ON.code,role:ON.role,hostToken:ON.hostToken||null,playerId:ON.playerId||null,playerToken:ON.playerToken||null}));
+}
+function onLoadSession(){try{return JSON.parse(localStorage.getItem("ruh-online-session"));}catch(e){return null;}}
+
+/* ---- home: mode choice ---- */
+function setPlayMode(m){
+  $("playSingle").classList.toggle("sel",m==="single");
+  $("playOnline").classList.toggle("sel",m==="online");
+  $("singleSetup").classList.toggle("hidden",m!=="single");
+  $("onlineHome").classList.toggle("hidden",m!=="online");
+  sClick();
+}
+$("playSingle").onclick=()=>setPlayMode("single");
+$("playOnline").onclick=()=>setPlayMode("online");
+function renderOnTeamInputs(){
+  const n=+$("onTeamCount").value,box=$("onTeamInputs");box.innerHTML="";
+  for(let i=0;i<n;i++){
+    const row=document.createElement("div");row.className="team-row";
+    row.innerHTML=`<input id="onTname${i}" value="${TEAM_NAMES[i]}" maxlength="24" aria-label="اسم الفريق ${i+1}">
+    <input type="color" id="onTcolor${i}" value="${TEAM_COLORS[i]}" aria-label="لون الفريق ${i+1}" style="height:48px;padding:4px">`;
+    box.appendChild(row);
+  }
+}
+$("onTeamCount").addEventListener("change",renderOnTeamInputs);renderOnTeamInputs();
+
+$("onCreateBtn").onclick=async()=>{
+  const n=+$("onTeamCount").value,teams=[];
+  for(let i=0;i<n;i++)teams.push({name:$("onTname"+i).value.trim()||TEAM_NAMES[i],color:$("onTcolor"+i).value});
+  $("onCreateBtn").disabled=true;
+  try{
+    ON={role:"host"};
+    const d=await onApi("/rooms",{method:"POST",body:{teamCount:n,teams,mode:$("onMode").value,limit:+$("onLimit").value,timerSec:+$("onTimer").value,episode:$("onEpisode").value.trim()}});
+    ON={role:"host",code:d.code,hostToken:d.hostToken,state:d.state,zoomRegion:null,lastSeq:0};
+    onSaveSession();enterOnlineRoom();sFanfare();
+  }catch(e){onToast("⚠️ "+e.message);}
+  $("onCreateBtn").disabled=false;
+};
+
+/* ---- join ---- */
+let onJoinInfo=null,onJoinTeam=0;
+async function fetchRoomInfo(){
+  const code=$("onJoinCode").value.trim().toUpperCase();
+  if(code.length<4){$("onJoinTeams").innerHTML="";return;}
+  try{
+    const d=await onApi("/rooms/"+encodeURIComponent(code)+"/info");
+    onJoinInfo=d;
+    if(onJoinTeam>=d.teams.length)onJoinTeam=0;
+    $("onJoinTeams").innerHTML="<label>اختر فريقك</label>"+d.teams.map((t,i)=>
+      `<button type="button" class="onTeamPick ${i===onJoinTeam?"sel":""}" data-team="${i}" style="background:${t.color}">${esc(t.name)} · ${t.members} لاعب${t.hasCaptain?" · 👑 فيه كابتن":""}</button>`).join("");
+    $("onJoinTeams").querySelectorAll(".onTeamPick").forEach(b=>b.onclick=()=>{onJoinTeam=+b.dataset.team;fetchRoomInfo();sClick();});
+    $("onJoinHint").textContent=d.closed?"🔒 الغرفة مقفلة":(d.phase==="lobby"?"الغرفة في اللوبي — ادخل وانتظر الهوست يبدأ":"اللعبة شغالة — تقدر تدخل متفرج مع فريقك");
+  }catch(e){$("onJoinTeams").innerHTML="";$("onJoinHint").textContent="⚠️ "+e.message;}
+}
+let onInfoDeb=null;
+$("onJoinCode").addEventListener("input",()=>{clearTimeout(onInfoDeb);onInfoDeb=setTimeout(fetchRoomInfo,450);});
+async function joinRoom(isDisplay){
+  const code=$("onJoinCode").value.trim().toUpperCase();
+  const name=$("onJoinName").value.trim();
+  if(!code)return onToast("اكتب رمز الغرفة");
+  if(!isDisplay&&!name)return onToast("اكتب اسمك");
+  try{
+    ON={role:isDisplay?"display":"player"};
+    const d=await onApi("/rooms/"+encodeURIComponent(code)+"/join",{method:"POST",body:{name:name||"الشاشة الكبيرة",team:onJoinTeam,role:isDisplay?"display":"player"}});
+    ON={role:isDisplay?"display":"player",code,playerId:d.playerId,playerToken:d.playerToken,state:d.state,zoomRegion:null,lastSeq:0};
+    onSaveSession();enterOnlineRoom();sClick();
+  }catch(e){onToast("⚠️ "+e.message);}
+}
+$("onJoinBtn").onclick=()=>joinRoom(false);
+$("onDisplayBtn").onclick=()=>joinRoom(true);
+$("onResumeBtn").onclick=async()=>{
+  const s=onLoadSession();if(!s)return;
+  ON={...s,zoomRegion:null,lastSeq:0};
+  try{
+    const d=await onApi("/rooms/"+ON.code+"/state?role="+ON.role);
+    ON.state=d.state;enterOnlineRoom();
+  }catch(e){onToast("⚠️ "+e.message);localStorage.removeItem("ruh-online-session");$("onResumeBox").classList.add("hidden");}
+};
+(function initOnlineHome(){
+  const p=new URLSearchParams(location.search);
+  if(p.get("room")){$("onJoinCode").value=p.get("room").toUpperCase();setPlayMode("online");fetchRoomInfo();}
+  const s=onLoadSession();
+  if(s&&s.code){$("onResumeBox").classList.remove("hidden");$("onResumeText").textContent=`عندك جلسة سابقة في غرفة ${s.code} (${s.role==="host"?"هوست":s.role==="display"?"شاشة كبيرة":"لاعب"}) — تكملها؟`;}
+})();
+
+/* ---- room connection: WebSocket + slow hidden-aware polling fallback ---- */
+function enterOnlineRoom(){
+  $("setup").classList.add("hidden");$("game").classList.add("hidden");$("result").classList.add("hidden");
+  $("onlineGame").classList.remove("hidden");
+  document.body.classList.toggle("on-display",ON.role==="display");
+  renderOnline();connectWs();startPolling();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function leaveOnline(clearSession=true){
+  if(ON){try{ON.ws&&ON.ws.close();}catch(e){}clearInterval(ON.pingInt);clearInterval(ON.pollInt);}
+  ON=null;document.body.classList.remove("on-display");
+  if(clearSession)localStorage.removeItem("ruh-online-session");
+  $("onlineGame").classList.add("hidden");$("setup").classList.remove("hidden");
+  setPlayMode("online");
+}
+$("onLeaveBtn").onclick=()=>{if(confirm("تطلع من الغرفة؟ تقدر ترجع بنفس الرمز."))leaveOnline(true);};
+function connectWs(){
+  if(!ON)return;
+  try{ON.ws&&ON.ws.close();}catch(e){}
+  const proto=ONLINE_API.startsWith("https")?"wss":"ws";
+  const base=ONLINE_API.replace(/^https?/,proto);
+  const q=ON.role==="host"?`role=host&hostToken=${encodeURIComponent(ON.hostToken)}`
+    :`role=${ON.role}&playerId=${encodeURIComponent(ON.playerId)}&playerToken=${encodeURIComponent(ON.playerToken)}`;
+  let ws;
+  try{ws=new WebSocket(`${base}/rooms/${ON.code}/ws?${q}`);}catch(e){return;}
+  ON.ws=ws;
+  ws.onopen=()=>{ON.wsDownSince=null;$("onConn").textContent="🟢 متصل";};
+  ws.onmessage=ev=>{try{const d=JSON.parse(ev.data);if(d.type==="state"&&d.state){ON.state=d.state;renderOnline();}}catch(e){}};
+  ws.onclose=()=>{if(!ON||ON.ws!==ws)return;$("onConn").textContent="🟠 يعيد الاتصال…";if(!ON.wsDownSince)ON.wsDownSince=Date.now();setTimeout(()=>{if(ON&&ON.ws===ws)connectWs();},3000);};
+  ws.onerror=()=>{try{ws.close();}catch(e){}};
+  clearInterval(ON.pingInt);
+  ON.pingInt=setInterval(()=>{try{if(ws.readyState===1)ws.send('{"type":"ping"}');}catch(e){}},25000);
+}
+function startPolling(){
+  clearInterval(ON.pollInt);
+  const tick=async()=>{
+    if(!ON||document.hidden)return;
+    if(ON.ws&&ON.ws.readyState===1)return; // WS alive: no polling (protect free limits)
+    try{const d=await onApi("/rooms/"+ON.code+"/state?role="+ON.role);ON.state=d.state;renderOnline();}catch(e){}
+  };
+  // 2.5s for first 2 min of WS outage, then 8s; zero requests while hidden.
+  ON.pollInt=setInterval(()=>{const down=ON&&ON.wsDownSince?Date.now()-ON.wsDownSince:0;if(down<120000||Math.random()<0.32)tick();},2500);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick();});
+}
+async function onAction(action,body={}){
+  if(!ON)return;
+  try{
+    const d=await onApi("/rooms/"+ON.code+"/action",{method:"POST",body:{action,...body}});
+    ON.state=d.state;renderOnline();return true;
+  }catch(e){onToast("⚠️ "+e.message);return false;}
+}
+
+/* ---- rendering ---- */
+function onMe(){return ON?.state?.you||{role:ON?.role};}
+function onIsCaptain(){return !!onMe().captain;}
+function onMyTeam(){return onMe().team;}
+function captainName(st,ti){const id=st.teams[ti]?.captainId;const p=st.players.find(x=>x.id===id);return p?p.name:"—";}
+function renderOnline(){
+  const st=ON?.state;if(!st)return;
+  ON.serverOffset=(st.serverNow||Date.now())-Date.now();
+  const g=st.game,me=onMe();
+  $("onRoomCode").textContent=st.code;
+  const invite=location.origin+location.pathname+"?room="+st.code;
+  $("onInviteLink").textContent=invite;
+  const qr=$("onQr");const qrSrc="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data="+encodeURIComponent(invite);
+  if(qr.dataset.src!==qrSrc){qr.dataset.src=qrSrc;qr.src=qrSrc;}
+  $("onRoleBanner").textContent=
+    ON.role==="host"?"🎤 أنت الهوست — تحكم كامل باللعبة":
+    ON.role==="display"?"📺 الشاشة الكبيرة — عرض الخريطة والسؤال":
+    me.captain?`👑 أنت كابتن ${st.teams[me.team].name} — تختار المدينة وتجاوب`:
+    `👀 أنت مع ${st.teams[me.team]?.name||""} تتفرج من جوالك — الكابتن ${captainName(st,me.team)} يختار ويجاوب`;
+  $("onStatus").textContent=(g.paused?"⏸️ موقوفة مؤقتًا · ":"")+(g.lastResult?.msg||"بانتظار بدء الحلقة…");
+  $("onScoreboard").innerHTML=st.teams.map((t,i)=>
+    `<div class="score ${g.chooser===i&&(g.phase==="choose"||g.phase==="question")?"turn":""}" style="background:${t.color}22">
+      <div style="font-weight:900;color:${t.color}">${esc(t.name)}${g.chooser===i&&g.phase!=="lobby"&&g.phase!=="done"?" 🗺️":""}</div>
+      <div class="pts">${t.score}</div>
+      <div class="small">🏙️ ${t.cities} مدينة · 👑 ${esc(captainName(st,i))}</div></div>`).join("");
+  // sounds on new events
+  const seq=g.lastResult?.seq||0;
+  if(seq&&seq!==ON.lastSeq){ON.lastSeq=seq;
+    if(g.lastResult.type==="correct")sGood();else if(g.lastResult.type==="wrong"||g.lastResult.type==="timeout")sBad();
+    else if(g.lastResult.type==="done")sFanfare();}
+  renderOnPlayers(st);renderOnMap(st);renderOnQuestion(st);renderOnHost(st);
+  $("onLobby").classList.toggle("hidden",g.phase!=="lobby");
+  $("onPlayWrap").classList.toggle("hidden",g.phase==="lobby");
+  $("onDone").classList.toggle("hidden",g.phase!=="done");
+  if(g.phase==="done"){
+    const sorted=[...st.teams].sort((a,b)=>b.score-a.score);
+    const tie=sorted.length>1&&sorted[1].score===sorted[0].score;
+    $("onDoneBody").innerHTML=`<h1>${tie?"🤝 تعادل في الحلقة!":`🏆 الفائز: ${esc(sorted[0].name)}`}</h1>`+
+      st.teams.map(t=>`<p><b style="color:${t.color}">${esc(t.name)}</b> — ${t.score} نقطة · ${t.cities} مدينة</p>`).join("");
+    if(ON.role==="host"&&st.settings.mode==="league")saveOnlineLeague(st);
+  }
+  if(st.closed)onToast("🔒 الهوست قفل الغرفة");
+}
+function saveOnlineLeague(st){
+  const key=st.code+":"+(st.game.lastResult?.seq||0);
+  if(ON.leagueSavedKey===key)return;ON.leagueSavedKey=key;
+  const sorted=[...st.teams].sort((a,b)=>b.score-a.score);
+  const top=sorted[0],tie=sorted.length>1&&sorted[1].score===top.score;
+  const L=loadLeague();
+  st.teams.forEach(t=>{L.teams[t.name]=L.teams[t.name]||{points:0,score:0,wins:0,episodes:0};L.teams[t.name].score+=t.score;L.teams[t.name].episodes++;});
+  if(!tie){L.teams[top.name].points+=3;L.teams[top.name].wins++;}
+  sorted.forEach((t,i)=>{if(i>0&&!tie)L.teams[t.name].points+=Math.max(0,2-i);});
+  L.history.unshift({date:new Date().toLocaleDateString("ar-SA"),episode:(st.settings.episode||"حلقة أونلاين")+" 🌐",result:st.teams.map(t=>`${t.name}: ${t.score}`).join(" · "),winner:tie?"تعادل":top.name});
+  saveLeague(L);onToast("🏆 انحفظت النتيجة في ترتيب دوري رمضان على جهاز الهوست");
+}
+function renderOnPlayers(st){
+  const host=ON.role==="host";
+  const playersHtml=st.teams.map((t,ti)=>{
+    const ms=st.players.filter(p=>p.role==="player"&&p.team===ti);
+    const needCap=ms.length>1&&!t.captainId;
+    return `<div class="onTeamBox" style="border-color:${t.color}">
+      <h3 style="color:${t.color}">${esc(t.name)} ${needCap?'<span class="onWarn">⚠️ حدد الكابتن</span>':""}</h3>
+      ${ms.length?ms.map(p=>`<div class="onPlayer">
+        <span>${p.online?"🟢":"⚪"} ${esc(p.name)} ${t.captainId===p.id?"👑 كابتن":""}</span>
+        ${host?`<span>${t.captainId!==p.id?`<button class="onMini" data-cap="${ti}:${p.id}" title="اجعله كابتن">👑</button>`:""}
+        <button class="onMini" data-kick="${p.id}" title="طرد">🚪</button></span>`:""}
+      </div>`).join(""):'<p class="small">ما أحد انضم بعد — شارك الرمز أو الرابط</p>'}
+    </div>`;
+  }).join("")+(st.players.some(p=>p.role==="display")?`<p class="small">📺 الشاشة الكبيرة متصلة (${st.players.filter(p=>p.role==="display").length})</p>`:"");
+  $("onPlayers").innerHTML=playersHtml;$("onPlayersPlay").innerHTML=playersHtml;
+  if(host){
+    document.querySelectorAll("#onPlayers [data-cap],#onPlayersPlay [data-cap]").forEach(b=>b.onclick=()=>{const[ti,pid]=b.dataset.cap.split(":");onAction("setCaptain",{team:+ti,playerId:pid});});
+    document.querySelectorAll("#onPlayers [data-kick],#onPlayersPlay [data-kick]").forEach(b=>b.onclick=()=>{if(confirm("تطرد اللاعب من الغرفة؟"))onAction("kick",{playerId:b.dataset.kick});});
+  }
+  const startBtn=$("onStartBtn");
+  startBtn.classList.toggle("hidden",!host);
+  if(host){
+    const problems=st.teams.map((t,i)=>{const ms=st.players.filter(p=>p.role==="player"&&p.team===i);
+      return !ms.length?`${t.name}: بدون لاعبين`:!t.captainId?`${t.name}: بدون كابتن`:null;}).filter(Boolean);
+    startBtn.disabled=problems.length>0;
+    $("onStartHint").textContent=problems.length?("قبل البدء: "+problems.join(" · ")):"كل الفرق جاهزة وكباتنها محددين ✅";
+  }
+}
+function renderOnMap(st){
+  const g=st.game,svg=$("onMapSvg");let h="";
+  for(const r of REGIONS){
+    h+=`<path d="${r.path}" fill="${r.tint}" fill-opacity=".6" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>`;
+    h+=`<text class="region-name" x="${r.lx}" y="${r.ly}" text-anchor="middle">${r.name}</text>`;
+  }
+  const canPick=g.phase==="choose"&&!g.paused&&(ON.role==="host"||(onIsCaptain()&&onMyTeam()===g.chooser));
+  for(const r of REGIONS){
+    r.cities.forEach((c,ci)=>{
+      const id=r.id+"-"+ci,owner=g.claimed[id];
+      const fill=owner===undefined?"#ffd21f":st.teams[owner].color;
+      const showLabel=owner===undefined&&(ON.zoomRegion===r.id||c[3]>=40);
+      const dy=(ci%2===0)?-15:22;
+      h+=`<g class="city ${owner===undefined?"free":"claimed"}" data-city="${id}" data-region="${r.id}" tabindex="0" role="button" aria-label="${c[0]}">
+        <circle cx="${c[1]}" cy="${c[2]}" r="${c[3]>=40?8.5:c[3]>=30?7:5.5}" fill="${fill}"/>
+        ${showLabel?`<text x="${c[1]}" y="${c[2]+dy}" text-anchor="middle">${c[0]}</text>`:""}
+        <text class="val" x="${c[1]}" y="${c[2]+3}" text-anchor="middle" style="font-size:9px">${c[3]}</text></g>`;
+    });
+  }
+  svg.innerHTML=h;
+  $("onLegend").innerHTML=st.teams.map(t=>`<span style="background:${t.color}">${esc(t.name)}</span>`).join("");
+  $("onMapHint").textContent=g.phase==="choose"
+    ?(canPick?(ON.role==="host"?"— اختر مدينة نيابة عن الفريق أو خلي الكابتن يختار":"— دورك يا كابتن، اختر مدينة"):`— بانتظار كابتن ${st.teams[g.chooser].name} يختار مدينة`):"";
+  svg.querySelectorAll(".city").forEach(el=>{
+    el.addEventListener("click",()=>{
+      if(!canPick){if(g.phase==="choose")onToast(`الدور على كابتن ${st.teams[g.chooser].name}`);return;}
+      onAction("chooseCity",{team:g.chooser,cityId:el.dataset.city});
+    });
+  });
+  // zoom to current region during question/reveal
+  const target=(g.current&&REGIONS.find(r=>r.id===g.current.regionId))||null;
+  if(ON.zoomLock&&ON.zoomLock!==(g.current?.cityId||null))ON.zoomLock=null;
+  const wantZoom=ON.zoomLock?null:(target?target.id:null);
+  if(wantZoom!==ON.zoomRegion){
+    ON.zoomRegion=wantZoom;
+    const vb=target?target.zoom:[0,0,720,600];
+    const cur=svg.getAttribute("viewBox").split(" ").map(Number),t0=performance.now();
+    (function step(t){const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);
+      svg.setAttribute("viewBox",cur.map((c,i)=>c+(vb[i]-c)*e).join(" "));
+      if(k<1)requestAnimationFrame(step);})(t0);
+    if(wantZoom)renderOnMap(st);
+  }
+}
+$("onZoomOutBtn").onclick=()=>{if(ON){ON.zoomLock=ON.state?.game?.current?.cityId||"manual";ON.zoomRegion=null;$("onMapSvg").setAttribute("viewBox","0 0 720 600");renderOnline();}};
+let onTimerInt=null;
+function renderOnQuestion(st){
+  const g=st.game,cur=g.current;
+  clearInterval(onTimerInt);
+  if(!cur){
+    $("onQTitle").textContent=g.phase==="done"?"🏁 انتهت الحلقة":"السؤال";
+    $("onQText").textContent=g.phase==="choose"?`كابتن ${st.teams[g.chooser].name} يختار مدينة من الخريطة.`:"";
+    $("onOpts").innerHTML="";$("onPollBox").innerHTML="";$("onLifeInfo").textContent="";
+    $("onTimerFill").style.width="100%";
+    $("onNextBtn").classList.add("hidden");$("onFiftyBtn").disabled=true;$("onAudienceBtn").disabled=true;
+    return;
+  }
+  $("onQTitle").textContent=`🏙️ ${cur.cityName} — ${cur.regionName} · ${cur.value} نقطة${cur.steal?" · 🔥 فرصة سرقة":""}`;
+  $("onQText").textContent=cur.q;
+  const me=onMe();
+  const eligible=g.phase==="question"&&!g.paused&&!cur.tried.includes(me.team)&&(cur.steal||me.team===g.chooser);
+  const canAnswer=onIsCaptain()&&eligible;
+  const hostCanAnswer=ON.role==="host"&&g.phase==="question"&&!g.paused&&!cur.steal;
+  $("onOpts").innerHTML=cur.opts.map((o,i)=>{
+    let cls="opt";
+    if(cur.eliminated.includes(i))cls+=" dim";
+    if(cur.lastAnswer&&cur.lastAnswer.optIdx===i)cls+=cur.lastAnswer.correct?" correct":" wrong";
+    if(g.phase==="reveal"&&cur.correctIdx===i)cls+=" correct";
+    if(ON.role==="host"&&cur.correctIdx===i&&g.phase==="question")cls+=" host-correct";
+    return `<button class="${cls}" data-i="${i}" ${canAnswer||hostCanAnswer?"":"disabled"}>${["أ","ب","ج","د"][i]}. ${esc(o)}${ON.role==="host"&&cur.correctIdx===i?" ✓":""}</button>`;
+  }).join("");
+  $("onOpts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(ON.role==="host")onAction("answer",{team:g.chooser,optIdx:+b.dataset.i});
+    else onAction("answer",{optIdx:+b.dataset.i});
+  });
+  $("onPollBox").innerHTML=cur.poll?`<h3>👥 تصويت الجمهور</h3>`+cur.opts.map((o,i)=>
+    `<div class="poll">${["أ","ب","ج","د"][i]}. ${esc(o)} — ${cur.poll[i]}%<div class="pollbar" style="width:${cur.poll[i]}%"></div></div>`).join(""):"";
+  $("onLifeInfo").textContent="وسائل المساعدة: "+st.teams.map(t=>`${t.name} (حذف ×${t.fifty} · جمهور ×${t.audience})`).join(" · ")
+    +(cur.tried.length?` · خرج من السؤال: ${cur.tried.map(i=>st.teams[i].name).join("، ")}`:"");
+  const canLife=canAnswer||hostCanAnswer;
+  $("onFiftyBtn").disabled=!canLife;$("onAudienceBtn").disabled=!canLife;
+  $("onFiftyBtn").onclick=()=>onAction("lifeline",ON.role==="host"?{team:g.chooser,kind:"fifty"}:{kind:"fifty"});
+  $("onAudienceBtn").onclick=()=>onAction("lifeline",ON.role==="host"?{team:g.chooser,kind:"audience"}:{kind:"audience"});
+  const showNext=g.phase==="reveal"&&(ON.role==="host"||(onIsCaptain()&&(g.lastResult?.team===me.team||g.chooser===me.team)));
+  $("onNextBtn").classList.toggle("hidden",!showNext);
+  $("onNextBtn").onclick=()=>onAction("next");
+  // timer bar from server deadline
+  const fill=$("onTimerFill");
+  if(cur.deadline&&st.settings.timerSec){
+    const total=st.settings.timerSec*1000;
+    const upd=()=>{const left=cur.deadline-(Date.now()+(ON.serverOffset||0));
+      fill.style.width=Math.max(0,Math.min(100,left/total*100))+"%";
+      fill.style.background=left<5500?"#EF476F":"#2EC4E6";
+      if(left<=0&&ON.expiryPing!==cur.deadline){ON.expiryPing=cur.deadline;
+        onApi("/rooms/"+ON.code+"/state?role="+ON.role).then(d=>{ON.state=d.state;renderOnline();}).catch(()=>{});}};
+    upd();onTimerInt=setInterval(upd,250);
+  }else{fill.style.width="100%";fill.style.background=g.paused?"#FF8C42":"#22c55e";}
+}
+function renderOnHost(st){
+  const host=ON.role==="host";
+  $("onHostPanel").classList.toggle("hidden",!host);
+  $("onInviteBox").classList.toggle("hidden",!host&&st.game.phase!=="lobby");
+  if(!host)return;
+  const g=st.game;
+  $("onPauseBtn").textContent=g.paused?"▶️ استئناف":"⏸️ إيقاف مؤقت";
+  $("onPauseBtn").disabled=g.phase==="lobby"||g.phase==="done";
+  const teamOpts=st.teams.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join("");
+  for(const id of ["onForceTeam","onChooserSel"]){
+    const sel=$(id),prev=sel.value;sel.innerHTML=teamOpts;if(prev&&st.teams[+prev])sel.value=prev;
+  }
+  $("onAdjust").innerHTML=st.teams.map((t,i)=>`<div class="onPlayer"><span style="color:${t.color};font-weight:900">${esc(t.name)} · ${t.score}</span>
+    <span><button class="onMini" data-adj="${i}:-50">−٥٠</button><button class="onMini" data-adj="${i}:-10">−١٠</button>
+    <button class="onMini" data-adj="${i}:10">+١٠</button><button class="onMini" data-adj="${i}:50">+٥٠</button></span></div>`).join("");
+  $("onAdjust").querySelectorAll("[data-adj]").forEach(b=>b.onclick=()=>{const[i,d]=b.dataset.adj.split(":");onAction("adjustPoints",{team:+i,delta:+d});});
+  // lobby settings reflect server (only when not focused to avoid clobbering typing)
+  if(document.activeElement?.id!=="onLobbyEpisode")$("onLobbyEpisode").value=st.settings.episode||"";
+  $("onLobbyMode").value=st.settings.mode;$("onLobbyLimit").value=String(st.settings.limit);
+  $("onLobbyTimer").value=String(st.settings.timerSec);$("onLobbyTeamCount").value=String(st.teams.length);
+}
+$("onStartBtn").onclick=()=>onAction("start");
+$("onPauseBtn").onclick=()=>onAction("pause");
+$("onUndoBtn").onclick=()=>onAction("undo");
+$("onChangeQBtn").onclick=()=>onAction("changeQuestion");
+$("onSkipBtn").onclick=()=>onAction("skipCity");
+$("onRevealBtn").onclick=()=>onAction("reveal");
+$("onForceCorrectBtn").onclick=()=>onAction("forceCorrect",{team:+$("onForceTeam").value});
+$("onForceWrongBtn").onclick=()=>onAction("forceWrong",{team:+$("onForceTeam").value});
+$("onSetChooserBtn").onclick=()=>onAction("setChooser",{team:+$("onChooserSel").value});
+$("onEndBtn").onclick=()=>{if(confirm("تنهي الحلقة الحين؟"))onAction("endEpisode");};
+$("onToLobbyBtn").onclick=()=>onAction("toLobby");
+$("onCloseRoomBtn").onclick=()=>{if(confirm("تقفل الغرفة نهائيًا على الكل؟"))onAction("closeRoom");};
+$("onApplySettingsBtn").onclick=()=>onAction("settings",{settings:{
+  mode:$("onLobbyMode").value,limit:+$("onLobbyLimit").value,timerSec:+$("onLobbyTimer").value,
+  teamCount:+$("onLobbyTeamCount").value,episode:$("onLobbyEpisode").value.trim()}});
+$("onCopyInviteBtn").onclick=async()=>{
+  const link=$("onInviteLink").textContent;
+  try{await navigator.clipboard.writeText(link);onToast("📋 اننسخ رابط الدعوة");}
+  catch(e){onToast("الرابط: "+link);}
+};
+
 </script>
 </body>
 </html>
