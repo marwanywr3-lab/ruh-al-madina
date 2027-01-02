@@ -942,15 +942,35 @@ function enterOnlineRoom(){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function leaveOnline(clearSession=true){
-  if(ON){try{ON.ws&&ON.ws.close();}catch(e){}clearInterval(ON.pingInt);clearInterval(ON.pollInt);}
+  if(ON){ON.manualStop=true;try{ON.ws&&ON.ws.close();}catch(e){}clearInterval(ON.pingInt);clearInterval(ON.pollInt);clearTimeout(ON.reconnectTimer);onShowReconnectBtn(false);}
   ON=null;document.body.classList.remove("on-display");
   if(clearSession)localStorage.removeItem("ruh-online-session");
   $("onlineGame").classList.add("hidden");$("setup").classList.remove("hidden");
   setPlayMode("online");
 }
 $("onLeaveBtn").onclick=()=>{if(confirm("تطلع من الغرفة؟ تقدر ترجع بنفس الرمز."))leaveOnline(true);};
+/* cf-reconnect-guardrail: backoff 3/6/12/24/60s, no reconnect or polling
+   while the tab is hidden, manual reconnect button after 10 min down. */
+const ON_BACKOFF=[3000,6000,12000,24000,60000];
+function onShowReconnectBtn(show){
+  let b=document.getElementById("onReconnectBtn");
+  if(!b){b=document.createElement("button");b.id="onReconnectBtn";b.type="button";b.textContent="إعادة الاتصال";
+    b.style.cssText="display:none;margin-inline-start:8px;background:#2f80ed;color:#fff;border:0;border-radius:10px;padding:6px 14px;font:inherit;font-weight:800;cursor:pointer";
+    b.onclick=()=>{if(!ON)return;ON.manualStop=false;ON.wsAttempt=0;ON.wsDownSince=Date.now();onShowReconnectBtn(false);connectWs();};
+    const c=$("onConn");if(c&&c.parentNode)c.parentNode.insertBefore(b,c.nextSibling);}
+  b.style.display=show?"inline-block":"none";
+}
+function onStopForManual(){
+  if(!ON||ON.manualStop)return;ON.manualStop=true;clearTimeout(ON.reconnectTimer);
+  $("onConn").innerHTML='<span class="dot" style="background:#ff625b"></span>انقطع الاتصال';
+  onShowReconnectBtn(true);
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden||!ON||ON.manualStop)return;
+  if(!ON.ws||ON.ws.readyState>1){clearTimeout(ON.reconnectTimer);connectWs();}
+});
 function connectWs(){
-  if(!ON)return;
+  if(!ON||ON.manualStop)return;
   try{ON.ws&&ON.ws.close();}catch(e){}
   const proto=ONLINE_API.startsWith("https")?"wss":"ws";
   const base=ONLINE_API.replace(/^https?/,proto);
@@ -959,9 +979,16 @@ function connectWs(){
   let ws;
   try{ws=new WebSocket(`${base}/rooms/${ON.code}/ws?${q}`);}catch(e){return;}
   ON.ws=ws;
-  ws.onopen=()=>{ON.wsDownSince=null;$("onConn").innerHTML='<span class="dot" style="background:#1d9e57"></span>متصل';};
+  ws.onopen=()=>{ON.wsDownSince=null;ON.wsAttempt=0;ON.manualStop=false;onShowReconnectBtn(false);$("onConn").innerHTML='<span class="dot" style="background:#1d9e57"></span>متصل';};
   ws.onmessage=ev=>{try{const d=JSON.parse(ev.data);if(d.type==="state"&&d.state){ON.state=d.state;renderOnline();}}catch(e){}};
-  ws.onclose=()=>{if(!ON||ON.ws!==ws)return;$("onConn").innerHTML='<span class="dot" style="background:#f2b134"></span>يعيد الاتصال…';if(!ON.wsDownSince)ON.wsDownSince=Date.now();setTimeout(()=>{if(ON&&ON.ws===ws)connectWs();},3000);};
+  ws.onclose=()=>{if(!ON||ON.ws!==ws||ON.manualStop)return;$("onConn").innerHTML='<span class="dot" style="background:#f2b134"></span>يعيد الاتصال…';if(!ON.wsDownSince)ON.wsDownSince=Date.now();
+    if(Date.now()-ON.wsDownSince>=600000){onStopForManual();return;}
+    const delay=ON_BACKOFF[Math.min(ON.wsAttempt||0,ON_BACKOFF.length-1)];ON.wsAttempt=(ON.wsAttempt||0)+1;
+    clearTimeout(ON.reconnectTimer);
+    ON.reconnectTimer=setTimeout(()=>{if(!ON||ON.ws!==ws||ON.manualStop)return;
+      if(Date.now()-(ON.wsDownSince||Date.now())>=600000){onStopForManual();return;}
+      if(document.hidden)return; // visibilitychange resumes immediately
+      connectWs();},delay);};
   ws.onerror=()=>{try{ws.close();}catch(e){}};
   clearInterval(ON.pingInt);
   ON.pingInt=setInterval(()=>{try{if(ws.readyState===1)ws.send('{"type":"ping"}');}catch(e){}},25000);
@@ -969,7 +996,8 @@ function connectWs(){
 function startPolling(){
   clearInterval(ON.pollInt);
   const tick=async()=>{
-    if(!ON||document.hidden)return;
+    if(!ON||document.hidden||ON.manualStop)return;
+    if(ON.wsDownSince&&Date.now()-ON.wsDownSince>=600000){onStopForManual();return;}
     if(ON.ws&&ON.ws.readyState===1)return; // WS alive: no polling (protect free limits)
     try{const d=await onApi("/rooms/"+ON.code+"/state?role="+ON.role);ON.state=d.state;renderOnline();}catch(e){}
   };
